@@ -6,13 +6,17 @@ const express = require('express');
 const equipos = require('../repositorios/equipos');
 const router = express.Router();
 
+const {verificarToken} = require('../seguridad/autenticacion_middleware');
+const {permitirRoles} = require('../seguridad/autorizacion_middleware');
+const soloAdministrador = [verificarToken, permitirRoles('A')];
+
 router.get('/', (solicitud, respuesta) => {
     const lista = equipos.listarEquipos();
     respuesta.json(lista);
 });
 
 //agregamos la ruta POST para cuando admin CREA un nuevo equipo
-router.post('/', (solicitud,respuesta) => {
+router.post('/', soloAdministrador, (solicitud,respuesta) => {
     const {codigoInventario, tipo, estado, codigoLaboratorio} =solicitud.body ?? {};
 
     if(typeof codigoInventario !== 'string' || !codigoInventario.trim() ||
@@ -50,7 +54,7 @@ router.post('/', (solicitud,respuesta) => {
 });
 
 //agregamos PUT que es para cuando ADMIN actualiza equipos
-router.put('/:id',(solicitud,respuesta)=>{
+router.put('/:id', soloAdministrador, (solicitud,respuesta)=>{
     const codigoEquipo = Number(solicitud.params.id);
     const{codigoInventario, tipo, estado, codigoLaboratorio} = solicitud.body ?? {};
 
@@ -94,7 +98,7 @@ router.put('/:id',(solicitud,respuesta)=>{
     }
 });
 
-router.delete('/:id', (solicitud, respuesta) => {
+router.delete('/:id', soloAdministrador, (solicitud, respuesta) => {
     const codigoEquipo = Number(solicitud.params.id);
 
     if (!Number.isSafeInteger(codigoEquipo) || codigoEquipo < 1) {
