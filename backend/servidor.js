@@ -1,9 +1,14 @@
 const express = require('express');
 const cors = require('cors');
-require('dotenv').config();
+const ruta = require('node:path');
 
+require('dotenv').config({
+    path: ruta.join(__dirname, '.env')
+});
 const baseDatos = require('./base_datos/conexion');
+
 const rutaEquipos = require('./rutas/equipos');
+const autenticacionRutas = require('./rutas/autenticacion_rutas');
 
 //aplicacion express
 const aplicacion = express();
@@ -16,6 +21,9 @@ aplicacion.use(cors({
 
 aplicacion.use(express.json());
 aplicacion.use('/api/equipos', rutaEquipos);
+
+// Rutas de autenticacion
+aplicacion.use('/api/autenticacion', autenticacionRutas);
 
 // Ruta de prueba servidor
 aplicacion.get('/api', (solicitud, respuesta) => {
