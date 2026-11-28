@@ -7,8 +7,11 @@ require('dotenv').config({
 });
 const baseDatos = require('./base_datos/conexion');
 
-const rutaEquipos = require('./rutas/equipos');
 const autenticacionRutas = require('./rutas/autenticacion_rutas');
+const horariosRutas = require('./rutas/horariosRutas');
+const reservasRutas = require('./rutas/reservasRutas');
+const rutaEquipos = require('./rutas/equipos');
+
 
 //aplicacion express
 const aplicacion = express();
@@ -44,6 +47,10 @@ aplicacion.get('/api/base-datos', (solicitud, respuesta) => {
         version: resultado.version
     });
 });
+
+// Rutas Persona 2: Horarios, Bloqueos y Reservas
+aplicacion.use('/api', horariosRutas);
+aplicacion.use('/api', reservasRutas);
 
 // Iniciar
 aplicacion.listen(PUERTO, () => {
