@@ -7,6 +7,7 @@ import { SolicitudDocenteComponent } from './reservas/solicitud-docente/solicitu
 import { ReservaEstudianteComponent } from './reservas/reserva-estudiante/reserva-estudiante';
 import { AprobacionAdminComponent } from './reservas/aprobacion-admin/aprobacion-admin';
 import { HistorialReservasComponent } from './reservas/historial-reservas/historial-reservas';
+import { autenticacionGuard } from './guards/autenticacion-guard';
 
 export const routes: Routes = [
   {
@@ -20,7 +21,8 @@ export const routes: Routes = [
   },
   {
     path: 'bienvenida',
-    component: Bienvenida
+    component: Bienvenida,
+    canActivate: [autenticacionGuard]
   },
   {
     path: 'horarios/gestion',

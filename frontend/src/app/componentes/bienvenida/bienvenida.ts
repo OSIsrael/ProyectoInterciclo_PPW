@@ -23,8 +23,35 @@ export class Bienvenida implements OnInit {
     this.usuario = this.autenticacion.obtenerUsuario();
 
     if (!this.usuario || !this.autenticacion.sesionActiva()) {
+
       this.router.navigate(['/inicio-sesion']);
+
+      return;
     }
+
+    // Consultar el perfil directamente al backend
+    this.autenticacion.obtenerPerfil().subscribe({
+
+      next: (respuesta) => {
+
+        console.log('Perfil obtenido correctamente');
+
+        this.usuario = respuesta.usuario;
+      },
+
+      error: (error) => {
+
+        console.error('Error al consultar el perfil:', error.status);
+
+        if (error.status === 401 || error.status === 403) {
+
+          this.cerrarSesion();
+
+        }
+      }
+
+    });
+
   }
 
   // Obtener el nombre completo del rol

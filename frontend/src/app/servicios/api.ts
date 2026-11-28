@@ -4,9 +4,9 @@ import { Observable } from 'rxjs';
 
 import {
   Credenciales,
-  RespuestaAutenticacion
+  RespuestaAutenticacion,
+  RespuestaPerfil
 } from '../modelos/autenticacion';
-
 // Estructura de la respuesta del servidor
 interface RespuestaBaseDatos {
   mensaje: string;
@@ -37,6 +37,14 @@ export class Api {
     return this.http.post<RespuestaAutenticacion>(
       `${this.urlApi}/autenticacion/login`,
       credenciales
+    );
+  }
+
+  // Consultar el perfil del usuario autenticado
+  obtenerPerfil(): Observable<RespuestaPerfil> {
+
+    return this.http.get<RespuestaPerfil>(
+      `${this.urlApi}/autenticacion/perfil`
     );
   }
 }
