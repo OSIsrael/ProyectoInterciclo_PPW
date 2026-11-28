@@ -1,5 +1,6 @@
 const baseDatos = require('../base_datos/conexion');
 
+//cuando queremos listar un lab especifico
 function listarPorLaboratorio(codigoLaboratorio){
     const consulta = baseDatos.prepare(`
         SELECT equ_codigo, equ_codigo_inventario, equ_tipo, equ_estado
@@ -29,5 +30,32 @@ function crearEquipo(codigoInventario, tipo, estado, codigoLaboratorio){
     return resultado.lastInsertRowid;
 }
 
-module.exports = {listarPorLaboratorio, buscarPorInventario, crearEquipo};
+//para que admin pueda ver el inventario completo 
+function listarEquipos(){
+    const consulta = baseDatos.prepare(`
+        SELECT e.equ_codigo, e.equ_codigo_inventario, e.equ_tipo, e.equ_estado,
+            e.lab_codigo, l.lab_nombre
+        FROM GRL_EQUIPOS e INNER JOIN GRL_LABORATORIOS l on e.lab_codigo = l.lab_codigo
+        ORDER BY l.lab_nombre, e.equ_codigo_inventario
+    `);
+    return consulta.all();
+}
+
+//funcion para que admin pueda editar/actualizar info de equipos
+function actualizarEquipo(codigoEquipo, codigoInventario, tipo, estado, codigoLaboratorio){
+    const consulta = baseDatos.prepare(`
+        UPDATE GRL_EQUIPOS 
+        SET equ_codigo_inventario = ?, equ_tipo = ?, equ_estado = ?, lab_codigo = ?
+        WHERE equ_codigo = ?
+    `);
+    const resultado = consulta.run(codigoInventario, tipo, estado, codigoLaboratorio, codigoEquipo);
+    return resultado.changes;
+}
+
+module.exports = 
+{listarPorLaboratorio, 
+buscarPorInventario, 
+crearEquipo, 
+listarEquipos,
+actualizarEquipo};
 

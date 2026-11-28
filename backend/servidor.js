@@ -3,6 +3,7 @@ const cors = require('cors');
 require('dotenv').config();
 
 const baseDatos = require('./base_datos/conexion');
+const rutaEquipos = require('./rutas/equipos');
 
 //aplicacion express
 const aplicacion = express();
@@ -14,6 +15,7 @@ aplicacion.use(cors({
 }));
 
 aplicacion.use(express.json());
+aplicacion.use('/api/equipos', rutaEquipos);
 
 // Ruta de prueba servidor
 aplicacion.get('/api', (solicitud, respuesta) => {

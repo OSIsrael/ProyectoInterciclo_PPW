@@ -1,0 +1,97 @@
+/* aqui conectamos a listarEquipos() con express
+cuando se abre http://localhost:3000/api/equipos podemos ver los
+equipos cargados */ 
+
+const express = require('express');
+const equipos = require('../repositorios/equipos');
+const router = express.Router();
+
+router.get('/', (solicitud, respuesta) => {
+    const lista = equipos.listarEquipos();
+    respuesta.json(lista);
+});
+
+//agregamos la ruta POST para cuando admin CREA un nuevo equipo
+router.post('/', (solicitud,respuesta) => {
+    const {codigoInventario, tipo, estado, codigoLaboratorio} =solicitud.body ?? {};
+
+    if(typeof codigoInventario !== 'string' || !codigoInventario.trim() ||
+        typeof tipo !== 'string' || !tipo.trim()){
+        return respuesta.status(400).json({ mensaje: 'Escribe el codigo de inventario y el tipo de equipo por agregar.'});
+    }
+
+    if(!['O', 'D', 'R'].includes(estado)){
+        return respuesta.status(400).json({mensaje: 'El estado debe ser O (OPERATIVO), D(DAÑAD0) o R(EN REPARACION).'});
+    }
+
+    if(!Number.isInteger(codigoLaboratorio) || codigoLaboratorio < 1){
+        return respuesta.status(400).json({mensaje:'El código del laboratorio debe ser un número entero positivo.'});
+    }
+
+    try{
+        const codigoEquipo = equipos.crearEquipo(
+            codigoInventario.trim(), tipo.trim(), estado, codigoLaboratorio
+        );
+
+        return respuesta.status(201).json({ mensaje:'Equipo registrado correctamente', codigoEquipo});
+
+    }catch(error){
+        if (error.errcode === 2067) {
+            return respuesta.status(409).json({mensaje: 'Ya existe un equipo con ese código de inventario.'});
+        }
+
+        if (error.errcode === 787) {
+            return respuesta.status(400).json({mensaje: 'El laboratorio indicado NO existe.'});
+        }
+
+        console.error(error);
+        return respuesta.status(500).json({mensaje: 'Ocurrió un error al registrar el equipo.'});
+    }
+});
+
+//agregamos PUT que es para cuando ADMIN actualiza equipos
+router.put('/:id',(solicitud,respuesta)=>{
+    const codigoEquipo = Number(solicitud.params.id);
+    const{codigoInventario, tipo, estado, codigoLaboratorio} = solicitud.body ?? {};
+
+    if(!Number.isSafeInteger(codigoEquipo) || codigoEquipo <1){
+        return respuesta.status(400).json({mensaje: 'Código de equipo inválido.'});
+    }
+
+    if (typeof codigoInventario !== 'string' || !codigoInventario.trim() ||
+        typeof tipo !== 'string' || !tipo.trim()) {
+        
+        return respuesta.status(400).json({mensaje: 'Escribe el inventario y el tipo para actualizar su información.' });
+    }
+
+    if (!['O', 'D', 'R'].includes(estado)) {
+        return respuesta.status(400).json({mensaje: 'El estado debe ser O (OPERATIVO), D(DAÑAD0) o R(EN REPARACION).' });
+    }
+
+    if (!Number.isInteger(codigoLaboratorio) || codigoLaboratorio < 1) {
+        return respuesta.status(400).json({mensaje: 'Código de laboratorio inválido.'});
+    }
+
+    try{
+        const cambios = equipos.actualizarEquipo(codigoEquipo, codigoInventario.trim(), tipo.trim(), estado, codigoLaboratorio);
+
+        if(cambios === 0){
+            return respuesta.status(404).json({mensaje: 'Equipo no encontrado.'});
+        }
+        return respuesta.json({ mensaje: 'Equipo actualizado correctamente.' });
+
+    }catch (error){
+        if (error.errcode === 2067) {
+            return respuesta.status(409).json({ mensaje: 'Ese inventario pertenece a otro equipo.' });
+        }
+
+        if (error.errcode === 787) {
+            return respuesta.status(400).json({ mensaje: 'El laboratorio indicado no existe.' });
+        }
+
+        console.error(error);
+        return respuesta.status(500).json({ mensaje: 'Ocurrió un error al actualizar el equipo.' });
+    }
+});
+
+module.exports = router;
