@@ -1,34 +1,73 @@
 <section aria-labelledby="titulo-inventario">
-  <h2 id="titulo-inventario">Inventario de equipos</h2>
+    <h2 id="titulo-inventario">Inventario de equipos</h2>
 
-  @if (cargando()) {
-    <p role="status">Cargando equipos…</p>
-  } @else if (error()) {
-    <p role="alert">No se pudo cargar el inventario.</p>
-  } @else if (equipos().length === 0) {
-    <p>No hay equipos registrados.</p>
-  } @else {
-    <table aria-labelledby="titulo-inventario">
-      <thead>
-        <tr>
-          <th scope="col">ID del equipo</th>
-          <th scope="col">Código de inventario</th>
-          <th scope="col">Tipo</th>
-          <th scope="col">Estado</th>
-          <th scope="col">Laboratorio</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (equipo of equipos(); track equipo.equ_codigo) {
-          <tr>
-            <td>{{ equipo.equ_codigo }}</td>
-            <td>{{ equipo.equ_codigo_inventario }}</td>
-            <td>{{ equipo.equ_tipo }}</td>
-            <td>{{ estados[equipo.equ_estado] }}</td>
-            <td>{{ equipo.lab_nombre }} ({{ equipo.lab_codigo }})</td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  }
+    <form #formulario="ngForm" (ngSubmit)="guardarEquipo(formulario)">
+        <fieldset>
+            <legend>Registrar equipo</legend>
+
+            <p>
+            <label for="codigoInventario">Código de inventario</label>
+            <input id="codigoInventario" name="codigoInventario"
+                    [(ngModel)]="nuevo.codigoInventario" required>
+            </p>
+
+            <p>
+            <label for="tipoEquipo">Tipo de equipo</label>
+            <input id="tipoEquipo" name="tipo"
+                    [(ngModel)]="nuevo.tipo" required>
+            </p>
+
+            <p>
+            <label for="estadoEquipo">Estado</label>
+            <select id="estadoEquipo" name="estado" [(ngModel)]="nuevo.estado">
+                <option value="O">Operativo</option>
+                <option value="D">Dañado</option>
+                <option value="R">En reparación</option>
+            </select>
+            </p>
+
+            <p>
+            <label for="laboratorioEquipo">Código del laboratorio</label>
+            <input id="laboratorioEquipo" name="codigoLaboratorio" type="number"
+                    min="1" step="1" [(ngModel)]="nuevo.codigoLaboratorio" required>
+            </p>
+
+            <button type="submit" [disabled]="formulario.invalid || guardando()">
+                {{ guardando() ? 'Guardando…' : 'Registrar equipo' }}
+            </button>
+        </fieldset>
+    </form>
+
+    <p role="status">{{ aviso() }}</p>
+
+    @if (cargando()) {
+        <p role="status">Cargando equipos…</p>
+    } @else if (error()) {
+        <p role="alert">No se pudo cargar el inventario.</p>
+    } @else if (equipos().length === 0) {
+        <p>No hay equipos registrados.</p>
+    } @else {
+        <table aria-labelledby="titulo-inventario">
+        <thead>
+            <tr>
+            <th scope="col">ID del equipo</th>
+            <th scope="col">Código de inventario</th>
+            <th scope="col">Tipo</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Laboratorio</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (equipo of equipos(); track equipo.equ_codigo) {
+            <tr>
+                <td>{{ equipo.equ_codigo }}</td>
+                <td>{{ equipo.equ_codigo_inventario }}</td>
+                <td>{{ equipo.equ_tipo }}</td>
+                <td>{{ estados[equipo.equ_estado] }}</td>
+                <td>{{ equipo.lab_nombre }} ({{ equipo.lab_codigo }})</td>
+            </tr>
+            }
+        </tbody>
+        </table>
+    }
 </section>

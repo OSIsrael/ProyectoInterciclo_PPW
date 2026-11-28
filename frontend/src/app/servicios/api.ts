@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import {Equipo} from '../modelos/equipo';
+import {Equipo, NuevoEquipo} from '../modelos/equipo';
 
 import {
   Credenciales,
@@ -43,5 +43,13 @@ export class Api {
 
   listarEquipos(): Observable<Equipo[]>{
     return this.http.get<Equipo[]>(`${this.urlApi}/equipos`);
+  }
+
+  crearEquipo(equipo: NuevoEquipo, token: string){
+    return this.http.post<{ mensaje: string; codigoEquipo: number }>(
+      `${this.urlApi}/equipos`,
+      equipo,
+      { headers: {Authorization: `Bearer ${token}`}}
+    );
   }
 }

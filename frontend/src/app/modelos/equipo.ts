@@ -10,3 +10,10 @@ export interface Equipo{
 /* O para OPERATIVO
 D para DAÑADO
 R para EN_REPARACION */
+
+export interface NuevoEquipo{
+  codigoInventario: string;
+  tipo: string;
+  estado: Equipo['equ_estado'];
+  codigoLaboratorio: number;
+}
