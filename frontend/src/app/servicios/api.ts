@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import {Equipo} from '../modelos/equipo';
 
 import {
   Credenciales,
@@ -38,5 +39,9 @@ export class Api {
       `${this.urlApi}/autenticacion/login`,
       credenciales
     );
+  }
+
+  listarEquipos(): Observable<Equipo[]>{
+    return this.http.get<Equipo[]>(`${this.urlApi}/equipos`);
   }
 }
