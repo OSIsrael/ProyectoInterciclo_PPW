@@ -52,4 +52,12 @@ export class Api {
       { headers: {Authorization: `Bearer ${token}`}}
     );
   }
+
+  actualizarEquipo(id: number, equipo: NuevoEquipo, token: string) {
+    return this.http.put<{ mensaje: string }>(
+      `${this.urlApi}/equipos/${id}`,
+      equipo,
+      { headers:{ Authorization: `Bearer ${token}`}}
+    );
+  }
 }

@@ -19,6 +19,7 @@ export class Inventario implements OnInit{
     readonly error = signal(false);
     readonly guardando = signal(false);
     readonly aviso = signal('');
+    readonly idEnEdicion = signal<number | null>(null);
 
     nuevo: NuevoEquipo = this.equipoVacio();
 
@@ -50,29 +51,55 @@ export class Inventario implements OnInit{
         });
     }
 
-    guardarEquipo(formulario: NgForm): void{
+    editarEquipo(equipo: Equipo): void {
+        this.idEnEdicion.set(equipo.equ_codigo);
+        this.aviso.set('');
+
+        this.nuevo = {
+            codigoInventario: equipo.equ_codigo_inventario,
+            tipo: equipo.equ_tipo,
+            estado: equipo.equ_estado,
+            codigoLaboratorio: equipo.lab_codigo
+        };
+    }
+
+    cancelarEdicion(formulario: NgForm): void {
+        this.idEnEdicion.set(null);
+        this.nuevo = this.equipoVacio();
+        formulario.resetForm(this.nuevo);
+        this.aviso.set('');
+    }
+
+    guardarEquipo(formulario: NgForm): void {
         if (formulario.invalid || this.guardando()) return;
 
         const token = this.autenticacion.obtenerToken();
+
         if (!token) {
-            this.aviso.set('Inicia sesión nuevamente para registrar el equipo.');
+            this.aviso.set('Inicia sesión nuevamente para guardar el equipo.');
             return;
         }
+
+        const id = this.idEnEdicion();
+        const peticion = id === null
+            ? this.api.crearEquipo(this.nuevo, token)
+            : this.api.actualizarEquipo(id, this.nuevo, token);
 
         this.guardando.set(true);
         this.aviso.set('');
 
-        this.api.crearEquipo(this.nuevo, token).subscribe({
+        peticion.subscribe({
             next: (respuesta) => {
-                this.aviso.set(respuesta.mensaje);
-                this.guardando.set(false);
-                this.nuevo = this.equipoVacio();
-                formulario.resetForm(this.nuevo);
-                this.cargarEquipos();
+            this.idEnEdicion.set(null);
+            this.nuevo = this.equipoVacio();
+            formulario.resetForm(this.nuevo);
+            this.guardando.set(false);
+            this.aviso.set(respuesta.mensaje);
+            this.cargarEquipos();
             },
-            error: (error) =>{
-                this.guardando.set(false);
-                this.aviso.set(error.error?.mensaje ?? 'No se pudo registrar el equipo.');
+            error: (error) => {
+            this.guardando.set(false);
+            this.aviso.set(error.error?.mensaje ?? 'No se pudo guardar el equipo.');
             }
         });
     }
