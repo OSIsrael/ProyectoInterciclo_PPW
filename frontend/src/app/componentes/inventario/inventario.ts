@@ -8,7 +8,8 @@ import {NuevoEquipo} from '../../modelos/equipo';
 @Component({
     selector: 'app-inventario',
     imports: [FormsModule],
-    templateUrl: './inventario.html'
+    templateUrl: './inventario.html',
+    styleUrl: './inventario.css'
 })
 export class Inventario implements OnInit{
     private readonly api = inject(Api);
