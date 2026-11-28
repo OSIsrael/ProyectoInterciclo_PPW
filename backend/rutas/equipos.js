@@ -94,4 +94,32 @@ router.put('/:id',(solicitud,respuesta)=>{
     }
 });
 
+router.delete('/:id', (solicitud, respuesta) => {
+    const codigoEquipo = Number(solicitud.params.id);
+
+    if (!Number.isSafeInteger(codigoEquipo) || codigoEquipo < 1) {
+        return respuesta.status(400).json({ mensaje: 'Código de equipo inválido.' });
+    }
+
+    try {
+        const cambios = equipos.eliminarEquipo(codigoEquipo);
+
+        if (cambios === 0) {
+            return respuesta.status(404).json({mensaje: 'Equipo no encontrado.' });
+        }
+
+        return respuesta.json({ mensaje: 'Equipo eliminado correctamente.' });
+
+    } catch (error){
+        if (error.errcode === 787) {
+            return respuesta.status(409).json({
+                mensaje: 'El equipo tiene reservas o incidencias asociadas.'
+            });
+        }
+
+        console.error(error);
+        return respuesta.status(500).json({ mensaje: 'Ocurrió un error al eliminar el equipo.' });
+    }
+});
+
 module.exports = router;

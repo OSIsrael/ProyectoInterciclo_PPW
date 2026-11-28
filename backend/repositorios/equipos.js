@@ -52,10 +52,19 @@ function actualizarEquipo(codigoEquipo, codigoInventario, tipo, estado, codigoLa
     return resultado.changes;
 }
 
+//funcion para eliminar un equipo el ADMIN
+function eliminarEquipo(codigoEquipo) {
+    const consulta = baseDatos.prepare(`
+        DELETE FROM GRL_EQUIPOS WHERE equ_codigo = ?
+    `);
+    return consulta.run(codigoEquipo).changes;
+}
+
 module.exports = 
 {listarPorLaboratorio, 
 buscarPorInventario, 
 crearEquipo, 
 listarEquipos,
-actualizarEquipo};
+actualizarEquipo,
+eliminarEquipo};
 
