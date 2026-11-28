@@ -60,4 +60,11 @@ export class Api {
       { headers:{ Authorization: `Bearer ${token}`}}
     );
   }
+
+  eliminarEquipo(id: number, token: string) {
+    return this.http.delete<{ mensaje: string }>(
+        `${this.urlApi}/equipos/${id}`,
+        { headers: { Authorization: `Bearer ${token}`}}
+    );
+}
 }

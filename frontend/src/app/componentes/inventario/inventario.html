@@ -80,6 +80,13 @@
                     <button type="button" (click)="editarEquipo(equipo)" 
                         [disabled]="guardando()">
                         Editar
+                    </button>
+
+                    <button type="button"
+                        (click)="eliminarEquipo(equipo, formulario)"
+                            [disabled]="guardando()">
+                        Eliminar
+                    </button>
                 </td>
             </tr>
             }

@@ -104,6 +104,42 @@ export class Inventario implements OnInit{
         });
     }
 
+    eliminarEquipo(equipo: Equipo, formulario: NgForm): void{
+        if (this.guardando()) return;
+        const token = this.autenticacion.obtenerToken();
+
+        if (!token) {
+            this.aviso.set('Inicia sesión nuevamente para eliminar el equipo.');
+            return;
+        }
+
+        const confirmado = window.confirm(
+            `¿Eliminar el equipo ${equipo.equ_codigo_inventario}?`
+        );
+
+        if (!confirmado) return;
+
+        this.guardando.set(true);
+        this.aviso.set('');
+
+        this.api.eliminarEquipo(equipo.equ_codigo, token).subscribe({
+            next: (respuesta) => {
+            if (this.idEnEdicion() === equipo.equ_codigo){
+                this.cancelarEdicion(formulario);
+            }
+
+            this.guardando.set(false);
+            this.aviso.set(respuesta.mensaje);
+            this.cargarEquipos();
+            },
+
+            error: (error) =>{
+            this.guardando.set(false);
+            this.aviso.set(error.error?.mensaje ?? 'No se pudo eliminar el equipo.');
+            }
+        });
+    }
+
     ngOnInit(): void {
         this.cargarEquipos();
     }
