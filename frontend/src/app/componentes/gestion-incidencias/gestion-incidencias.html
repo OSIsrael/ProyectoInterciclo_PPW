@@ -1,0 +1,185 @@
+<section aria-labelledby="titulo-gestion">
+    <h2 id="titulo-gestion">Gestión de incidencias</h2>
+
+    <p class="descripcion">
+        Consulta los daños reportados y actualiza el estado
+        de las incidencias y sus equipos.
+    </p>
+
+    <button type="button" (click)="cancelarGestion(); cargarIncidencias()" [disabled]="cargando() || guardando()">
+        Actualizar listado
+    </button>
+
+    @if (aviso()) {
+        <p class="mensaje-exito" role="status">
+            {{ aviso() }}
+        </p>
+    }
+
+    @if (error()) {
+        <p class="mensaje-error" role="alert">
+            {{ error() }}
+        </p>
+    }
+
+    @if (cargando()) {
+
+        <p role="status">Cargando incidencias…</p>
+
+    } @else if (incidencias().length === 0 && !error()) {
+        <p>No hay incidencias para mostrar.</p>
+
+    } @else if (incidencias().length > 0) {
+
+        <div class="lista-incidencias">
+            @for (incidencia of incidencias();
+
+            track incidencia.inc_codigo) {
+
+                <article class="tarjeta-incidencia">
+
+                    <header class="encabezado-incidencia">
+
+                        <h3>Incidencia #{{ incidencia.inc_codigo }}</h3>
+
+                        <span class="prioridad" [class.alta]="incidencia.inc_prioridad === 'A'"
+                            [class.media]="incidencia.inc_prioridad === 'M'" [class.baja]="incidencia.inc_prioridad === 'B'">
+
+                            {{ prioridades[incidencia.inc_prioridad] }}
+
+                        </span>
+
+                    </header>
+
+                    <div class="datos-incidencia">
+
+                        <p>
+                            <strong>Equipo:</strong>
+                            {{ incidencia.equ_codigo_inventario }}
+                            — {{ incidencia.equ_tipo }}
+                        </p>
+
+                        <p>
+                            <strong>Laboratorio:</strong>
+                            {{ incidencia.lab_nombre }}
+                        </p>
+
+                        <p>
+                            <strong>Reportado por:</strong>
+                            {{ incidencia.reportado_por }}
+                        </p>
+
+                        <p>
+                            <strong>Fecha de reporte (UTC):</strong>
+                            {{ incidencia.inc_fecha_reporte }}
+                        </p>
+
+                        <p>
+                            <strong>Estado de incidencia:</strong>
+                            {{ estadosIncidencia[incidencia.inc_estado] }}
+                        </p>
+
+                        <p>
+                            <strong>Estado del equipo:</strong>
+                            {{ estadosEquipo[incidencia.equ_estado] }}
+                        </p>
+
+                    </div>
+
+                    <p>
+                        <strong>Descripción:</strong>
+                        {{ incidencia.inc_descripcion }}
+                    </p>
+
+                    @if (incidencia.inc_comentario_admin) {
+                        <p>
+                            <strong>Comentario administrativo:</strong>
+                            {{ incidencia.inc_comentario_admin }}
+                        </p>
+                    }
+
+                    <button type="button" (click)="seleccionarIncidencia(incidencia)" [disabled]="guardando()">
+                        Gestionar incidencia
+                    </button>
+
+                    @if (seleccionada()?.inc_codigo === incidencia.inc_codigo) {
+
+                        <form #formulario="ngForm" (ngSubmit)="guardarGestion(formulario)">
+
+                            <fieldset [disabled]="guardando()">
+
+                                <legend>Actualizar incidencia</legend>
+
+                                <div class="campos-estados">
+
+                                    <div class="campo">
+
+                                        <label for="estadoIncidencia">
+                                            Estado de incidencia
+                                        </label>
+
+                                        <select id="estadoIncidencia" name="estadoIncidencia" [(ngModel)]="gestion.estadoIncidencia" required>
+
+                                            <option value="P">Pendiente</option>
+                                            <option value="E">En proceso</option>
+                                            <option value="R">Resuelta</option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="campo">
+
+                                        <label for="estadoEquipoIncidencia">
+                                            Estado del equipo
+                                        </label>
+
+                                        <select id="estadoEquipoIncidencia" name="estadoEquipo" [(ngModel)]="gestion.estadoEquipo" required>
+
+                                            <option value="O">Operativo</option>
+                                            <option value="D">Dañado</option>
+                                            <option value="R">En reparación</option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="campo">
+
+                                    <label for="comentarioAdmin">
+                                        Comentario administrativo
+                                    </label>
+
+                                    <textarea id="comentarioAdmin" name="comentario" rows="3" [(ngModel)]="gestion.comentario"
+                                        placeholder="Describe las acciones realizadas...">
+                                    </textarea>
+
+                                </div>
+
+                                <div class="acciones">
+
+                                    <button type="submit" [disabled]="formulario.invalid || guardando()">
+                                        {{ guardando() ? 'Guardando…' : 'Guardar cambios' }}
+                                    </button>
+
+                                    <button type="button" class="boton-secundario" (click)="cancelarGestion()">
+                                        Cancelar
+                                    </button>
+
+                                </div>
+
+                            </fieldset>
+
+                        </form>
+
+                    }
+
+                </article>
+
+            }
+        
+        </div>
+    }
+</section>

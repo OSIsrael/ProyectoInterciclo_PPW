@@ -6,10 +6,11 @@ import { Autenticacion } from '../../servicios/autenticacion';
 import { UsuarioAutenticado } from '../../modelos/autenticacion';
 
 import { ReporteIncidencias } from '../reporte-incidencias/reporte-incidencias';
+import { GestionIncidencias } from '../gestion-incidencias/gestion-incidencias';
 
 @Component({
     selector: 'app-bienvenida',
-    imports: [Inventario, ReporteIncidencias],
+    imports: [Inventario, ReporteIncidencias, GestionIncidencias],
     templateUrl: './bienvenida.html',
     styleUrl: './bienvenida.css'
 })

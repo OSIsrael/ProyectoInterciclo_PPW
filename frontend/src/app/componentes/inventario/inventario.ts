@@ -39,13 +39,17 @@ export class Inventario implements OnInit{
         R: 'En reparación'
     }
 
-    cargarEquipos(): void{
+    cargarEquipos(): void {
+
+        this.cargando.set(true);
+        this.error.set(false);
+
         this.api.listarEquipos().subscribe({
-            next:(lista) => {
+            next: (lista) => {
                 this.equipos.set(lista);
                 this.cargando.set(false);
             },
-            error: () =>{
+            error: () => {
                 this.error.set(true);
                 this.cargando.set(false);
             }
