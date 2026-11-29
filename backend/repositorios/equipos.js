@@ -19,6 +19,16 @@ function buscarPorInventario(codigoInventario){
     return consulta.get(codigoInventario);
 }
 
+//buscar un equipo en especifico en la BD
+//antes de registrar una incidencia
+function buscarPorCodigo(codigoEquipo){
+    const consulta = baseDatos.prepare(`
+        SELECT equ_codigo FROM GRL_EQUIPOS
+        WHERE equ_codigo = ?
+    `);
+    return consulta.get(codigoEquipo);
+}
+
 function crearEquipo(codigoInventario, tipo, estado, codigoLaboratorio){
     const consulta = baseDatos.prepare(`
         INSERT INTO GRL_EQUIPOS(
@@ -66,5 +76,6 @@ buscarPorInventario,
 crearEquipo, 
 listarEquipos,
 actualizarEquipo,
-eliminarEquipo};
+eliminarEquipo,
+buscarPorCodigo};
 
