@@ -5,53 +5,53 @@ import { Inventario } from '../inventario/inventario';
 import { Autenticacion } from '../../servicios/autenticacion';
 import { UsuarioAutenticado } from '../../modelos/autenticacion';
 
+import { ReporteIncidencias } from '../reporte-incidencias/reporte-incidencias';
+
 @Component({
-  selector: 'app-bienvenida',
-  imports: [Inventario],
-  templateUrl: './bienvenida.html',
-  styleUrl: './bienvenida.css'
+    selector: 'app-bienvenida',
+    imports: [Inventario, ReporteIncidencias],
+    templateUrl: './bienvenida.html',
+    styleUrl: './bienvenida.css'
 })
 export class Bienvenida implements OnInit {
 
-  private readonly autenticacion = inject(Autenticacion);
-  private readonly router = inject(Router);
+    private readonly autenticacion = inject(Autenticacion);
+    private readonly router = inject(Router);
 
-  usuario: UsuarioAutenticado | null = null;
+    usuario: UsuarioAutenticado | null = null;
 
-  // Recuperar los datos de la sesion
-  ngOnInit(): void {
+    // Recuperar los datos de la sesion
+    ngOnInit(): void {
 
-    this.usuario = this.autenticacion.obtenerUsuario();
+        this.usuario = this.autenticacion.obtenerUsuario();
 
-    if (!this.usuario || !this.autenticacion.sesionActiva()) {
-      this.router.navigate(['/inicio-sesion']);
+        if (!this.usuario || !this.autenticacion.sesionActiva()) {
+            this.router.navigate(['/inicio-sesion']);
+        }
     }
-  }
 
-  // Obtener el nombre completo del rol
-  obtenerRol(): string {
+    // Obtener el nombre completo del rol
+    obtenerRol(): string {
 
-    switch (this.usuario?.usu_rol) {
+        switch (this.usuario?.usu_rol) {
 
-      case 'A':
-        return 'Administrador';
+            case 'A':
+                return 'Administrador';
 
-      case 'D':
-        return 'Docente';
+            case 'D':
+                return 'Docente';
 
-      case 'E':
-        return 'Estudiante';
+            case 'E':
+                return 'Estudiante';
 
-      default:
-        return 'Desconocido';
+            default:
+                return 'Desconocido';
+        }
     }
-  }
 
-  // Cerrar la sesion usuario
-  cerrarSesion(): void {
-
-    this.autenticacion.cerrarSesion();
-
-    this.router.navigate(['/inicio-sesion']);
-  }
+    // Cerrar la sesion usuario
+    cerrarSesion(): void {
+        this.autenticacion.cerrarSesion();
+        this.router.navigate(['/inicio-sesion']);
+    }
 }

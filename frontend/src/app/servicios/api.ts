@@ -3,12 +3,17 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import {Equipo, NuevoEquipo} from '../modelos/equipo';
 
-import {
+import{
   Credenciales,
   RespuestaAutenticacion
-} from '../modelos/autenticacion';
+}from '../modelos/autenticacion';
 
-// Estructura de la respuesta del servidor
+import{
+  NuevaIncidencia, 
+  RespuestaIncidencia
+}from '../modelos/incidencia';
+
+//estructura de la respuesta del servidor
 interface RespuestaBaseDatos {
   mensaje: string;
   version: string;
@@ -66,5 +71,18 @@ export class Api {
         `${this.urlApi}/equipos/${id}`,
         { headers: { Authorization: `Bearer ${token}`}}
     );
-}
+  }
+
+
+  //envia datos del formulario a traves de post y adjunta token JWT
+  crearIncidencia(
+    incidencia: NuevaIncidencia,
+    token: string
+  ): Observable<RespuestaIncidencia>{
+    return this.http.post<RespuestaIncidencia>(
+        `${this.urlApi}/incidencias`,
+        incidencia,
+        {headers: { Authorization: `Bearer ${token}`}}
+    );
+  }
 }
