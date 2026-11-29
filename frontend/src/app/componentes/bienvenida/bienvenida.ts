@@ -1,12 +1,13 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { Inventario } from '../inventario/inventario';
 
 import { Autenticacion } from '../../servicios/autenticacion';
 import { UsuarioAutenticado } from '../../modelos/autenticacion';
 
 @Component({
   selector: 'app-bienvenida',
-  imports: [],
+  imports: [Inventario],
   templateUrl: './bienvenida.html',
   styleUrl: './bienvenida.css'
 })

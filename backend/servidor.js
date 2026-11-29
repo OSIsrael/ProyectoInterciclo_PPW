@@ -6,9 +6,12 @@ require('dotenv').config({
     path: ruta.join(__dirname, '.env')
 });
 const baseDatos = require('./base_datos/conexion');
+
 const autenticacionRutas = require('./rutas/autenticacion_rutas');
 const horariosRutas = require('./rutas/horariosRutas');
 const reservasRutas = require('./rutas/reservasRutas');
+const rutaEquipos = require('./rutas/equipos');
+
 
 //aplicacion express
 const aplicacion = express();
@@ -20,6 +23,7 @@ aplicacion.use(cors({
 }));
 
 aplicacion.use(express.json());
+aplicacion.use('/api/equipos', rutaEquipos);
 
 // Rutas de autenticacion
 aplicacion.use('/api/autenticacion', autenticacionRutas);

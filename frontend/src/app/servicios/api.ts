@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import {Equipo, NuevoEquipo} from '../modelos/equipo';
 
 import {
   Credenciales,
@@ -39,4 +40,31 @@ export class Api {
       credenciales
     );
   }
+
+  listarEquipos(): Observable<Equipo[]>{
+    return this.http.get<Equipo[]>(`${this.urlApi}/equipos`);
+  }
+
+  crearEquipo(equipo: NuevoEquipo, token: string){
+    return this.http.post<{ mensaje: string; codigoEquipo: number }>(
+      `${this.urlApi}/equipos`,
+      equipo,
+      { headers: {Authorization: `Bearer ${token}`}}
+    );
+  }
+
+  actualizarEquipo(id: number, equipo: NuevoEquipo, token: string) {
+    return this.http.put<{ mensaje: string }>(
+      `${this.urlApi}/equipos/${id}`,
+      equipo,
+      { headers:{ Authorization: `Bearer ${token}`}}
+    );
+  }
+
+  eliminarEquipo(id: number, token: string) {
+    return this.http.delete<{ mensaje: string }>(
+        `${this.urlApi}/equipos/${id}`,
+        { headers: { Authorization: `Bearer ${token}`}}
+    );
+}
 }
