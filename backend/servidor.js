@@ -11,8 +11,10 @@ const baseDatos = require('./base_datos/conexion');
 const autenticacionRutas = require('./rutas/autenticacion_rutas');
 const horariosRutas = require('./rutas/horariosRutas');
 const reservasRutas = require('./rutas/reservasRutas');
+
 const rutaEquipos = require('./rutas/equipos');
 const rutaIncidencias = require('./rutas/incidencias');
+const rutaNotificaciones = require('./rutas/notificaciones');
 
 //aplicacion express
 const aplicacion = express();
@@ -26,6 +28,7 @@ aplicacion.use(cors({
 aplicacion.use(express.json());
 aplicacion.use('/api/equipos', rutaEquipos);
 aplicacion.use('/api/incidencias', rutaIncidencias);
+aplicacion.use('/api/notificaciones', rutaNotificaciones);
 
 // Rutas de autenticacion
 aplicacion.use('/api/autenticacion', autenticacionRutas);
