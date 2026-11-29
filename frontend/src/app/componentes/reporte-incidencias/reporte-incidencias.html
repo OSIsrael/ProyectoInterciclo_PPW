@@ -1,0 +1,74 @@
+<section aria-labelledby="titulo-incidencias">
+    <h2 id="titulo-incidencias">Reportar incidencia</h2>
+
+    <p class="descripcion">
+        Registra un daño o problema que hayas tenido con un equipo del laboratorio.
+    </p>
+
+    @if (cargando()) {
+    <p role="status">Cargando equipos…</p>
+
+    }@else if (errorCarga()) {
+    <p role="alert">No se pudieron cargar los equipos.</p>
+
+    <button type="button" (click)="cargarEquipos()">
+        Reintentar
+    </button>
+
+    }@else if (equipos().length === 0) {
+    <p>No existen equipos registrados.</p>
+
+    }@else{
+    <form #formulario="ngForm" (ngSubmit)="registrarIncidencia(formulario)">
+
+        <fieldset [disabled]="guardando()">
+            <legend>Datos de la incidencia</legend>
+
+            <div class="campo">
+                <label for="equipoIncidencia">Equipo</label>
+                <select id="equipoIncidencia" name="codigoEquipo" [(ngModel)]="codigoEquipo" required>
+                    <option [ngValue]="null" disabled>Selecciona un equipo</option>
+
+                    @for (equipo of equipos(); track equipo.equ_codigo) {
+                    <option [ngValue]="equipo.equ_codigo">
+                        {{ equipo.equ_codigo_inventario }}
+                        — {{ equipo.equ_tipo }}
+                        — {{ equipo.lab_nombre }}
+                    </option>
+                    }
+                </select>
+
+            </div>
+
+            <div class="campo">
+                <label for="descripcionIncidencia">
+                    Descripción del problema
+                </label>
+
+                <textarea id="descripcionIncidencia" name="descripcion" [(ngModel)]="descripcion" rows="4"
+                    placeholder="Describe el daño encontrado..." required>
+                </textarea>
+            </div>
+
+            <div class="campo">
+                <label for="prioridadIncidencia">Prioridad</label>
+
+                <select id="prioridadIncidencia" name="prioridad" [(ngModel)]="prioridad" required>
+                    <option value="B">Baja</option>
+                    <option value="M">Media</option>
+                    <option value="A">Alta</option>
+                </select>
+            </div>
+
+            <button type="submit" [disabled]="formulario.invalid || guardando()">
+                {{ guardando() ? 'Registrando…' : 'Registrar incidencia' }}
+            </button>
+
+        </fieldset>
+    </form>
+    }
+    @if (error()) {<p class="mensaje-error" role="alert">{{ error() }}</p>}
+
+    @if (aviso()) {<p class="mensaje-exito" role="status">{{ aviso() }}</p>}
+
+</section>

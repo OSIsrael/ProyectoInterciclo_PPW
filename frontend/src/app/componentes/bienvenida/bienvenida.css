@@ -1,141 +1,143 @@
 /* Página de bienvenida */
 :host {
-  display: block;
-  font-family: Arial, sans-serif;
+	display: block;
+	font-family: Arial, sans-serif;
 }
 
 .contenedor-bienvenida {
-  min-height: 100dvh;
-  background-color: #ededf2;
+	min-height: 100dvh;
+	background-color: #ededf2;
 }
 
 /* Encabezado */
 .barra-superior {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 20px 40px;
-  background-color: #420d0d;
-  color: white;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 20px 40px;
+	background-color: #420d0d;
+	color: white;
 }
 
 .titulo-sistema h2 {
-  margin: 0;
-  font-size: 20px;
+	margin: 0;
+	font-size: 20px;
 }
 
 .titulo-sistema p {
-  margin: 5px 0 0;
-  font-size: 13px;
-  color: #f0dddd;
+	margin: 5px 0 0;
+	font-size: 13px;
+	color: #f0dddd;
 }
 
 .boton-salir {
-  padding: 12px 20px;
-  border: 1px solid white;
-  border-radius: 8px;
-  background-color: transparent;
-  color: white;
-  font-family: inherit;
-  font-weight: bold;
-  cursor: pointer;
+	padding: 12px 20px;
+	border: 1px solid white;
+	border-radius: 8px;
+	background-color: transparent;
+	color: white;
+	font-family: inherit;
+	font-weight: bold;
+	cursor: pointer;
 }
 
 .boton-salir:hover {
-  background-color: #652222;
+	background-color: #652222;
 }
 
 .boton-salir:focus-visible {
-  outline: 3px solid white;
-  outline-offset: 3px;
+	outline: 3px solid white;
+	outline-offset: 3px;
 }
 
 /* Distribución de la tarjeta y el inventario */
 .contenido {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.5rem 1rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.5rem;
+	padding: 1.5rem 1rem;
 }
 
 .tarjeta-usuario,
-.contenido > app-inventario {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 68rem;
-  min-width: 0;
+.contenido>app-inventario,
+.contenido>app-reporte-incidencias {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 68rem;
+	min-width: 0;
 }
 
-.contenido > app-inventario {
-  display: block;
+.contenido>app-inventario,
+.contenido>app-reporte-incidencias {
+	display: block;
 }
 
 /* Datos del usuario */
 .tarjeta-usuario {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem 1.5rem;
-  padding: 1.25rem 1.5rem;
-  border-radius: 16px;
-  background-color: white;
-  box-shadow: 0 5px 20px rgb(0 0 0 / 10%);
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.75rem 1.5rem;
+	padding: 1.25rem 1.5rem;
+	border-radius: 16px;
+	background-color: white;
+	box-shadow: 0 5px 20px rgb(0 0 0 / 10%);
 }
 
 .tarjeta-usuario h1,
-.tarjeta-usuario > p,
+.tarjeta-usuario>p,
 .tarjeta-usuario hr,
 .estado-sesion {
-  grid-column: 1 / -1;
-  margin: 0;
+	grid-column: 1 / -1;
+	margin: 0;
 }
 
 .tarjeta-usuario h1 {
-  font-size: 1.6rem;
-  color: #420d0d;
+	font-size: 1.6rem;
+	color: #420d0d;
 }
 
-.tarjeta-usuario > p {
-  color: #64748b;
+.tarjeta-usuario>p {
+	color: #64748b;
 }
 
 .tarjeta-usuario hr {
-  border: 0;
-  border-top: 1px solid #e2e8f0;
+	border: 0;
+	border-top: 1px solid #e2e8f0;
 }
 
 .dato {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: #334155;
-  overflow-wrap: anywhere;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	color: #334155;
+	overflow-wrap: anywhere;
 }
 
 .estado-sesion {
-  justify-self: start;
-  padding: 0.35rem 0.8rem;
-  border-radius: 8px;
-  background-color: #dcfce7;
-  color: #166534;
-  font-weight: bold;
+	justify-self: start;
+	padding: 0.35rem 0.8rem;
+	border-radius: 8px;
+	background-color: #dcfce7;
+	color: #166534;
+	font-weight: bold;
 }
 
 /* Pantallas pequeñas */
 @media (max-width: 640px) {
-  .barra-superior {
-    flex-direction: column;
-    padding: 1rem;
-    text-align: center;
-  }
+	.barra-superior {
+		flex-direction: column;
+		padding: 1rem;
+		text-align: center;
+	}
 
-  .boton-salir {
-    width: 100%;
-  }
+	.boton-salir {
+		width: 100%;
+	}
 
-  .tarjeta-usuario {
-    grid-template-columns: 1fr;
-    padding: 1rem;
-  }
+	.tarjeta-usuario {
+		grid-template-columns: 1fr;
+		padding: 1rem;
+	}
 }
