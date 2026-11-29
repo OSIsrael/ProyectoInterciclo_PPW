@@ -70,6 +70,14 @@ function eliminarEquipo(codigoEquipo) {
     return consulta.run(codigoEquipo).changes;
 }
 
+//Actualizar el estado de UN equipo
+function actualizarEstadoEquipo(codigoEquipo, estado){
+    const consulta = baseDatos.prepare(`
+        UPDATE GRL_EQUIPOS SET equ_estado = ? WHERE equ_codigo = ?  
+    `)
+    return consulta.run(estado, codigoEquipo).changes;
+}
+
 module.exports = 
 {listarPorLaboratorio, 
 buscarPorInventario, 
@@ -77,5 +85,6 @@ crearEquipo,
 listarEquipos,
 actualizarEquipo,
 eliminarEquipo,
-buscarPorCodigo};
+buscarPorCodigo,
+actualizarEstadoEquipo};
 

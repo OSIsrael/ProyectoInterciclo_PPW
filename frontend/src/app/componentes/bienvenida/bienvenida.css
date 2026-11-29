@@ -61,17 +61,19 @@
 }
 
 .tarjeta-usuario,
-.contenido>app-inventario,
-.contenido>app-reporte-incidencias {
-	box-sizing: border-box;
-	width: 100%;
-	max-width: 68rem;
-	min-width: 0;
+.contenido > app-inventario,
+.contenido > app-reporte-incidencias,
+.contenido > app-gestion-incidencias {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 68rem;
+    min-width: 0;
 }
 
-.contenido>app-inventario,
-.contenido>app-reporte-incidencias {
-	display: block;
+.contenido > app-inventario,
+.contenido > app-reporte-incidencias,
+.contenido > app-gestion-incidencias {
+    display: block;
 }
 
 /* Datos del usuario */
