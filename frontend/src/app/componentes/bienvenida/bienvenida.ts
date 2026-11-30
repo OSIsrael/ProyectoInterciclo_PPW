@@ -1,16 +1,16 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
-// import { Inventario } from '../inventario/inventario';
-// import { ReporteIncidencias } from '../reporte-incidencias/reporte-incidencias';
-// import { GestionIncidencias } from '../gestion-incidencias/gestion-incidencias';
+import { Inventario } from '../inventario/inventario';
+import { ReporteIncidencias } from '../reporte-incidencias/reporte-incidencias';
+import { GestionIncidencias } from '../gestion-incidencias/gestion-incidencias';
 
 import { Autenticacion } from '../../servicios/autenticacion';
 import { UsuarioAutenticado } from '../../modelos/autenticacion';
 
 @Component({
   selector: 'app-bienvenida',
-  // imports: [Inventario, ReporteIncidencias, GestionIncidencias],
+  imports: [Inventario, ReporteIncidencias, GestionIncidencias],
   templateUrl: './bienvenida.html',
   styleUrl: './bienvenida.css'
 })

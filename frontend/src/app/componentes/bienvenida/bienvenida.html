@@ -1,59 +1,69 @@
 @if (usuario) {
 
-  <div class="contenedor-bienvenida">
+<div class="contenedor-bienvenida">
 
     <header class="barra-superior">
 
-      <div class="titulo-sistema">
-        <h2>Gestión de Reservas de Laboratorios</h2>
-        <p>Universidad Politécnica Salesiana</p>
-      </div>
+        <div class="titulo-sistema">
+            <h2>Gestión de Reservas de Laboratorios</h2>
+            <p>Universidad Politécnica Salesiana</p>
+        </div>
 
-      <button
-        class="boton-salir"
-        (click)="cerrarSesion()"
-      >
-        Cerrar sesión
-      </button>
+        <button class="boton-salir" (click)="cerrarSesion()"> Cerrar sesión</button>
 
     </header>
 
     <main class="contenido">
 
-      <div class="tarjeta-usuario">
+        <div class="tarjeta-usuario">
 
-        <h1>Bienvenido, {{ usuario.usu_nombre }}</h1>
+            <h1>Bienvenido, {{ usuario.usu_nombre }}</h1>
 
-        <p>Has iniciado sesión correctamente.</p>
+            <p>Has iniciado sesión correctamente.</p>
 
-        <hr>
+            <hr>
 
-        <div class="dato">
-          <strong>Nombre completo:</strong>
-          <span>
-                        {{ usuario.usu_nombre }}
-            {{ usuario.usu_apellido }}
-                    </span>
+            <div class="dato">
+                <strong>Nombre completo:</strong>
+                <span>
+                    {{ usuario.usu_nombre }}
+                    {{ usuario.usu_apellido }}
+                </span>
+            </div>
+
+            <div class="dato">
+                <strong>Nombre de usuario:</strong>
+                <span>{{ usuario.usu_username }}</span>
+            </div>
+
+            <div class="dato">
+                <strong>Rol:</strong>
+                <span>{{ obtenerRol() }}</span>
+            </div>
+
+            <div class="estado-sesion">
+                Sesión activa
+            </div>
         </div>
 
-        <div class="dato">
-          <strong>Nombre de usuario:</strong>
-          <span>{{ usuario.usu_username }}</span>
-        </div>
+        @if (usuario.usu_rol === 'A') {
 
-        <div class="dato">
-          <strong>Rol:</strong>
-          <span>{{ obtenerRol() }}</span>
-        </div>
+            <app-inventario #inventario></app-inventario>
 
-        <div class="estado-sesion">
-          Sesión activa
-        </div>
+            <app-gestion-incidencias
+                (gestionActualizada)="inventario.cargarEquipos()">
+            </app-gestion-incidencias>
 
-      </div>
+        }
+
+        @if (usuario.usu_rol === 'D' || usuario.usu_rol === 'E') {
+
+            <app-reporte-incidencias></app-reporte-incidencias>
+
+        }
 
     </main>
 
-  </div>
+</div>
 
 }
