@@ -1,12 +1,16 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
+// import { Inventario } from '../inventario/inventario';
+// import { ReporteIncidencias } from '../reporte-incidencias/reporte-incidencias';
+// import { GestionIncidencias } from '../gestion-incidencias/gestion-incidencias';
+
 import { Autenticacion } from '../../servicios/autenticacion';
 import { UsuarioAutenticado } from '../../modelos/autenticacion';
 
 @Component({
   selector: 'app-bienvenida',
-  imports: [],
+  // imports: [Inventario, ReporteIncidencias, GestionIncidencias],
   templateUrl: './bienvenida.html',
   styleUrl: './bienvenida.css'
 })
@@ -41,17 +45,18 @@ export class Bienvenida implements OnInit {
 
       error: (error) => {
 
-        console.error('Error al consultar el perfil:', error.status);
+        console.error(
+          'Error al consultar el perfil:',
+          error.status
+        );
 
         if (error.status === 401 || error.status === 403) {
 
           this.cerrarSesion();
-
         }
       }
 
     });
-
   }
 
   // Obtener el nombre completo del rol
@@ -73,7 +78,7 @@ export class Bienvenida implements OnInit {
     }
   }
 
-  // Cerrar la sesion usuario
+  // Cerrar la sesion del usuario
   cerrarSesion(): void {
 
     this.autenticacion.cerrarSesion();
