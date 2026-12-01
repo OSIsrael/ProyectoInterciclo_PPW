@@ -4,15 +4,21 @@ import { Router } from '@angular/router';
 import { Inventario } from '../inventario/inventario';
 import { ReporteIncidencias } from '../reporte-incidencias/reporte-incidencias';
 import { GestionIncidencias } from '../gestion-incidencias/gestion-incidencias';
-
+import { RouterLink } from '@angular/router';
 import { Autenticacion } from '../../servicios/autenticacion';
 import { UsuarioAutenticado } from '../../modelos/autenticacion';
 
 @Component({
   selector: 'app-bienvenida',
-  imports: [Inventario, ReporteIncidencias, GestionIncidencias],
+  imports: [
+    Inventario,
+    ReporteIncidencias,
+    GestionIncidencias,
+    RouterLink
+  ],
   templateUrl: './bienvenida.html',
   styleUrl: './bienvenida.css'
+
 })
 export class Bienvenida implements OnInit {
 

@@ -13,6 +13,8 @@ const horariosRutas = require('./rutas/horariosRutas');
 const reservasRutas = require('./rutas/reservasRutas');
 const rutaEquipos = require('./rutas/equipos');
 const rutaIncidencias = require('./rutas/incidencias');
+const usuariosRutas = require('./rutas/usuarios_rutas');
+
 
 //aplicacion express
 const aplicacion = express();
@@ -29,6 +31,9 @@ aplicacion.use('/api/incidencias', rutaIncidencias);
 
 // Rutas de autenticacion
 aplicacion.use('/api/autenticacion', autenticacionRutas);
+
+// Rutas para la gestion de usuarios
+aplicacion.use('/api/usuarios', usuariosRutas);
 
 // Ruta de prueba servidor
 aplicacion.get('/api', (solicitud, respuesta) => {

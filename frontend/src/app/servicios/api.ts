@@ -3,6 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import {
+  DatosUsuario,
+  RespuestaUsuarios,
+  RespuestaUsuario
+} from '../modelos/usuario';
+
+import {
   Credenciales,
   RespuestaAutenticacion,
   RespuestaPerfil
@@ -175,6 +181,60 @@ export class Api {
         headers: {
           Authorization: `Bearer ${token}`
         }
+      }
+    );
+  }
+  // ==========================================
+// GESTION DE USUARIOS - PERSONA 1
+// ==========================================
+
+// Listar todos los usuarios
+  listarUsuarios(): Observable<RespuestaUsuarios> {
+
+    return this.http.get<RespuestaUsuarios>(
+      `${this.urlApi}/usuarios`
+    );
+  }
+
+// Consultar un usuario por su codigo
+  obtenerUsuario(codigo: number): Observable<RespuestaUsuario> {
+
+    return this.http.get<RespuestaUsuario>(
+      `${this.urlApi}/usuarios/${codigo}`
+    );
+  }
+
+// Registrar un nuevo usuario
+  crearUsuario(usuario: DatosUsuario): Observable<RespuestaUsuario> {
+
+    return this.http.post<RespuestaUsuario>(
+      `${this.urlApi}/usuarios`,
+      usuario
+    );
+  }
+
+// Actualizar los datos de un usuario
+  actualizarUsuario(
+    codigo: number,
+    usuario: DatosUsuario
+  ): Observable<RespuestaUsuario> {
+
+    return this.http.put<RespuestaUsuario>(
+      `${this.urlApi}/usuarios/${codigo}`,
+      usuario
+    );
+  }
+
+// Activar o desactivar un usuario
+  cambiarEstadoUsuario(
+    codigo: number,
+    estado: 'A' | 'I'
+  ): Observable<RespuestaUsuario> {
+
+    return this.http.patch<RespuestaUsuario>(
+      `${this.urlApi}/usuarios/${codigo}/estado`,
+      {
+        usu_estado: estado
       }
     );
   }

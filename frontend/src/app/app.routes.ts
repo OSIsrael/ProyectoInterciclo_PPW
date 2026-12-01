@@ -8,6 +8,8 @@ import { ReservaEstudianteComponent } from './reservas/reserva-estudiante/reserv
 import { AprobacionAdminComponent } from './reservas/aprobacion-admin/aprobacion-admin';
 import { HistorialReservasComponent } from './reservas/historial-reservas/historial-reservas';
 import { autenticacionGuard } from './guards/autenticacion-guard';
+import { GestionUsuarios } from './componentes/gestion-usuarios/gestion-usuarios';
+import { rolesGuard } from './guards/roles-guard';
 
 export const routes: Routes = [
   {
@@ -47,6 +49,17 @@ export const routes: Routes = [
   {
     path: 'reservas/historial',
     component: HistorialReservasComponent
+  },
+  {
+    path: 'usuarios',
+    component: GestionUsuarios,
+    canActivate: [
+      autenticacionGuard,
+      rolesGuard
+    ],
+    data: {
+      roles: ['A']
+    }
   },
   {
     path: '**',

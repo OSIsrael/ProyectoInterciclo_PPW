@@ -54,6 +54,24 @@
                 (gestionActualizada)="inventario.cargarEquipos()">
             </app-gestion-incidencias>
 
+          <div class="modulo-usuarios">
+
+            <h3>Gestión de usuarios</h3>
+
+            <p>
+              Registra, consulta, edita, activa y desactiva
+              los usuarios del sistema.
+            </p>
+
+            <button
+              class="boton-gestion-usuarios"
+              routerLink="/usuarios"
+            >
+              Administrar usuarios
+            </button>
+
+          </div>
+
         }
 
         @if (usuario.usu_rol === 'D' || usuario.usu_rol === 'E') {
