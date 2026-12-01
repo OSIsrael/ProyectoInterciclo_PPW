@@ -29,7 +29,7 @@ router.post('/', verificarToken, permitirRoles('D', 'E'), (solicitud, respuesta)
             return respuesta.status(404).json({mensaje: 'El equipo no existe.'});
         }
 
-        const codigoIncidencia = incidencias.crearIncidencia(
+        const codigoIncidencia = incidencias.registrarConAlerta(
             codigoEquipo,
             solicitud.usuario.usu_codigo,
             descripcion.trim(),
