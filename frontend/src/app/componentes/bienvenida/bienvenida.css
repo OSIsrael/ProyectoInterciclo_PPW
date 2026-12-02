@@ -64,7 +64,8 @@
 .contenido > app-inventario,
 .contenido > app-reporte-incidencias,
 .contenido > app-gestion-incidencias,
-.contenido > app-notificaciones {
+.contenido > app-notificaciones,
+.contenido > app-reporte-ocupacion {
     box-sizing: border-box;
     width: 100%;
     max-width: 68rem;
@@ -74,7 +75,8 @@
 .contenido > app-inventario,
 .contenido > app-reporte-incidencias,
 .contenido > app-gestion-incidencias,
-.contenido > app-notificaciones {
+.contenido > app-notificaciones,
+.contenido > app-reporte-ocupacion {
     display: block;
 }
 

@@ -9,10 +9,12 @@ import { ReporteIncidencias } from '../reporte-incidencias/reporte-incidencias';
 import { GestionIncidencias } from '../gestion-incidencias/gestion-incidencias';
 
 import { Notificaciones } from '../notificaciones/notificaciones';
+import {ReporteOcupacionComponent} from '../reporte-ocupacion/reporte-ocupacion';
 
 @Component({
     selector: 'app-bienvenida',
-    imports: [Inventario, ReporteIncidencias, GestionIncidencias, Notificaciones],
+    imports: [Inventario, ReporteIncidencias, GestionIncidencias, 
+            Notificaciones, ReporteIncidencias],
     templateUrl: './bienvenida.html',
     styleUrl: './bienvenida.css'
 })
