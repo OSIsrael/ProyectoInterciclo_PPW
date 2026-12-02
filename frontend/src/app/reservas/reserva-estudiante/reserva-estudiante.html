@@ -12,13 +12,14 @@
   <form (ngSubmit)="reservarEquipo()" class="tarjeta formulario">
     <label>
       Estudiante:
-      <select [(ngModel)]="form.usu_codigo" name="estudiante" required>
-        @for (e of estudiantes; track e.usu_codigo) {
-          <option [value]="e.usu_codigo">{{ e.usu_nombre }} {{ e.usu_apellido }} ({{ e.usu_username }})</option>
-        }
-      </select>
-    </label>
 
+      <input
+        type="text"
+        [value]="(usuario?.usu_nombre || '') + ' ' + (usuario?.usu_apellido || '')"
+        readonly
+      />
+
+    </label>
     <label>
       Laboratorio:
       <select [(ngModel)]="form.lab_codigo" name="laboratorio" (change)="filtrarEquiposPorLab()" required>
@@ -59,6 +60,12 @@
       <input type="text" [(ngModel)]="form.res_motivo" name="motivo" placeholder="Ej. Desarrollo de proyecto integrador" />
     </label>
 
-    <button type="submit" class="btn-primario">Confirmar Reserva de Equipo</button>
+    <button
+      type="submit"
+      class="btn-primario"
+      [disabled]="laboratorios.length === 0 || equiposFiltrados.length === 0"
+    >
+      Confirmar Reserva de Equipo
+    </button>
   </form>
 </section>

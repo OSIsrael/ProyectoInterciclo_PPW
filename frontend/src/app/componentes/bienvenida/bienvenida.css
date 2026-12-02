@@ -1,192 +1,221 @@
-/* Pagina de bienvenida */
 :host {
-	display: block;
-	font-family: Arial, sans-serif;
+  display: block;
+  font-family: Arial, sans-serif;
 }
 
-.contenedor-bienvenida {
-	min-height: 100dvh;
-	background-color: #ededf2;
-}
+/* ==========================================
+   PANEL PRINCIPAL
+   ========================================== */
 
-/* Encabezado */
-.barra-superior {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 20px;
-	padding: 20px 40px;
-	background-color: #420d0d;
-	color: white;
-}
-
-.titulo-sistema h2 {
-	margin: 0;
-	font-size: 20px;
-}
-
-.titulo-sistema p {
-	margin: 5px 0 0;
-	font-size: 13px;
-	color: #f0dddd;
-}
-
-.boton-salir {
-	padding: 12px 20px;
-	border: 1px solid white;
-	border-radius: 8px;
-	background-color: transparent;
-	color: white;
-	font-family: inherit;
-	font-weight: bold;
-	cursor: pointer;
-}
-
-.boton-salir:hover {
-	background-color: #652222;
-}
-
-.boton-salir:focus-visible {
-	outline: 3px solid white;
-	outline-offset: 3px;
-}
-
-/* Distribución de la tarjeta y el inventario */
-.contenido {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 1.5rem;
-	padding: 1.5rem 1rem;
-}
-
-.tarjeta-usuario,
-.contenido > app-inventario,
-.contenido > app-reporte-incidencias,
-.contenido > app-gestion-incidencias,
-.contenido > app-notificaciones,
-.modulo-usuarios,
-.modulo-laboratorios {
+.panel-bienvenida {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px;
   box-sizing: border-box;
-  width: 100%;
-  max-width: 68rem;
-  min-width: 0;
 }
 
-.contenido > app-inventario,
-.contenido > app-reporte-incidencias,
-.contenido > app-gestion-incidencias,
-.contenido > app-notificaciones {
-    display: block;
+.encabezado-panel {
+  margin-bottom: 24px;
 }
 
-/* Datos del usuario */
-.tarjeta-usuario {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 0.75rem 1.5rem;
-	padding: 1.25rem 1.5rem;
-	border-radius: 16px;
-	background-color: white;
-	box-shadow: 0 5px 20px rgb(0 0 0 / 10%);
+.encabezado-panel h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: #420d0d;
 }
 
-.tarjeta-usuario h1,
-.tarjeta-usuario>p,
-.tarjeta-usuario hr,
+.encabezado-panel p {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* ==========================================
+   TARJETA DE BIENVENIDA
+   ========================================== */
+
+.tarjeta-bienvenida {
+  padding: 28px;
+  border-radius: 16px;
+  background-color: white;
+  box-shadow: 0 5px 20px rgb(0 0 0 / 6%);
+  margin-bottom: 32px;
+}
+
+.mensaje-bienvenida h2 {
+  margin: 0 0 10px;
+  color: #420d0d;
+  font-size: 25px;
+}
+
+.mensaje-bienvenida p {
+  margin: 0 0 18px;
+  color: #64748b;
+  font-size: 15px;
+}
+
 .estado-sesion {
-	grid-column: 1 / -1;
-	margin: 0;
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background-color: #dcfce7;
+  color: #166534;
+  font-weight: bold;
+  font-size: 12px;
 }
 
-.tarjeta-usuario h1 {
-	font-size: 1.6rem;
-	color: #420d0d;
-}
-
-.tarjeta-usuario>p {
-	color: #64748b;
-}
-
-.tarjeta-usuario hr {
-	border: 0;
-	border-top: 1px solid #e2e8f0;
+.datos-usuario {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
 }
 
 .dato {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-	color: #334155;
-	overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-wrap: anywhere;
 }
 
-.estado-sesion {
-	justify-self: start;
-	padding: 0.35rem 0.8rem;
-	border-radius: 8px;
-	background-color: #dcfce7;
-	color: #166534;
-	font-weight: bold;
+.dato strong {
+  color: #64748b;
+  font-size: 12px;
 }
 
-/* Pantallas pequeñas */
-@media (max-width: 640px) {
-	.barra-superior {
-		flex-direction: column;
-		padding: 1rem;
-		text-align: center;
-	}
-
-	.boton-salir {
-		width: 100%;
-	}
-
-	.tarjeta-usuario {
-		grid-template-columns: 1fr;
-		padding: 1rem;
-	}
-}
-
-/* Modulo de gestion de usuarios */
-
-.modulo-usuarios,
-.modulo-laboratorios {
-  background: white;
-  padding: 2rem;
-  border-radius: 16px;
-  margin: 0;
-  box-shadow: 0 5px 20px rgb(0 0 0 / 10%);
-}
-
-.modulo-usuarios h3,
-.modulo-laboratorios h3{
-  color: #420d0d;
-  font-size: 24px;
-  margin: 0 0 12px;
-}
-
-.modulo-usuarios p,
-.modulo-laboratorios p{
+.dato span {
   color: #334155;
-  font-size: 16px;
-  line-height: 1.6;
-  margin: 0 0 18px;
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.boton-gestion-usuarios,
-.modulo-laboratorios button {
-  background: #420d0d;
-  color: white;
-  border: none;
-  padding: 14px 20px;
-  border-radius: 8px;
-  font-size: 16px;
+/* ==========================================
+   MODULOS DISPONIBLES
+   ========================================== */
+
+.encabezado-modulos {
+  margin-bottom: 20px;
+}
+
+.encabezado-modulos h2 {
+  color: #420d0d;
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.encabezado-modulos p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.cuadricula-modulos {
+  display: grid;
+  grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 20px;
+}
+
+.tarjeta-modulo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 22px;
+  text-decoration: none;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 4%);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+.tarjeta-modulo:hover {
+  transform: translateY(-4px);
+  border-color: #420d0d;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 10%);
+}
+
+.tarjeta-modulo:focus-visible {
+  outline: 3px solid #a87676;
+  outline-offset: 4px;
+}
+
+.icono-modulo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  background-color: #f3e6e6;
+  color: #420d0d;
+  border-radius: 10px;
+  font-size: 27px;
   font-weight: bold;
-  cursor: pointer;
 }
 
-.boton-gestion-usuarios:hover,
-.modulo-laboratorios button:hover {
-  background: #652222;
+.tarjeta-modulo h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  color: #420d0d;
+}
+
+.tarjeta-modulo p {
+  margin: 0 0 20px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.acceso-modulo {
+  margin-top: auto;
+  color: #420d0d;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVO
+   ========================================== */
+
+@media (max-width: 768px) {
+
+  .panel-bienvenida {
+    padding: 18px;
+  }
+
+  .tarjeta-bienvenida {
+    padding: 20px;
+  }
+
+  .datos-usuario {
+    grid-template-columns: 1fr;
+  }
+
+  .encabezado-panel h1 {
+    font-size: 24px;
+  }
+
+  .mensaje-bienvenida h2 {
+    font-size: 21px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tarjeta-modulo {
+    transition: none;
+  }
+
+  .tarjeta-modulo:hover {
+    transform: none;
+  }
+
 }

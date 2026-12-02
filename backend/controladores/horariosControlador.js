@@ -47,12 +47,24 @@ function obtenerBloqueos(req, res) {
 }
 
 function crearBloqueo(req, res) {
+
   try {
-    const creado = horariosServicio.crearBloqueo(req.body);
+
+    const datos = {
+      ...req.body,
+      usu_codigo: req.usuario.usu_codigo
+    };
+
+    const creado = horariosServicio.crearBloqueo(datos);
+
     res.status(201).json(creado);
+
   } catch (error) {
+
     res.status(400).json({ error: error.message });
+
   }
+
 }
 
 function eliminarBloqueo(req, res) {

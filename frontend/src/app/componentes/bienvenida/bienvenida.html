@@ -1,40 +1,42 @@
 @if (usuario) {
 
-  <div class="contenedor-bienvenida">
+  <main class="panel-bienvenida">
 
-    <header class="barra-superior">
+    <!-- Encabezado del panel -->
+    <section class="encabezado-panel">
 
-      <div class="titulo-sistema">
+      <h1>Panel principal</h1>
 
-        <h2>Gestión de Reservas de Laboratorios</h2>
+      <p>
+        Sistema de Gestión de Reservas de Laboratorios
+      </p>
 
-        <p>Universidad Politécnica Salesiana</p>
+    </section>
+
+    <!-- Informacion del usuario -->
+    <section class="tarjeta-bienvenida">
+
+      <div class="mensaje-bienvenida">
+
+        <h2>
+          Bienvenido, {{ usuario.usu_nombre }}
+        </h2>
+
+        <p>
+          Selecciona un módulo para comenzar.
+        </p>
+
+        <span class="estado-sesion">
+                    ● Sesión activa
+                </span>
 
       </div>
 
-      <button
-        class="boton-salir"
-        (click)="cerrarSesion()"
-      >
-        Cerrar sesión
-      </button>
-
-    </header>
-
-    <main class="contenido">
-
-      <!-- Datos del usuario -->
-      <div class="tarjeta-usuario">
-
-        <h1>Bienvenido, {{ usuario.usu_nombre }}</h1>
-
-        <p>Has iniciado sesión correctamente.</p>
-
-        <hr>
+      <div class="datos-usuario">
 
         <div class="dato">
 
-          <strong>Nombre completo:</strong>
+          <strong>Nombre completo</strong>
 
           <span>
                         {{ usuario.usu_nombre }}
@@ -45,88 +47,74 @@
 
         <div class="dato">
 
-          <strong>Nombre de usuario:</strong>
+          <strong>Usuario</strong>
 
-          <span>{{ usuario.usu_username }}</span>
+          <span>
+                        {{ usuario.usu_username }}
+                    </span>
 
         </div>
 
         <div class="dato">
 
-          <strong>Rol:</strong>
+          <strong>Rol asignado</strong>
 
-          <span>{{ obtenerRol() }}</span>
+          <span>
+                        {{ obtenerRol() }}
+                    </span>
 
-        </div>
-
-        <div class="estado-sesion">
-          Sesión activa
         </div>
 
       </div>
 
-      <!-- Modulo de notificaciones - Persona 3 -->
-      <app-notificaciones></app-notificaciones>
+    </section>
 
-      <!-- Modulo de laboratorios - Persona 1 -->
-      <div class="modulo-laboratorios">
+    <!-- Modulos disponibles -->
+    <section class="seccion-modulos">
 
-        <h3>Laboratorios</h3>
+      <div class="encabezado-modulos">
+
+        <h2>Módulos disponibles</h2>
 
         <p>
-          Consulta los laboratorios disponibles,
-          su ubicación, capacidad y software instalado.
+          Funcionalidades habilitadas para tu rol.
         </p>
-
-        <button routerLink="/laboratorios">
-          Acceder a laboratorios
-        </button>
 
       </div>
 
-      <!-- Funcionalidades del administrador -->
-      @if (usuario.usu_rol === 'A') {
+      <div class="cuadricula-modulos">
 
-        <!-- Inventario - Persona 3 -->
-        <app-inventario #inventario></app-inventario>
+        @for (modulo of obtenerModulos(); track modulo.ruta) {
 
-        <!-- Gestion de incidencias - Persona 3 -->
-        <app-gestion-incidencias
-          (gestionActualizada)="inventario.cargarEquipos()"
-        >
-        </app-gestion-incidencias>
-
-        <!-- Gestion de usuarios - Persona 1 -->
-        <div class="modulo-usuarios">
-
-          <h3>Gestión de usuarios</h3>
-
-          <p>
-            Registra, consulta, edita, activa y desactiva
-            los usuarios del sistema.
-          </p>
-
-          <button
-            class="boton-gestion-usuarios"
-            routerLink="/usuarios"
+          <a
+            class="tarjeta-modulo"
+            [routerLink]="modulo.ruta"
           >
-            Administrar usuarios
-          </button>
 
-        </div>
+            <div class="icono-modulo" aria-hidden="true">
+              {{ modulo.icono }}
+            </div>
 
-      }
+            <h3>
+              {{ modulo.nombre }}
+            </h3>
 
-      <!-- Funcionalidades del docente y estudiante -->
-      @if (usuario.usu_rol === 'D' || usuario.usu_rol === 'E') {
+            <p>
+              {{ modulo.descripcion }}
+            </p>
 
-        <!-- Reporte de incidencias - Persona 3 -->
-        <app-reporte-incidencias></app-reporte-incidencias>
+            <span class="acceso-modulo">
+                            Acceder →
+                        </span>
 
-      }
+          </a>
 
-    </main>
+        }
 
-  </div>
+      </div>
+
+    </section>
+
+  </main>
 
 }

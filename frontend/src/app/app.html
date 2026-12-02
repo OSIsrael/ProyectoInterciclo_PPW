@@ -1,11 +1,129 @@
-<nav style="background:#111827; padding:0.85rem 1.5rem; display:flex; gap:1rem; flex-wrap:wrap; font-family:system-ui,sans-serif;">
-  <a routerLink="/inicio-sesion" style="color:#f9fafb; text-decoration:none; font-weight:600;">Inicio de Sesión</a>
-  <a routerLink="/horarios/calendario" style="color:#fff; text-decoration:none; font-weight:600;">Calendario Semanal</a>
-  <a routerLink="/horarios/gestion" style="color:#93c5fd; text-decoration:none; font-weight:600;">Admin: Horarios y Bloqueos</a>
-  <a routerLink="/reservas/admin" style="color:#93c5fd; text-decoration:none; font-weight:600;">Admin: Aprobar Solicitudes</a>
-  <a routerLink="/reservas/docente" style="color:#6ee7b7; text-decoration:none; font-weight:600;">Docente: Solicitar Lab</a>
-  <a routerLink="/reservas/estudiante" style="color:#fde68a; text-decoration:none; font-weight:600;">Estudiante: Reservar Equipo</a>
-  <a routerLink="/reservas/historial" style="color:#e5e7eb; text-decoration:none; font-weight:600;">Mis Reservas</a>
-</nav>
+@if (mostrarMenu()) {
 
-<router-outlet></router-outlet>
+  <div class="estructura-sistema">
+
+    <!-- Encabezado principal -->
+    <header class="encabezado-principal">
+
+      <button
+        type="button"
+        class="boton-menu"
+        (click)="alternarMenu()"
+        [attr.aria-expanded]="menuAbierto()"
+        aria-controls="menu-lateral"
+        aria-label="Mostrar u ocultar menu"
+      >
+        ☰
+      </button>
+
+      <div class="titulo-principal">
+
+        <h1>Gestión de Reservas de Laboratorios</h1>
+
+        <p>Universidad Politécnica Salesiana</p>
+
+      </div>
+
+      <div class="rol-encabezado">
+        {{ nombreRol() }}
+      </div>
+
+    </header>
+
+    <div class="distribucion-principal">
+
+      <!-- Menu lateral -->
+      @if (menuAbierto()) {
+
+        <aside class="menu-lateral" id="menu-lateral">
+
+          <!-- Informacion del usuario -->
+          <div class="perfil-menu">
+
+            <div class="avatar-usuario">
+              {{ usuario()?.usu_nombre?.charAt(0) }}
+              {{ usuario()?.usu_apellido?.charAt(0) }}
+            </div>
+
+            <h3>
+              {{ usuario()?.usu_nombre }}
+              {{ usuario()?.usu_apellido }}
+            </h3>
+
+            <span class="etiqueta-rol">
+                            {{ nombreRol() }}
+                        </span>
+
+          </div>
+
+          <div class="separador"></div>
+
+          <p class="titulo-menu">
+            MENÚ PRINCIPAL
+          </p>
+
+          <!-- Opciones segun el rol -->
+          <nav class="opciones-menu" aria-label="Menú principal">
+
+            @for (opcion of menuFiltrado(); track opcion.ruta) {
+
+              <a
+                class="opcion-menu"
+                [routerLink]="opcion.ruta"
+                routerLinkActive="opcion-activa"
+                [routerLinkActiveOptions]="{ exact: true }"
+                ariaCurrentWhenActive="page"
+              >
+
+                                <span class="icono-menu" aria-hidden="true">
+                                    {{ opcion.icono }}
+                                </span>
+
+                <span>
+                                    {{ opcion.nombre }}
+                                </span>
+
+              </a>
+
+            }
+
+          </nav>
+
+          <!-- Cierre de sesion -->
+          <div class="pie-menu">
+
+            <button
+              type="button"
+              class="boton-cerrar-sesion"
+              (click)="cerrarSesion()"
+            >
+
+              <span aria-hidden="true">↪</span>
+
+              Cerrar sesión
+
+            </button>
+
+          </div>
+
+        </aside>
+
+      }
+
+      <!-- Contenido de cada modulo -->
+      <div class="contenido-principal">
+
+        <router-outlet></router-outlet>
+
+      </div>
+
+    </div>
+
+  </div>
+
+} @else {
+
+  <!-- Pantalla de inicio de sesion -->
+  <router-outlet></router-outlet>
+
+}

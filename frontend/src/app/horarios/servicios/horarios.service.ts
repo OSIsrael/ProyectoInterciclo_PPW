@@ -88,8 +88,15 @@ export class HorariosService {
     return this.http.get<Bloqueo[]>(`${this.urlApi}/bloqueos`);
   }
 
-  crearBloqueo(bloqueo: Bloqueo): Observable<Bloqueo> {
-    return this.http.post<Bloqueo>(`${this.urlApi}/bloqueos`, bloqueo);
+  crearBloqueo(
+    bloqueo: Omit<Bloqueo, 'usu_codigo'>
+  ): Observable<Bloqueo> {
+
+    return this.http.post<Bloqueo>(
+      `${this.urlApi}/bloqueos`,
+      bloqueo
+    );
+
   }
 
   eliminarBloqueo(id: number): Observable<{ mensaje: string }> {
