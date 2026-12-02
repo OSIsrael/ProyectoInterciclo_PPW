@@ -107,25 +107,26 @@ export class Api {
 		);
 	}
 
-// CONSULTAR notificaciones del usuario autenticado
-listarNotificaciones(token: string): Observable<Notificacion[]> {
+	// CONSULTAR notificaciones del usuario autenticado
+	listarNotificaciones(token: string): Observable<Notificacion[]> {
 
-    return this.http.get<Notificacion[]>(
-        `${this.urlApi}/notificaciones`,
-        { headers: { Authorization: `Bearer ${token}` } }
-    );
-}
+		return this.http.get<Notificacion[]>(
+			`${this.urlApi}/notificaciones`,
+			{ headers: { Authorization: `Bearer ${token}` } }
+		);
+	}
 
-// MARCAR una notificacion propia como leida
-marcarNotificacionLeida(
-    id: number,
-    token: string
-): Observable<{ mensaje: string }> {
+	// MARCAR una notificacion propia como leida
+	marcarNotificacionLeida(
+		id: number,
+		token: string
+	): Observable<{ mensaje: string }> {
 
-    return this.http.patch<{ mensaje: string }>(
-        `${this.urlApi}/notificaciones/${id}/leida`,
-        {},
-        { headers: { Authorization: `Bearer ${token}` } }
-    );
-}
+		return this.http.patch<{ mensaje: string }>(
+			`${this.urlApi}/notificaciones/${id}/leida`,
+			{},
+			{ headers: { Authorization: `Bearer ${token}` } }
+		);
+	}
+
 }
