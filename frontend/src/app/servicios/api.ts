@@ -1,7 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+
 import { Equipo, NuevoEquipo } from '../modelos/equipo';
+import { Notificacion } from '../modelos/notificacion';
 
 import {
 	Credenciales,
@@ -104,4 +106,27 @@ export class Api {
 			{ headers: { Authorization: `Bearer ${token}` } }
 		);
 	}
+
+	// CONSULTAR notificaciones del usuario autenticado
+	listarNotificaciones(token: string): Observable<Notificacion[]> {
+
+		return this.http.get<Notificacion[]>(
+			`${this.urlApi}/notificaciones`,
+			{ headers: { Authorization: `Bearer ${token}` } }
+		);
+	}
+
+	// MARCAR una notificacion propia como leida
+	marcarNotificacionLeida(
+		id: number,
+		token: string
+	): Observable<{ mensaje: string }> {
+
+		return this.http.patch<{ mensaje: string }>(
+			`${this.urlApi}/notificaciones/${id}/leida`,
+			{},
+			{ headers: { Authorization: `Bearer ${token}` } }
+		);
+	}
+
 }

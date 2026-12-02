@@ -46,20 +46,18 @@
             </div>
         </div>
 
+        <app-notificaciones></app-notificaciones>
         @if (usuario.usu_rol === 'A') {
-
             <app-inventario #inventario></app-inventario>
 
             <app-gestion-incidencias
                 (gestionActualizada)="inventario.cargarEquipos()">
             </app-gestion-incidencias>
-
         }
 
         @if (usuario.usu_rol === 'D' || usuario.usu_rol === 'E') {
 
             <app-reporte-incidencias></app-reporte-incidencias>
-
         }
 
     </main>

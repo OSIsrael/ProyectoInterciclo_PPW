@@ -8,9 +8,11 @@ import { UsuarioAutenticado } from '../../modelos/autenticacion';
 import { ReporteIncidencias } from '../reporte-incidencias/reporte-incidencias';
 import { GestionIncidencias } from '../gestion-incidencias/gestion-incidencias';
 
+import { Notificaciones } from '../notificaciones/notificaciones';
+
 @Component({
     selector: 'app-bienvenida',
-    imports: [Inventario, ReporteIncidencias, GestionIncidencias],
+    imports: [Inventario, ReporteIncidencias, GestionIncidencias, Notificaciones],
     templateUrl: './bienvenida.html',
     styleUrl: './bienvenida.css'
 })

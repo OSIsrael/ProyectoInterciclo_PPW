@@ -1,0 +1,125 @@
+<section aria-labelledby="titulo-notificaciones">
+    <header class="encabezado">
+
+        <div>
+            <h2 id="titulo-notificaciones">Notificaciones</h2>
+            <p class="descripcion">
+                Consulta la información relacionada con tus reservas e incidencias.
+            </p>
+        </div>
+
+        <button type="button" class="boton-actualizar" (click)="cargarNotificaciones()"
+            [disabled]="cargando() || marcando() !== null">
+
+            {{ cargando() ? 'Actualizando...' : 'Actualizar' }}
+        </button>
+
+    </header>
+
+    <div class="resumen" role="status">
+
+        <div>
+            <span>Notificaciones sin leer</span>
+            <strong>{{ pendientes() }}</strong>
+        </div>
+
+        <p>
+            {{ notificaciones().length }} notificaciones en total
+        </p>
+
+    </div>
+
+    @if (error()) {
+        <p class="mensaje-error" role="alert">
+            {{ error() }}
+        </p>
+    }
+
+    @if (aviso()) {
+        <p class="mensaje-exito" role="status">
+            {{ aviso() }}
+        </p>
+    }
+
+    @if (cargando()) {
+        <p class="mensaje-informativo" role="status">
+            Cargando notificaciones...
+        </p>
+    }@else if (notificaciones().length === 0 && !error()) {
+
+        <div class="estado-vacio">
+            <h3>No tienes notificaciones</h3>
+            <p>Las novedades de tu cuenta aparecerán aquí.</p>
+        </div>
+
+    }@else {
+        <ul class="lista-notificaciones">
+
+            @for (notificacion of notificaciones(); track notificacion.not_codigo) {
+
+                <li class="tarjeta-notificacion" [class.no-leida]="notificacion.not_leida === 'N'">
+
+                    <div class="encabezado-notificacion">
+
+                        <h3>{{ notificacion.not_titulo }}</h3>
+
+                        <span class="estado" [class.estado-pendiente]="notificacion.not_leida === 'N'"
+                            [class.estado-leida]="notificacion.not_leida === 'S'">
+
+                            {{
+                            notificacion.not_leida === 'N' ? 'Sin leer' : 'Leída'
+                            }}
+
+                        </span>
+
+                    </div>
+
+                    <p class="mensaje">
+                        {{ notificacion.not_mensaje }}
+                    </p>
+
+                    <div class="datos-notificacion">
+
+                        <span>
+                            {{
+                            tipos[notificacion.not_tipo] ??
+                            notificacion.not_tipo
+                            }}
+                        </span>
+
+                        <time [attr.datetime]="convertirFecha(notificacion.not_fecha_creacion)">
+
+                            {{
+                            convertirFecha(notificacion.not_fecha_creacion) | date:'dd/MM/yyyy, HH:mm'
+                            }}
+
+                        </time>
+
+                    </div>
+
+                    @if (notificacion.not_leida === 'N') {
+
+                        <div class="acciones">
+
+                            <button type="button" class="boton-leida" (click)="marcarComoLeida(notificacion)"
+                                [disabled]="marcando() !== null || cargando()" [attr.aria-label]="
+                                                'Marcar como leída: ' + notificacion.not_titulo">
+
+                                {{
+                                marcando() === notificacion.not_codigo
+                                ? 'Guardando...' : 'Marcar como leída'
+                                }}
+
+                            </button>
+                        </div>
+
+                    }
+
+                </li>
+
+            }
+
+        </ul>
+    }
+
+</section>

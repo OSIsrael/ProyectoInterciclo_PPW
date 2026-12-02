@@ -63,7 +63,8 @@
 .tarjeta-usuario,
 .contenido > app-inventario,
 .contenido > app-reporte-incidencias,
-.contenido > app-gestion-incidencias {
+.contenido > app-gestion-incidencias,
+.contenido > app-notificaciones {
     box-sizing: border-box;
     width: 100%;
     max-width: 68rem;
@@ -72,7 +73,8 @@
 
 .contenido > app-inventario,
 .contenido > app-reporte-incidencias,
-.contenido > app-gestion-incidencias {
+.contenido > app-gestion-incidencias,
+.contenido > app-notificaciones {
     display: block;
 }
 
