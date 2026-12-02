@@ -31,4 +31,18 @@ function listarPorUsuario(codigoUsuario){
     return consulta.all(codigoUsuario);
 }
 
-module.exports = {crearNotificacion, listarPorUsuario};
+//marca una notificacion propia como leida
+//N para NO leida   S para LEIDA
+function marcarComoLeida(codigoNotificacion, codigoUsuario){
+    const consulta = baseDatos.prepare(`
+        UPDATE GRL_NOTIFICACIONES
+        SET not_leida = 'S' 
+        WHERE not_codigo = ? AND usu_codigo = ?
+    `);
+    return consulta.run(codigoNotificacion, codigoUsuario).changes > 0;
+}
+
+module.exports = 
+{crearNotificacion, 
+listarPorUsuario,
+marcarComoLeida};

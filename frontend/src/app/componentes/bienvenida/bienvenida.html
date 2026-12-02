@@ -1,101 +1,132 @@
 @if (usuario) {
 
-<div class="contenedor-bienvenida">
+  <div class="contenedor-bienvenida">
 
     <header class="barra-superior">
 
-        <div class="titulo-sistema">
-            <h2>Gestión de Reservas de Laboratorios</h2>
-            <p>Universidad Politécnica Salesiana</p>
-        </div>
+      <div class="titulo-sistema">
 
-        <button class="boton-salir" (click)="cerrarSesion()"> Cerrar sesión</button>
+        <h2>Gestión de Reservas de Laboratorios</h2>
+
+        <p>Universidad Politécnica Salesiana</p>
+
+      </div>
+
+      <button
+        class="boton-salir"
+        (click)="cerrarSesion()"
+      >
+        Cerrar sesión
+      </button>
 
     </header>
 
     <main class="contenido">
 
-        <div class="tarjeta-usuario">
+      <!-- Datos del usuario -->
+      <div class="tarjeta-usuario">
 
-            <h1>Bienvenido, {{ usuario.usu_nombre }}</h1>
+        <h1>Bienvenido, {{ usuario.usu_nombre }}</h1>
 
-            <p>Has iniciado sesión correctamente.</p>
+        <p>Has iniciado sesión correctamente.</p>
 
-            <hr>
+        <hr>
 
-            <div class="dato">
-                <strong>Nombre completo:</strong>
-                <span>
-                    {{ usuario.usu_nombre }}
-                    {{ usuario.usu_apellido }}
-                </span>
-            </div>
+        <div class="dato">
 
-            <div class="dato">
-                <strong>Nombre de usuario:</strong>
-                <span>{{ usuario.usu_username }}</span>
-            </div>
+          <strong>Nombre completo:</strong>
 
-            <div class="dato">
-                <strong>Rol:</strong>
-                <span>{{ obtenerRol() }}</span>
-            </div>
+          <span>
+                        {{ usuario.usu_nombre }}
+            {{ usuario.usu_apellido }}
+                    </span>
 
-            <div class="estado-sesion">
-                Sesión activa
-            </div>
         </div>
-        <!-- Modulo de laboratorios -->
-        <div class="modulo-laboratorios">
 
-          <h3>Laboratorios</h3>
+        <div class="dato">
+
+          <strong>Nombre de usuario:</strong>
+
+          <span>{{ usuario.usu_username }}</span>
+
+        </div>
+
+        <div class="dato">
+
+          <strong>Rol:</strong>
+
+          <span>{{ obtenerRol() }}</span>
+
+        </div>
+
+        <div class="estado-sesion">
+          Sesión activa
+        </div>
+
+      </div>
+
+      <!-- Modulo de notificaciones - Persona 3 -->
+      <app-notificaciones></app-notificaciones>
+
+      <!-- Modulo de laboratorios - Persona 1 -->
+      <div class="modulo-laboratorios">
+
+        <h3>Laboratorios</h3>
+
+        <p>
+          Consulta los laboratorios disponibles,
+          su ubicación, capacidad y software instalado.
+        </p>
+
+        <button routerLink="/laboratorios">
+          Acceder a laboratorios
+        </button>
+
+      </div>
+
+      <!-- Funcionalidades del administrador -->
+      @if (usuario.usu_rol === 'A') {
+
+        <!-- Inventario - Persona 3 -->
+        <app-inventario #inventario></app-inventario>
+
+        <!-- Gestion de incidencias - Persona 3 -->
+        <app-gestion-incidencias
+          (gestionActualizada)="inventario.cargarEquipos()"
+        >
+        </app-gestion-incidencias>
+
+        <!-- Gestion de usuarios - Persona 1 -->
+        <div class="modulo-usuarios">
+
+          <h3>Gestión de usuarios</h3>
 
           <p>
-            Consulta los laboratorios disponibles,
-            su ubicación, capacidad y software instalado.
+            Registra, consulta, edita, activa y desactiva
+            los usuarios del sistema.
           </p>
 
-          <button routerLink="/laboratorios">
-            Acceder a laboratorios
+          <button
+            class="boton-gestion-usuarios"
+            routerLink="/usuarios"
+          >
+            Administrar usuarios
           </button>
 
         </div>
-        @if (usuario.usu_rol === 'A') {
 
-            <app-inventario #inventario></app-inventario>
+      }
 
-            <app-gestion-incidencias
-                (gestionActualizada)="inventario.cargarEquipos()">
-            </app-gestion-incidencias>
+      <!-- Funcionalidades del docente y estudiante -->
+      @if (usuario.usu_rol === 'D' || usuario.usu_rol === 'E') {
 
-          <div class="modulo-usuarios">
+        <!-- Reporte de incidencias - Persona 3 -->
+        <app-reporte-incidencias></app-reporte-incidencias>
 
-            <h3>Gestión de usuarios</h3>
-
-            <p>
-              Registra, consulta, edita, activa y desactiva
-              los usuarios del sistema.
-            </p>
-
-            <button
-              class="boton-gestion-usuarios"
-              routerLink="/usuarios"
-            >
-              Administrar usuarios
-            </button>
-
-          </div>
-
-        }
-
-        @if (usuario.usu_rol === 'D' || usuario.usu_rol === 'E') {
-
-            <app-reporte-incidencias></app-reporte-incidencias>
-
-        }
+      }
 
     </main>
 
-</div>
+  </div>
 
 }

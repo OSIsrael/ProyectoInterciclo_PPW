@@ -1,4 +1,4 @@
-/* Página de bienvenida */
+/* Pagina de bienvenida */
 :host {
 	display: block;
 	font-family: Arial, sans-serif;
@@ -64,17 +64,19 @@
 .contenido > app-inventario,
 .contenido > app-reporte-incidencias,
 .contenido > app-gestion-incidencias,
+.contenido > app-notificaciones,
 .modulo-usuarios,
 .modulo-laboratorios {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 68rem;
-    min-width: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 68rem;
+  min-width: 0;
 }
 
 .contenido > app-inventario,
 .contenido > app-reporte-incidencias,
-.contenido > app-gestion-incidencias {
+.contenido > app-gestion-incidencias,
+.contenido > app-notificaciones {
     display: block;
 }
 
@@ -172,7 +174,8 @@
   margin: 0 0 18px;
 }
 
-.boton-gestion-usuarios {
+.boton-gestion-usuarios,
+.modulo-laboratorios button {
   background: #420d0d;
   color: white;
   border: none;
@@ -183,6 +186,7 @@
   cursor: pointer;
 }
 
-.boton-gestion-usuarios:hover {
+.boton-gestion-usuarios:hover,
+.modulo-laboratorios button:hover {
   background: #652222;
 }

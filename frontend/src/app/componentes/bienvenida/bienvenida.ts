@@ -1,25 +1,27 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { Inventario } from '../inventario/inventario';
 import { ReporteIncidencias } from '../reporte-incidencias/reporte-incidencias';
 import { GestionIncidencias } from '../gestion-incidencias/gestion-incidencias';
-import { RouterLink } from '@angular/router';
+import { Notificaciones } from '../notificaciones/notificaciones';
+
 import { Autenticacion } from '../../servicios/autenticacion';
 import { UsuarioAutenticado } from '../../modelos/autenticacion';
 
-
 @Component({
   selector: 'app-bienvenida',
+
   imports: [
     Inventario,
     ReporteIncidencias,
     GestionIncidencias,
+    Notificaciones,
     RouterLink
   ],
+
   templateUrl: './bienvenida.html',
   styleUrl: './bienvenida.css'
-
 })
 export class Bienvenida implements OnInit {
 
@@ -48,6 +50,7 @@ export class Bienvenida implements OnInit {
         console.log('Perfil obtenido correctamente');
 
         this.usuario = respuesta.usuario;
+
       },
 
       error: (error) => {
@@ -60,10 +63,13 @@ export class Bienvenida implements OnInit {
         if (error.status === 401 || error.status === 403) {
 
           this.cerrarSesion();
+
         }
+
       }
 
     });
+
   }
 
   // Obtener el nombre completo del rol
@@ -82,7 +88,9 @@ export class Bienvenida implements OnInit {
 
       default:
         return 'Desconocido';
+
     }
+
   }
 
   // Cerrar la sesion del usuario
@@ -91,5 +99,7 @@ export class Bienvenida implements OnInit {
     this.autenticacion.cerrarSesion();
 
     this.router.navigate(['/inicio-sesion']);
+
   }
+
 }

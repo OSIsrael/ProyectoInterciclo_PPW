@@ -2,6 +2,8 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
+import { Notificacion } from '../modelos/notificacion';
+
 import {
   DatosLaboratorio,
   RespuestaLaboratorios,
@@ -57,6 +59,7 @@ export class Api {
     return this.http.get<RespuestaBaseDatos>(
       `${this.urlApi}/base-datos`
     );
+
   }
 
   // ==========================================
@@ -72,6 +75,7 @@ export class Api {
       `${this.urlApi}/autenticacion/login`,
       credenciales
     );
+
   }
 
   // Consultar el perfil del usuario autenticado
@@ -80,6 +84,7 @@ export class Api {
     return this.http.get<RespuestaPerfil>(
       `${this.urlApi}/autenticacion/perfil`
     );
+
   }
 
   // ==========================================
@@ -91,13 +96,14 @@ export class Api {
     return this.http.get<Equipo[]>(
       `${this.urlApi}/equipos`
     );
+
   }
 
   crearEquipo(equipo: NuevoEquipo, token: string) {
 
     return this.http.post<{
       mensaje: string;
-      codigoEquipo: number
+      codigoEquipo: number;
     }>(
       `${this.urlApi}/equipos`,
       equipo,
@@ -107,6 +113,7 @@ export class Api {
         }
       }
     );
+
   }
 
   actualizarEquipo(
@@ -124,6 +131,7 @@ export class Api {
         }
       }
     );
+
   }
 
   eliminarEquipo(id: number, token: string) {
@@ -136,6 +144,7 @@ export class Api {
         }
       }
     );
+
   }
 
   // ==========================================
@@ -157,6 +166,7 @@ export class Api {
         }
       }
     );
+
   }
 
   // Consultar incidencias siendo administrador
@@ -172,6 +182,7 @@ export class Api {
         }
       }
     );
+
   }
 
   // Actualizar incidencia y equipo
@@ -190,37 +201,46 @@ export class Api {
         }
       }
     );
-  }
-  // ==========================================
-// GESTION DE USUARIOS - PERSONA 1
-// ==========================================
 
-// Listar todos los usuarios
+  }
+
+  // ==========================================
+  // GESTION DE USUARIOS - PERSONA 1
+  // ==========================================
+
+  // Listar todos los usuarios
   listarUsuarios(): Observable<RespuestaUsuarios> {
 
     return this.http.get<RespuestaUsuarios>(
       `${this.urlApi}/usuarios`
     );
+
   }
 
-// Consultar un usuario por su codigo
-  obtenerUsuario(codigo: number): Observable<RespuestaUsuario> {
+  // Consultar un usuario por su codigo
+  obtenerUsuario(
+    codigo: number
+  ): Observable<RespuestaUsuario> {
 
     return this.http.get<RespuestaUsuario>(
       `${this.urlApi}/usuarios/${codigo}`
     );
+
   }
 
-// Registrar un nuevo usuario
-  crearUsuario(usuario: DatosUsuario): Observable<RespuestaUsuario> {
+  // Registrar un nuevo usuario
+  crearUsuario(
+    usuario: DatosUsuario
+  ): Observable<RespuestaUsuario> {
 
     return this.http.post<RespuestaUsuario>(
       `${this.urlApi}/usuarios`,
       usuario
     );
+
   }
 
-// Actualizar los datos de un usuario
+  // Actualizar los datos de un usuario
   actualizarUsuario(
     codigo: number,
     usuario: DatosUsuario
@@ -230,9 +250,10 @@ export class Api {
       `${this.urlApi}/usuarios/${codigo}`,
       usuario
     );
+
   }
 
-// Activar o desactivar un usuario
+  // Activar o desactivar un usuario
   cambiarEstadoUsuario(
     codigo: number,
     estado: 'A' | 'I'
@@ -244,13 +265,14 @@ export class Api {
         usu_estado: estado
       }
     );
+
   }
 
   // ==========================================
-// GESTION DE LABORATORIOS - PERSONA 1
-// ==========================================
+  // GESTION DE LABORATORIOS - PERSONA 1
+  // ==========================================
 
-// Listar todos los laboratorios
+  // Listar todos los laboratorios
   listarLaboratorios(): Observable<RespuestaLaboratorios> {
 
     return this.http.get<RespuestaLaboratorios>(
@@ -259,7 +281,7 @@ export class Api {
 
   }
 
-// Consultar un laboratorio por codigo
+  // Consultar un laboratorio por codigo
   obtenerLaboratorio(
     codigo: number
   ): Observable<RespuestaLaboratorio> {
@@ -270,7 +292,7 @@ export class Api {
 
   }
 
-// Registrar un laboratorio
+  // Registrar un laboratorio
   crearLaboratorio(
     laboratorio: DatosLaboratorio
   ): Observable<RespuestaLaboratorio> {
@@ -282,7 +304,7 @@ export class Api {
 
   }
 
-// Actualizar un laboratorio
+  // Actualizar un laboratorio
   actualizarLaboratorio(
     codigo: number,
     laboratorio: DatosLaboratorio
@@ -295,7 +317,7 @@ export class Api {
 
   }
 
-// Cambiar el estado de un laboratorio
+  // Cambiar el estado de un laboratorio
   cambiarEstadoLaboratorio(
     codigo: number,
     estado: 'D' | 'M'
@@ -309,7 +331,12 @@ export class Api {
     );
 
   }
-// Cargar una fotografia al servidor
+
+  // ==========================================
+  // GESTION DE FOTOGRAFIAS - PERSONA 1
+  // ==========================================
+
+  // Cargar una fotografia al servidor
   subirFotografia(
     archivo: File
   ): Observable<RespuestaFotografia> {
@@ -325,13 +352,51 @@ export class Api {
 
   }
 
-// Obtener la fotografia desde el servidor
+  // Obtener la fotografia desde el servidor
   obtenerFotografia(nombre: string): Observable<Blob> {
 
     return this.http.get(
       `${this.urlApi}/laboratorios/fotografias/${encodeURIComponent(nombre)}`,
       {
         responseType: 'blob'
+      }
+    );
+
+  }
+
+  // ==========================================
+  // GESTION DE NOTIFICACIONES - PERSONA 3
+  // ==========================================
+
+  // Consultar notificaciones del usuario autenticado
+  listarNotificaciones(
+    token: string
+  ): Observable<Notificacion[]> {
+
+    return this.http.get<Notificacion[]>(
+      `${this.urlApi}/notificaciones`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
+    );
+
+  }
+
+  // Marcar una notificacion propia como leida
+  marcarNotificacionLeida(
+    id: number,
+    token: string
+  ): Observable<{ mensaje: string }> {
+
+    return this.http.patch<{ mensaje: string }>(
+      `${this.urlApi}/notificaciones/${id}/leida`,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       }
     );
 
