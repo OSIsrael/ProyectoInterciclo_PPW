@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ReservasService, Reserva, UsuarioItem } from '../servicios/reservas.service';
+import { ReservasService, Reserva } from '../servicios/reservas.service';
 
 @Component({
   selector: 'app-aprobacion-admin',
@@ -13,8 +13,7 @@ import { ReservasService, Reserva, UsuarioItem } from '../servicios/reservas.ser
 export class AprobacionAdminComponent implements OnInit {
   private readonly reservasService = inject(ReservasService);
 
-  administradores: UsuarioItem[] = [];
-  adminSeleccionado = 1;
+
   reservas: Reserva[] = [];
   mensajesRespuesta: Record<number, string> = {};
 
@@ -22,14 +21,6 @@ export class AprobacionAdminComponent implements OnInit {
   mensajeError = '';
 
   ngOnInit(): void {
-    this.reservasService.obtenerCatalogos().subscribe({
-      next: (data) => {
-        this.administradores = data.usuarios.filter((u) => u.usu_rol === 'A');
-        if (this.administradores.length > 0) {
-          this.adminSeleccionado = this.administradores[0].usu_codigo;
-        }
-      }
-    });
     this.cargarReservas();
   }
 
@@ -51,8 +42,7 @@ export class AprobacionAdminComponent implements OnInit {
 
     this.reservasService.responderSolicitud(resCodigo, {
       accion,
-      res_mensaje_respuesta: mensaje,
-      usu_codigo1: Number(this.adminSeleccionado)
+      res_mensaje_respuesta: mensaje
     }).subscribe({
       next: () => {
         this.mensajeExito = accion === 'A'

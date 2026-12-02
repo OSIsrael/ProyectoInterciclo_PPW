@@ -19,3 +19,10 @@ export interface RespuestaAutenticacion {
   token: string;
   usuario: UsuarioAutenticado;
 }
+
+export interface RespuestaPerfil {
+
+  mensaje: string;
+  usuario: UsuarioAutenticado;
+
+}

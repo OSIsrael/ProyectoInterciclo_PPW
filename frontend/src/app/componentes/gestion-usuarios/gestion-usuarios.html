@@ -1,0 +1,528 @@
+<section class="gestion-usuarios">
+  <div class="navegacion-superior">
+
+    <a
+      routerLink="/bienvenida"
+      class="enlace-regresar"
+    >
+      ← Volver al panel principal
+    </a>
+
+  </div>
+  <div class="encabezado">
+
+    <div>
+      <h1>Gestión de usuarios</h1>
+      <p>Administración de usuarios del sistema.</p>
+    </div>
+
+    <div class="acciones-encabezado">
+
+      <button
+        class="boton-secundario"
+        (click)="cargarUsuarios()"
+        [disabled]="cargando()"
+      >
+        Actualizar listado
+      </button>
+
+      <button
+        class="boton-principal"
+        (click)="abrirFormulario()"
+      >
+        + Nuevo usuario
+      </button>
+
+    </div>
+
+  </div>
+  @if (mensajeExito()) {
+
+    <div class="mensaje-exito">
+      {{ mensajeExito() }}
+    </div>
+
+  }
+  <!-- Contadores -->
+  <div class="estadisticas">
+
+    <div class="tarjeta">
+      <span>Usuarios registrados</span>
+      <h2>{{ totalUsuarios() }}</h2>
+    </div>
+
+    <div class="tarjeta">
+      <span>Usuarios activos</span>
+      <h2 class="texto-activo">
+        {{ totalActivos() }}
+      </h2>
+    </div>
+
+    <div class="tarjeta">
+      <span>Usuarios inactivos</span>
+      <h2 class="texto-inactivo">
+        {{ totalInactivos() }}
+      </h2>
+    </div>
+
+  </div>
+
+  <!-- Filtros -->
+  <div class="filtros">
+
+    <input
+      type="text"
+      placeholder="Buscar por nombre, usuario o correo..."
+      [ngModel]="busqueda()"
+      (ngModelChange)="busqueda.set($event)"
+    >
+
+    <select
+      [ngModel]="filtroRol()"
+      (ngModelChange)="filtroRol.set($event)"
+    >
+      <option value="">Todos los roles</option>
+      <option value="A">Administrador</option>
+      <option value="D">Docente</option>
+      <option value="E">Estudiante</option>
+    </select>
+
+    <select
+      [ngModel]="filtroEstado()"
+      (ngModelChange)="filtroEstado.set($event)"
+    >
+      <option value="">Todos los estados</option>
+      <option value="A">Activos</option>
+      <option value="I">Inactivos</option>
+    </select>
+
+    <button
+      class="boton-secundario"
+      (click)="limpiarFiltros()"
+    >
+      Limpiar filtros
+    </button>
+
+  </div>
+
+  <!-- Mensajes -->
+  @if (mensajeError()) {
+
+    <div class="mensaje-error">
+      {{ mensajeError() }}
+    </div>
+  }
+
+  @if (cargando()) {
+
+    <div class="mensaje-carga">
+      Cargando usuarios...
+    </div>
+
+  } @else {
+
+    <div class="contenedor-tabla">
+
+      <table>
+
+        <thead>
+        <tr>
+          <th>Código</th>
+          <th>Nombre completo</th>
+          <th>Usuario</th>
+          <th>Correo electrónico</th>
+          <th>Rol</th>
+          <th>Estado</th>
+          <th>Fecha de creación</th>
+          <th>Acciones</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+          @for (
+            usuario of usuariosFiltrados();
+            track usuario.usu_codigo
+            ) {
+
+            <tr>
+
+              <td>{{ usuario.usu_codigo }}</td>
+
+              <td>
+                {{ usuario.usu_nombre }}
+                {{ usuario.usu_apellido }}
+              </td>
+
+              <td>{{ usuario.usu_username }}</td>
+
+              <td>{{ usuario.usu_correo }}</td>
+
+              <td>
+                {{ obtenerRol(usuario.usu_rol) }}
+              </td>
+
+              <td>
+                                <span
+                                  class="estado"
+                                  [class.activo]="usuario.usu_estado === 'A'"
+                                  [class.inactivo]="usuario.usu_estado === 'I'"
+                                >
+                                    {{ obtenerEstado(usuario.usu_estado) }}
+                                </span>
+              </td>
+
+              <td>
+                {{ usuario.usu_fecha_creacion
+                | date:'dd/MM/yyyy':'UTC' }}
+              </td>
+
+              <td>
+
+                <div class="acciones-tabla">
+
+                  <button
+                    type="button"
+                    class="boton-editar"
+                    (click)="editarUsuario(usuario)"
+                  >
+                    Editar
+                  </button>
+
+                  <button
+                    type="button"
+                    class="boton-estado"
+                    [class.boton-desactivar]="usuario.usu_estado === 'A'"
+                    [class.boton-activar]="usuario.usu_estado === 'I'"
+                    [disabled]="
+                cambiandoEstado() ||
+                (usuario.usu_codigo === codigoUsuarioActual &&
+                 usuario.usu_estado === 'A')
+            "
+                    (click)="solicitarCambioEstado(usuario)"
+                  >
+
+                    {{ usuario.usu_estado === 'A'
+                    ? 'Desactivar'
+                    : 'Activar' }}
+
+                  </button>
+
+                </div>
+
+              </td>
+            </tr>
+
+          } @empty {
+
+            <tr>
+              <td colspan="8" class="sin-resultados">
+                No se encontraron usuarios.
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p class="total-resultados">
+      Mostrando {{ usuariosFiltrados().length }}
+      de {{ totalUsuarios() }} usuarios.
+    </p>
+
+  }
+
+</section>
+
+@if (mostrarFormulario()) {
+
+  <div class="fondo-modal">
+
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-formulario"
+    >
+
+      <div class="encabezado-modal">
+
+        <h2 id="titulo-formulario">
+          {{ modoEdicion()
+          ? 'Editar usuario'
+          : 'Nuevo usuario' }}
+        </h2>
+
+        <button
+          type="button"
+          class="boton-cerrar"
+          aria-label="Cerrar formulario"
+          (click)="cerrarFormulario()"
+          [disabled]="guardando()"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <form (ngSubmit)="guardarUsuario()">
+
+        <div class="campos-formulario">
+
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+
+            <input
+              id="nombre"
+              type="text"
+              name="nombre"
+              [(ngModel)]="formulario.usu_nombre"
+              required
+            >
+          </div>
+
+          <div class="campo">
+            <label for="apellido">Apellido</label>
+
+            <input
+              id="apellido"
+              type="text"
+              name="apellido"
+              [(ngModel)]="formulario.usu_apellido"
+              required
+            >
+          </div>
+
+          <div class="campo campo-completo">
+            <label for="correo">
+              Correo electrónico
+            </label>
+
+            <input
+              id="correo"
+              type="email"
+              name="correo"
+              [(ngModel)]="formulario.usu_correo"
+              required
+            >
+          </div>
+
+          <div class="campo">
+            <label for="username">
+              Nombre de usuario
+            </label>
+
+            <input
+              id="username"
+              type="text"
+              name="username"
+              [(ngModel)]="formulario.usu_username"
+              required
+            >
+          </div>
+
+          <div class="campo">
+            <label for="rol">Rol</label>
+
+            <select
+              id="rol"
+              name="rol"
+              [(ngModel)]="formulario.usu_rol"
+              required
+            >
+              <option value="A">Administrador</option>
+              <option value="D">Docente</option>
+              <option value="E">Estudiante</option>
+            </select>
+          </div>
+
+          <div class="campo campo-completo">
+
+            <label for="contrasena">
+
+              {{ modoEdicion()
+              ? 'Nueva contraseña (opcional)'
+              : 'Contraseña' }}
+
+            </label>
+
+            <input
+              id="contrasena"
+              type="password"
+              name="contrasena"
+              autocomplete="new-password"
+              [(ngModel)]="formulario.contrasena"
+              minlength="8"
+              [required]="!modoEdicion()"
+            >
+
+            <small>
+
+              {{ modoEdicion()
+              ? 'Dejar vacío para conservar la contraseña actual.'
+              : 'Mínimo 8 caracteres.' }}
+
+            </small>
+
+          </div>
+
+        </div>
+
+        @if (mensajeErrorFormulario()) {
+
+          <div class="mensaje-error">
+            {{ mensajeErrorFormulario() }}
+          </div>
+
+        }
+
+        <div class="acciones-modal">
+
+          <button
+            type="button"
+            class="boton-secundario"
+            (click)="cerrarFormulario()"
+            [disabled]="guardando()"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="boton-principal"
+            [disabled]="guardando()"
+          >
+
+            {{ guardando()
+            ? 'Guardando...'
+            : modoEdicion()
+              ? 'Guardar cambios'
+              : 'Registrar usuario' }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+}
+
+
+
+@if (mostrarConfirmacion()) {
+
+  @if (usuarioSeleccionado(); as usuario) {
+
+    <div class="fondo-modal">
+
+      <div
+        class="modal modal-confirmacion"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-confirmacion"
+      >
+
+        <div class="encabezado-modal">
+
+          <h2 id="titulo-confirmacion">
+
+            {{ usuario.usu_estado === 'A'
+            ? 'Desactivar usuario'
+            : 'Activar usuario' }}
+
+          </h2>
+
+        </div>
+
+        <p>
+          ¿Está seguro de que desea
+
+          {{ usuario.usu_estado === 'A'
+          ? 'desactivar'
+          : 'activar' }}
+
+          al siguiente usuario?
+        </p>
+
+        <div class="datos-confirmacion">
+
+          <strong>
+            {{ usuario.usu_nombre }}
+            {{ usuario.usu_apellido }}
+          </strong>
+
+          <span>{{ usuario.usu_username }}</span>
+
+        </div>
+
+        @if (usuario.usu_estado === 'A') {
+
+          <div class="advertencia-estado">
+
+            El usuario no podrá iniciar sesión.
+            Su información e historial se conservarán.
+
+          </div>
+
+        } @else {
+
+          <div class="informacion-estado">
+
+            El usuario podrá acceder nuevamente
+            al sistema.
+
+          </div>
+
+        }
+
+        @if (mensajeErrorEstado()) {
+
+          <div class="mensaje-error">
+
+            {{ mensajeErrorEstado() }}
+
+          </div>
+
+        }
+
+        <div class="acciones-modal">
+
+          <button
+            type="button"
+            class="boton-secundario"
+            (click)="cancelarCambioEstado()"
+            [disabled]="cambiandoEstado()"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="button"
+            class="boton-confirmar"
+            [class.boton-desactivar]="usuario.usu_estado === 'A'"
+            [class.boton-activar]="usuario.usu_estado === 'I'"
+            (click)="confirmarCambioEstado()"
+            [disabled]="cambiandoEstado()"
+          >
+
+            {{ cambiandoEstado()
+            ? 'Procesando...'
+            : 'Confirmar' }}
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+}

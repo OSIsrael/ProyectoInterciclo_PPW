@@ -1,7 +1,14 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ReservasService, LaboratorioItem, EquipoItem, UsuarioItem } from '../servicios/reservas.service';
+
+import {
+  ReservasService,
+  LaboratorioItem,
+  EquipoItem
+} from '../servicios/reservas.service';
+
+import { Autenticacion } from '../../servicios/autenticacion';
 
 @Component({
   selector: 'app-reserva-estudiante',
@@ -11,18 +18,21 @@ import { ReservasService, LaboratorioItem, EquipoItem, UsuarioItem } from '../se
   styleUrl: './reserva-estudiante.css'
 })
 export class ReservaEstudianteComponent implements OnInit {
-  private readonly reservasService = inject(ReservasService);
 
-  estudiantes: UsuarioItem[] = [];
+  private readonly reservasService = inject(ReservasService);
+  private readonly autenticacion = inject(Autenticacion);
+
+  readonly usuario = this.autenticacion.obtenerUsuario();
+
   laboratorios: LaboratorioItem[] = [];
+
   todosEquipos: EquipoItem[] = [];
   equiposFiltrados: EquipoItem[] = [];
 
   form = {
-    usu_codigo: 5,
-    lab_codigo: 1,
+    lab_codigo: 0,
     equ_codigo: 0,
-    fecha: '2026-12-04',
+    fecha: '',
     horaInicio: '11:00',
     horaFin: '13:00',
     res_motivo: ''
@@ -32,43 +42,109 @@ export class ReservaEstudianteComponent implements OnInit {
   mensajeError = '';
 
   ngOnInit(): void {
+
     this.reservasService.obtenerCatalogos().subscribe({
+
       next: (data) => {
-        this.estudiantes = data.usuarios.filter((u) => u.usu_rol === 'E');
-        this.laboratorios = data.laboratorios;
+
+        this.laboratorios = data.laboratorios.filter(
+          lab => lab.lab_estado === 'D'
+        );
+
         this.todosEquipos = data.equipos;
-        if (this.estudiantes.length > 0) this.form.usu_codigo = this.estudiantes[0].usu_codigo;
+
         if (this.laboratorios.length > 0) {
-          this.form.lab_codigo = this.laboratorios[0].lab_codigo;
+
+          this.form.lab_codigo =
+            this.laboratorios[0].lab_codigo;
+
           this.filtrarEquiposPorLab();
+
         }
+
+      },
+
+      error: (err) => {
+
+        this.mensajeError =
+          err.error?.error || 'Error al cargar los catálogos';
+
       }
+
     });
+
   }
 
   filtrarEquiposPorLab(): void {
+
     const labId = Number(this.form.lab_codigo);
-    this.equiposFiltrados = this.todosEquipos.filter((e) => e.lab_codigo === labId);
-    this.form.equ_codigo = this.equiposFiltrados.length > 0 ? this.equiposFiltrados[0].equ_codigo : 0;
+
+    this.equiposFiltrados = this.todosEquipos.filter(
+      equipo => equipo.lab_codigo === labId
+    );
+
+    this.form.equ_codigo =
+      this.equiposFiltrados.length > 0
+        ? this.equiposFiltrados[0].equ_codigo
+        : 0;
+
   }
 
   reservarEquipo(): void {
+
     this.mensajeExito = '';
     this.mensajeError = '';
 
+    if (!this.form.lab_codigo ||
+      !this.form.equ_codigo ||
+      !this.form.fecha ||
+      !this.form.horaInicio ||
+      !this.form.horaFin) {
+
+      this.mensajeError =
+        'Selecciona un laboratorio, un equipo y una fecha válida.';
+
+      return;
+
+    }
+
     this.reservasService.reservarEstudiante({
-      usu_codigo: Number(this.form.usu_codigo),
+
       lab_codigo: Number(this.form.lab_codigo),
+
       equ_codigo: Number(this.form.equ_codigo),
-      res_fecha_hora_inicio: `${this.form.fecha}T${this.form.horaInicio}`,
-      res_fecha_hora_fin: `${this.form.fecha}T${this.form.horaFin}`,
-      res_motivo: this.form.res_motivo.trim() || 'Práctica individual de estudiante'
+
+      res_fecha_hora_inicio:
+        `${this.form.fecha}T${this.form.horaInicio}`,
+
+      res_fecha_hora_fin:
+        `${this.form.fecha}T${this.form.horaFin}`,
+
+      res_motivo:
+        this.form.res_motivo.trim() ||
+        'Práctica individual de estudiante'
+
     }).subscribe({
+
       next: (res) => {
-        this.mensajeExito = `Reserva #${res.res_codigo} confirmada automáticamente (Estado: Aprobada). Equipo: ${res.equ_codigo_inventario}.`;
+
+        this.mensajeExito =
+          `Reserva #${res.res_codigo} confirmada automáticamente (Estado: Aprobada). Equipo: ${res.equ_codigo_inventario}.`;
+
         this.form.res_motivo = '';
+
       },
-      error: (err) => (this.mensajeError = err.error?.error || 'No se pudo completar la reserva del equipo')
+
+      error: (err) => {
+
+        this.mensajeError =
+          err.error?.error ||
+          'No se pudo completar la reserva del equipo';
+
+      }
+
     });
+
   }
+
 }

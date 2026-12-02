@@ -2,14 +2,19 @@
   <h2>Historial de Mis Reservas</h2>
 
   <div class="filtro">
+
     <label>
-      Consultar historial de usuario:
-      <select [(ngModel)]="usuarioSeleccionado" (change)="cargarHistorial()">
-        @for (u of usuarios; track u.usu_codigo) {
-          <option [value]="u.usu_codigo">{{ u.usu_nombre }} {{ u.usu_apellido }} (Rol: {{ u.usu_rol }})</option>
-        }
-      </select>
+
+      Historial del usuario:
+
+      <input
+        type="text"
+        [value]="(usuario?.usu_nombre || '') + ' ' + (usuario?.usu_apellido || '')"
+        readonly
+      />
+
     </label>
+
   </div>
 
   @if (mensajeExito) {
@@ -54,7 +59,11 @@
             </td>
           </tr>
         } @empty {
-          <tr><td colspan="9">Este usuario aún no tiene reservas registradas.</td></tr>
+          <tr>
+            <td colspan="9">
+              No tienes reservas registradas.
+            </td>
+          </tr>
         }
       </tbody>
     </table>

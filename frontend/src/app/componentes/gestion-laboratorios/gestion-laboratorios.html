@@ -1,0 +1,734 @@
+<section class="gestion-laboratorios">
+
+  <!-- Navegacion -->
+  <div class="navegacion-superior">
+
+    <a
+      routerLink="/bienvenida"
+      class="enlace-regresar"
+    >
+      ← Volver al panel principal
+    </a>
+
+  </div>
+
+  <!-- Encabezado -->
+  <div class="encabezado">
+
+    <div>
+
+      <h1>
+        {{ esAdministrador
+        ? 'Gestión de laboratorios'
+        : 'Catálogo de laboratorios' }}
+      </h1>
+
+      <p>
+        Consulta los espacios académicos,
+        su capacidad y disponibilidad.
+      </p>
+
+    </div>
+
+    <div class="acciones-encabezado">
+
+    <button
+      class="boton-secundario"
+      (click)="cargarLaboratorios()"
+      [disabled]="cargando()"
+    >
+      Actualizar listado
+    </button>
+
+    @if (esAdministrador) {
+
+      <button
+        class="boton-principal"
+        (click)="abrirFormulario()"
+      >
+        + Nuevo laboratorio
+      </button>
+
+    }
+
+  </div>
+
+  </div>
+
+  @if (mensajeExito()) {
+
+    <div class="mensaje-exito">
+      {{ mensajeExito() }}
+    </div>
+
+  }
+
+  <!-- Contadores -->
+  <div class="estadisticas">
+
+    <div class="tarjeta-estadistica">
+      <span>Laboratorios registrados</span>
+      <h2>{{ totalLaboratorios() }}</h2>
+    </div>
+
+    <div class="tarjeta-estadistica">
+      <span>Disponibles</span>
+
+      <h2 class="texto-disponible">
+        {{ totalDisponibles() }}
+      </h2>
+    </div>
+
+    <div class="tarjeta-estadistica">
+      <span>En mantenimiento</span>
+
+      <h2 class="texto-mantenimiento">
+        {{ totalMantenimiento() }}
+      </h2>
+    </div>
+
+    <div class="tarjeta-estadistica">
+      <span>Capacidad total</span>
+      <h2>{{ capacidadTotal() }}</h2>
+    </div>
+
+  </div>
+
+  <!-- Busqueda y filtros -->
+  <div class="filtros">
+
+    <input
+      type="text"
+      placeholder="Buscar laboratorio, ubicación o software..."
+      [ngModel]="busqueda()"
+      (ngModelChange)="busqueda.set($event)"
+    >
+
+    <select
+      [ngModel]="filtroEstado()"
+      (ngModelChange)="filtroEstado.set($event)"
+    >
+      <option value="">Todos los estados</option>
+      <option value="D">Disponibles</option>
+      <option value="M">Mantenimiento</option>
+    </select>
+
+    <button
+      class="boton-secundario"
+      (click)="limpiarFiltros()"
+    >
+      Limpiar filtros
+    </button>
+
+  </div>
+
+  <!-- Mensajes de error -->
+  @if (mensajeError()) {
+
+    <div class="mensaje-error">
+      {{ mensajeError() }}
+    </div>
+
+  }
+
+  <!-- Listado de laboratorios -->
+  @if (cargando()) {
+
+    <div class="mensaje-carga">
+      Cargando laboratorios...
+    </div>
+
+  } @else {
+
+    <div class="cuadricula-laboratorios">
+
+      @for (
+        laboratorio of laboratoriosFiltrados();
+        track laboratorio.lab_codigo
+        ) {
+
+        <article class="tarjeta-laboratorio">
+
+          <!-- Fotografia del laboratorio -->
+          <div class="foto-laboratorio">
+
+            @if (fotografias()[laboratorio.lab_codigo]; as fotografia) {
+
+              <img
+                class="imagen-laboratorio"
+                [src]="fotografia"
+                [alt]="laboratorio.lab_nombre"
+                (error)="ocultarFotografia(laboratorio.lab_codigo)"
+              >
+
+            } @else {
+
+              <span class="icono-laboratorio">
+            🖥️
+        </span>
+
+              <span>
+            Fotografía no disponible
+        </span>
+
+            }
+
+          </div>
+
+          <!-- Informacion del laboratorio -->
+          <div class="contenido-laboratorio">
+
+            <!-- Estado -->
+            <span
+              class="estado"
+              [class.disponible]="
+                laboratorio.lab_estado === 'D'
+              "
+              [class.mantenimiento]="
+                laboratorio.lab_estado === 'M'
+              "
+            >
+              {{ obtenerEstado(laboratorio.lab_estado) }}
+            </span>
+
+            <!-- Nombre -->
+            <h2>{{ laboratorio.lab_nombre }}</h2>
+
+            <p class="codigo-laboratorio">
+              Código: {{ laboratorio.lab_codigo }}
+            </p>
+
+            <!-- Ubicacion y capacidad -->
+            <div class="datos-laboratorio">
+
+              <div class="dato-laboratorio">
+
+                <strong>Ubicación</strong>
+
+                <span>
+                  {{ laboratorio.lab_ubicacion }}
+                </span>
+
+              </div>
+
+              <div class="dato-laboratorio">
+
+                <strong>Capacidad</strong>
+
+                <span>
+                  {{ laboratorio.lab_capacidad }}
+                  personas
+                </span>
+
+              </div>
+
+            </div>
+
+            <hr>
+
+            <!-- Software instalado -->
+            <div class="software-laboratorio">
+
+              <h3>Software instalado</h3>
+
+              <div class="lista-software">
+
+                @for (
+                  programa of obtenerSoftware(
+                    laboratorio.lab_software_instalado
+                  );
+                  track $index
+                  ) {
+
+                  <span class="programa">
+                    {{ programa }}
+                  </span>
+
+                }
+
+              </div>
+
+            </div>
+
+            <!-- Acciones exclusivas del administrador -->
+            @if (esAdministrador) {
+
+              <div class="acciones-laboratorio">
+
+                <button
+                  type="button"
+                  class="boton-editar"
+                  (click)="editarLaboratorio(laboratorio)"
+                >
+                  Editar laboratorio
+                </button>
+
+                <button
+                  type="button"
+                  class="boton-estado"
+                  [class.boton-mantenimiento]="
+                laboratorio.lab_estado === 'D'
+            "
+                  [class.boton-habilitar]="
+                laboratorio.lab_estado === 'M'
+            "
+                  [disabled]="cambiandoEstado()"
+                  (click)="solicitarCambioEstado(laboratorio)"
+                >
+
+                  {{ laboratorio.lab_estado === 'D'
+                  ? 'Enviar a mantenimiento'
+                  : 'Habilitar laboratorio' }}
+
+                </button>
+
+              </div>
+
+            }
+
+          </div>
+
+        </article>
+
+      } @empty {
+
+        <div class="sin-resultados">
+          No se encontraron laboratorios.
+        </div>
+
+      }
+
+    </div>
+
+    <p class="total-resultados">
+      Mostrando {{ laboratoriosFiltrados().length }}
+      de {{ totalLaboratorios() }} laboratorios.
+    </p>
+
+  }
+
+</section>
+
+@if (mostrarFormulario() && esAdministrador) {
+
+  <div class="fondo-modal">
+
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-formulario"
+    >
+
+      <div class="encabezado-modal">
+
+        <h2 id="titulo-formulario">
+
+          {{ modoEdicion()
+          ? 'Editar laboratorio'
+          : 'Nuevo laboratorio' }}
+
+        </h2>
+
+        <button
+          type="button"
+          class="boton-cerrar"
+          aria-label="Cerrar formulario"
+          (click)="cerrarFormulario()"
+          [disabled]="guardando()"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <form (ngSubmit)="guardarLaboratorio()">
+
+        <div class="campos-formulario">
+
+          <!-- Nombre -->
+          <div class="campo campo-completo">
+
+            <label for="nombre">
+              Nombre del laboratorio
+            </label>
+
+            <input
+              id="nombre"
+              type="text"
+              name="nombre"
+              [(ngModel)]="formulario.lab_nombre"
+              placeholder="Laboratorio de Computación"
+              required
+            >
+
+          </div>
+
+          <!-- Ubicacion -->
+          <div class="campo campo-completo">
+
+            <label for="ubicacion">
+              Ubicación
+            </label>
+
+            <input
+              id="ubicacion"
+              type="text"
+              name="ubicacion"
+              [(ngModel)]="formulario.lab_ubicacion"
+              placeholder="Bloque A - Planta Baja"
+              required
+            >
+
+          </div>
+
+          <!-- Capacidad -->
+          <div class="campo">
+
+            <label for="capacidad">
+              Capacidad de personas
+            </label>
+
+            <input
+              id="capacidad"
+              type="number"
+              name="capacidad"
+              [(ngModel)]="formulario.lab_capacidad"
+              min="1"
+              step="1"
+              required
+            >
+
+          </div>
+
+          <!-- Estado -->
+          @if (!modoEdicion()) {
+
+            <div class="campo">
+
+              <label for="estado">
+                Estado inicial
+              </label>
+
+              <select
+                id="estado"
+                name="estado"
+                [(ngModel)]="formulario.lab_estado"
+                required
+              >
+
+                <option value="D">
+                  Disponible
+                </option>
+
+                <option value="M">
+                  Mantenimiento
+                </option>
+
+              </select>
+
+            </div>
+
+          } @else {
+
+            <div class="campo">
+
+              <label>Estado actual</label>
+
+              <div class="estado-formulario">
+
+            <span
+              class="estado"
+              [class.disponible]="formulario.lab_estado === 'D'"
+              [class.mantenimiento]="formulario.lab_estado === 'M'"
+            >
+
+                {{ formulario.lab_estado === 'D'
+              ? 'Disponible'
+              : 'Mantenimiento' }}
+
+            </span>
+
+              </div>
+
+            </div>
+
+          }
+
+          <!-- Software instalado -->
+          <div class="campo campo-completo">
+
+            <label for="software">
+              Software instalado
+            </label>
+
+            <textarea
+              id="software"
+              name="software"
+              rows="3"
+              [(ngModel)]="formulario.lab_software_instalado"
+              placeholder="IntelliJ IDEA, Python, Node.js"
+              required
+            ></textarea>
+
+            <small>
+              Separa los programas mediante comas.
+            </small>
+
+          </div>
+
+          <!-- Fotografia -->
+          <<!-- Selector de fotografia -->
+          <div class="campo campo-completo">
+
+            <label for="foto">
+              Fotografía del laboratorio
+            </label>
+
+            <div class="vista-previa-fotografia">
+
+              @if (vistaPreviaFotografia()) {
+
+                <img
+                  [src]="vistaPreviaFotografia()"
+                  alt="Vista previa de la fotografía"
+                >
+
+              } @else if (
+                modoEdicion() &&
+                fotografias()[codigoLaboratorioEdicion() ?? 0]
+                ) {
+
+                <img
+                  [src]="fotografias()[codigoLaboratorioEdicion() ?? 0]"
+                  alt="Fotografía actual del laboratorio"
+                >
+
+              } @else {
+
+                <span class="icono-laboratorio">
+                🖥️
+            </span>
+
+                <span>
+                Sin fotografía disponible
+            </span>
+
+              }
+
+            </div>
+
+            <input
+              id="foto"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              (change)="seleccionarFotografia($event)"
+              [disabled]="guardando()"
+            >
+
+            <small>
+              Formatos permitidos: JPG, PNG y WEBP.
+              Tamaño máximo: 5 MB.
+            </small>
+
+            @if (archivoFotografia) {
+
+              <div class="archivo-seleccionado">
+
+                <strong>Archivo seleccionado:</strong>
+
+                <span>
+                {{ archivoFotografia.name }}
+            </span>
+
+              </div>
+
+            } @else if (modoEdicion() && formulario.lab_foto) {
+
+              <small>
+                Se conservará la fotografía actual
+                si no selecciona una nueva.
+              </small>
+
+            }
+
+            @if (mensajeErrorFotografia()) {
+
+              <div class="mensaje-error">
+                {{ mensajeErrorFotografia() }}
+              </div>
+
+            }
+
+          </div>
+        </div>
+
+        <!-- Mensajes de error -->
+        @if (mensajeErrorFormulario()) {
+
+          <div class="mensaje-error">
+            {{ mensajeErrorFormulario() }}
+          </div>
+
+        }
+
+        <!-- Acciones -->
+        <div class="acciones-modal">
+
+          <button
+            type="button"
+            class="boton-secundario"
+            (click)="cerrarFormulario()"
+            [disabled]="guardando()"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="boton-principal"
+            [disabled]="guardando()"
+          >
+
+            {{ subiendoFotografia()
+            ? 'Subiendo fotografía...'
+            : guardando()
+              ? 'Guardando...'
+              : modoEdicion()
+                ? 'Guardar cambios'
+                : 'Registrar laboratorio' }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+}
+  @if (mostrarConfirmacion() && esAdministrador) {
+
+    @if (laboratorioSeleccionado(); as laboratorio) {
+
+      <div class="fondo-modal">
+
+        <div
+          class="modal modal-confirmacion"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="titulo-confirmacion"
+        >
+
+          <div class="encabezado-modal">
+
+            <h2 id="titulo-confirmacion">
+
+              {{ laboratorio.lab_estado === 'D'
+              ? 'Enviar a mantenimiento'
+              : 'Habilitar laboratorio' }}
+
+            </h2>
+
+          </div>
+
+          <p>
+            ¿Está seguro de que desea
+
+            {{ laboratorio.lab_estado === 'D'
+            ? 'enviar a mantenimiento'
+            : 'habilitar' }}
+
+            el siguiente laboratorio?
+          </p>
+
+          <div class="datos-confirmacion">
+
+            <strong>
+              {{ laboratorio.lab_nombre }}
+            </strong>
+
+            <span>
+                        {{ laboratorio.lab_ubicacion }}
+                    </span>
+
+            <span>
+                        Capacidad:
+              {{ laboratorio.lab_capacidad }}
+              personas
+                    </span>
+
+          </div>
+
+          @if (laboratorio.lab_estado === 'D') {
+
+            <div class="advertencia-estado">
+
+              El laboratorio será marcado como
+              fuera de servicio por mantenimiento.
+              Sus equipos y reservas existentes
+              se conservarán.
+
+            </div>
+
+          } @else {
+
+            <div class="informacion-estado">
+
+              El laboratorio volverá a tener
+              el estado Disponible.
+
+            </div>
+
+          }
+
+          @if (mensajeErrorEstado()) {
+
+            <div class="mensaje-error">
+
+              {{ mensajeErrorEstado() }}
+
+            </div>
+
+          }
+
+          <div class="acciones-modal">
+
+            <button
+              type="button"
+              class="boton-secundario"
+              (click)="cancelarCambioEstado()"
+              [disabled]="cambiandoEstado()"
+            >
+              Cancelar
+            </button>
+
+            <button
+              type="button"
+              class="boton-confirmar"
+              [class.boton-mantenimiento]="
+                            laboratorio.lab_estado === 'D'
+                        "
+              [class.boton-habilitar]="
+                            laboratorio.lab_estado === 'M'
+                        "
+              (click)="confirmarCambioEstado()"
+              [disabled]="cambiandoEstado()"
+            >
+
+              {{ cambiandoEstado()
+              ? 'Procesando...'
+              : 'Confirmar' }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+  }
