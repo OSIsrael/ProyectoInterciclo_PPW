@@ -7,7 +7,7 @@ require('dotenv').config({
     path: ruta.join(__dirname, '.env')
 });
 const baseDatos = require('./base_datos/conexion');
-
+const laboratoriosRutas = require('./rutas/laboratorios_rutas');
 const autenticacionRutas = require('./rutas/autenticacion_rutas');
 const horariosRutas = require('./rutas/horariosRutas');
 const reservasRutas = require('./rutas/reservasRutas');
@@ -34,6 +34,9 @@ aplicacion.use('/api/autenticacion', autenticacionRutas);
 
 // Rutas para la gestion de usuarios
 aplicacion.use('/api/usuarios', usuariosRutas);
+
+// Rutas para la gestion de laboratorios
+aplicacion.use('/api/laboratorios', laboratoriosRutas);
 
 // Ruta de prueba servidor
 aplicacion.get('/api', (solicitud, respuesta) => {

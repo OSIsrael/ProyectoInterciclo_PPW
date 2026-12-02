@@ -8,6 +8,7 @@ import { RouterLink } from '@angular/router';
 import { Autenticacion } from '../../servicios/autenticacion';
 import { UsuarioAutenticado } from '../../modelos/autenticacion';
 
+
 @Component({
   selector: 'app-bienvenida',
   imports: [

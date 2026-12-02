@@ -63,8 +63,9 @@
 .tarjeta-usuario,
 .contenido > app-inventario,
 .contenido > app-reporte-incidencias,
-.contenido > app-gestion-incidencias ,
-.modulo-usuarios{
+.contenido > app-gestion-incidencias,
+.modulo-usuarios,
+.modulo-laboratorios {
     box-sizing: border-box;
     width: 100%;
     max-width: 68rem;
@@ -147,7 +148,8 @@
 
 /* Modulo de gestion de usuarios */
 
-.modulo-usuarios {
+.modulo-usuarios,
+.modulo-laboratorios {
   background: white;
   padding: 2rem;
   border-radius: 16px;
@@ -155,13 +157,15 @@
   box-shadow: 0 5px 20px rgb(0 0 0 / 10%);
 }
 
-.modulo-usuarios h3 {
+.modulo-usuarios h3,
+.modulo-laboratorios h3{
   color: #420d0d;
   font-size: 24px;
   margin: 0 0 12px;
 }
 
-.modulo-usuarios p {
+.modulo-usuarios p,
+.modulo-laboratorios p{
   color: #334155;
   font-size: 16px;
   line-height: 1.6;

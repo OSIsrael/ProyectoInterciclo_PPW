@@ -3,6 +3,13 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import {
+  DatosLaboratorio,
+  RespuestaLaboratorios,
+  RespuestaLaboratorio,
+  RespuestaFotografia
+} from '../modelos/laboratorio';
+
+import {
   DatosUsuario,
   RespuestaUsuarios,
   RespuestaUsuario
@@ -238,4 +245,96 @@ export class Api {
       }
     );
   }
+
+  // ==========================================
+// GESTION DE LABORATORIOS - PERSONA 1
+// ==========================================
+
+// Listar todos los laboratorios
+  listarLaboratorios(): Observable<RespuestaLaboratorios> {
+
+    return this.http.get<RespuestaLaboratorios>(
+      `${this.urlApi}/laboratorios`
+    );
+
+  }
+
+// Consultar un laboratorio por codigo
+  obtenerLaboratorio(
+    codigo: number
+  ): Observable<RespuestaLaboratorio> {
+
+    return this.http.get<RespuestaLaboratorio>(
+      `${this.urlApi}/laboratorios/${codigo}`
+    );
+
+  }
+
+// Registrar un laboratorio
+  crearLaboratorio(
+    laboratorio: DatosLaboratorio
+  ): Observable<RespuestaLaboratorio> {
+
+    return this.http.post<RespuestaLaboratorio>(
+      `${this.urlApi}/laboratorios`,
+      laboratorio
+    );
+
+  }
+
+// Actualizar un laboratorio
+  actualizarLaboratorio(
+    codigo: number,
+    laboratorio: DatosLaboratorio
+  ): Observable<RespuestaLaboratorio> {
+
+    return this.http.put<RespuestaLaboratorio>(
+      `${this.urlApi}/laboratorios/${codigo}`,
+      laboratorio
+    );
+
+  }
+
+// Cambiar el estado de un laboratorio
+  cambiarEstadoLaboratorio(
+    codigo: number,
+    estado: 'D' | 'M'
+  ): Observable<RespuestaLaboratorio> {
+
+    return this.http.patch<RespuestaLaboratorio>(
+      `${this.urlApi}/laboratorios/${codigo}/estado`,
+      {
+        lab_estado: estado
+      }
+    );
+
+  }
+// Cargar una fotografia al servidor
+  subirFotografia(
+    archivo: File
+  ): Observable<RespuestaFotografia> {
+
+    const datos = new FormData();
+
+    datos.append('fotografia', archivo);
+
+    return this.http.post<RespuestaFotografia>(
+      `${this.urlApi}/laboratorios/fotografias`,
+      datos
+    );
+
+  }
+
+// Obtener la fotografia desde el servidor
+  obtenerFotografia(nombre: string): Observable<Blob> {
+
+    return this.http.get(
+      `${this.urlApi}/laboratorios/fotografias/${encodeURIComponent(nombre)}`,
+      {
+        responseType: 'blob'
+      }
+    );
+
+  }
+
 }

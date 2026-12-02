@@ -10,6 +10,8 @@ import { HistorialReservasComponent } from './reservas/historial-reservas/histor
 import { autenticacionGuard } from './guards/autenticacion-guard';
 import { GestionUsuarios } from './componentes/gestion-usuarios/gestion-usuarios';
 import { rolesGuard } from './guards/roles-guard';
+import { GestionLaboratorios } from './componentes/gestion-laboratorios/gestion-laboratorios';
+
 
 export const routes: Routes = [
   {
@@ -59,6 +61,17 @@ export const routes: Routes = [
     ],
     data: {
       roles: ['A']
+    }
+  },
+  {
+    path: 'laboratorios',
+    component: GestionLaboratorios,
+    canActivate: [
+      autenticacionGuard,
+      rolesGuard
+    ],
+    data: {
+      roles: ['A', 'D', 'E']
     }
   },
   {

@@ -45,7 +45,21 @@
                 Sesión activa
             </div>
         </div>
+        <!-- Modulo de laboratorios -->
+        <div class="modulo-laboratorios">
 
+          <h3>Laboratorios</h3>
+
+          <p>
+            Consulta los laboratorios disponibles,
+            su ubicación, capacidad y software instalado.
+          </p>
+
+          <button routerLink="/laboratorios">
+            Acceder a laboratorios
+          </button>
+
+        </div>
         @if (usuario.usu_rol === 'A') {
 
             <app-inventario #inventario></app-inventario>

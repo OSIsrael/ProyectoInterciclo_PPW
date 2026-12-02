@@ -1,0 +1,729 @@
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+  min-height: 100dvh;
+  background: #ededf2;
+}
+
+.gestion-laboratorios {
+  max-width: 1400px;
+  margin: auto;
+  padding: 30px;
+}
+
+/* Navegacion */
+
+.navegacion-superior {
+  margin-bottom: 25px;
+}
+
+.enlace-regresar {
+  color: #420d0d;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.enlace-regresar:hover {
+  text-decoration: underline;
+}
+
+/* Encabezado */
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.encabezado h1 {
+  color: #420d0d;
+  margin: 0 0 8px;
+}
+
+.encabezado p {
+  color: #64748b;
+  margin: 0;
+}
+
+/* Contadores */
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.tarjeta-estadistica {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 5%);
+}
+
+.tarjeta-estadistica span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.tarjeta-estadistica h2 {
+  color: #420d0d;
+  font-size: 32px;
+  margin: 12px 0 0;
+}
+
+.tarjeta-estadistica .texto-disponible {
+  color: #166534;
+}
+
+.tarjeta-estadistica .texto-mantenimiento {
+  color: #92400e;
+}
+
+/* Filtros */
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.filtros input,
+.filtros select {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+  color: #334155;
+}
+
+.filtros input {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Botones */
+
+.boton-principal,
+.boton-secundario {
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.boton-principal {
+  background: #420d0d;
+  color: white;
+  border: none;
+}
+
+.boton-principal:hover {
+  background: #652222;
+}
+
+.boton-secundario {
+  background: white;
+  color: #420d0d;
+  border: 1px solid #420d0d;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Cuadricula de laboratorios */
+
+.cuadricula-laboratorios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Tarjetas individuales */
+
+.tarjeta-laboratorio {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgb(0 0 0 / 7%);
+  transition: box-shadow 0.2s;
+}
+
+.tarjeta-laboratorio:hover {
+  box-shadow: 0 8px 25px rgb(0 0 0 / 12%);
+}
+
+/* Espacio provisional para fotografias */
+
+/* Contenedor de la fotografia */
+
+.foto-laboratorio {
+  height: 180px;
+  background: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #64748b;
+  font-size: 13px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Fotografia real del laboratorio */
+
+.imagen-laboratorio {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.icono-laboratorio {
+  font-size: 48px;
+}
+
+/* Contenido de las tarjetas */
+
+.contenido-laboratorio {
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+
+.contenido-laboratorio h2 {
+  color: #420d0d;
+  font-size: 20px;
+  margin: 16px 0 8px;
+}
+
+.codigo-laboratorio {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 0 0 20px;
+}
+
+/* Estados */
+
+.estado {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.disponible {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.mantenimiento {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+/* Informacion del laboratorio */
+
+.datos-laboratorio {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dato-laboratorio {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #334155;
+  font-size: 14px;
+}
+
+.dato-laboratorio strong {
+  color: #64748b;
+  font-size: 12px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 20px 0;
+}
+
+/* Software instalado */
+
+.software-laboratorio h3 {
+  font-size: 14px;
+  color: #334155;
+  margin: 0 0 12px;
+}
+
+.lista-software {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.programa {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* Mensajes */
+
+.mensaje-error {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.mensaje-carga,
+.sin-resultados {
+  padding: 30px;
+  text-align: center;
+  color: #64748b;
+}
+
+.sin-resultados {
+  grid-column: 1 / -1;
+}
+
+.total-resultados {
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+/* Diseno adaptable */
+
+@media (max-width: 1100px) {
+
+  .cuadricula-laboratorios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .estadisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 640px) {
+
+  .gestion-laboratorios {
+    padding: 15px;
+  }
+
+  .cuadricula-laboratorios {
+    grid-template-columns: 1fr;
+  }
+
+  .estadisticas {
+    gap: 12px;
+  }
+
+  .tarjeta-estadistica {
+    padding: 15px;
+  }
+
+  .encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filtros > * {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+}
+
+/* Acciones del encabezado */
+
+.acciones-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Mensaje de exito */
+
+.mensaje-exito {
+  background: #dcfce7;
+  color: #166534;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* Ventana modal */
+
+.fondo-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 20%);
+}
+
+.encabezado-modal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.encabezado-modal h2 {
+  color: #420d0d;
+  margin: 0;
+}
+
+.boton-cerrar {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  color: #64748b;
+  cursor: pointer;
+}
+
+/* Campos del formulario */
+
+.campos-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.campo label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 2px solid #420d0d;
+  outline-offset: 1px;
+}
+
+.campo small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* Acciones del formulario */
+
+.acciones-modal {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Formulario adaptable */
+
+@media (max-width: 600px) {
+
+  .campos-formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .modal {
+    padding: 20px;
+  }
+
+  .acciones-modal {
+    flex-direction: column;
+  }
+
+  .acciones-modal button {
+    width: 100%;
+  }
+}
+
+/* Acciones administrativas del laboratorio */
+
+.acciones-laboratorio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.boton-editar {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid #420d0d;
+  border-radius: 8px;
+  background: white;
+  color: #420d0d;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.boton-editar:hover {
+  background: #420d0d;
+  color: white;
+}
+
+/* Estado actual dentro del formulario */
+
+.estado-formulario {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+}
+
+/* Mantener los botones alineados en las tarjetas */
+
+.tarjeta-laboratorio {
+  display: flex;
+  flex-direction: column;
+}
+
+.contenido-laboratorio {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.acciones-laboratorio {
+  margin-top: auto;
+}
+
+.software-laboratorio {
+  margin-bottom: 24px;
+}
+
+/* Botones para cambiar el estado */
+
+.boton-estado,
+.boton-confirmar {
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.boton-estado {
+  flex: 1;
+}
+
+/* Enviar a mantenimiento */
+
+.boton-mantenimiento {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.boton-mantenimiento:hover:not(:disabled) {
+  background: #92400e;
+  color: white;
+}
+
+/* Habilitar laboratorio */
+
+.boton-habilitar {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+.boton-habilitar:hover:not(:disabled) {
+  background: #166534;
+  color: white;
+}
+
+/* Ventana de confirmacion */
+
+.modal-confirmacion {
+  max-width: 500px;
+}
+
+.modal-confirmacion p {
+  color: #475569;
+  line-height: 1.6;
+}
+
+.datos-confirmacion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 18px;
+  border-radius: 8px;
+  margin: 20px 0;
+  color: #334155;
+}
+
+.datos-confirmacion span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Mensajes de confirmacion */
+
+.advertencia-estado {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.informacion-estado {
+  background: #dcfce7;
+  color: #166534;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.boton-confirmar {
+  padding: 12px 20px;
+}
+
+.boton-estado:disabled,
+.boton-confirmar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* Vista previa de fotografias */
+
+.vista-previa-fotografia {
+  width: 100%;
+  height: 200px;
+  background: #e2e8f0;
+  border: 1px dashed #94a3b8;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  box-sizing: border-box;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.vista-previa-fotografia img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Selector de archivos */
+
+.campo input[type="file"] {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.campo input[type="file"]::file-selector-button {
+  background: #420d0d;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-right: 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.campo input[type="file"]::file-selector-button:hover {
+  background: #652222;
+}
+
+/* Informacion del archivo seleccionado */
+
+.archivo-seleccionado {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  background: #f1f5f9;
+  color: #334155;
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.archivo-seleccionado strong {
+  color: #166534;
+}
