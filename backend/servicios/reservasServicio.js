@@ -319,18 +319,30 @@ function cancelarReservaUsuario(resCodigo, usuCodigo) {
   });
 }
 
-function obtenerCatalogosDisponibles() {
-  const laboratorios = baseDatos
-    .prepare('SELECT * FROM GRL_LABORATORIOS ORDER BY lab_nombre')
-    .all();
-  const equipos = baseDatos
-    .prepare("SELECT * FROM GRL_EQUIPOS WHERE equ_estado = 'O' ORDER BY lab_codigo, equ_codigo_inventario")
-    .all();
-  const usuarios = baseDatos
-    .prepare('SELECT usu_codigo, usu_nombre, usu_apellido, usu_username, usu_rol FROM GRL_USUARIOS WHERE usu_estado = \'A\' ORDER BY usu_codigo')
-    .all();
+ function obtenerCatalogosDisponibles() {
 
-  return { laboratorios, equipos, usuarios };
+  const laboratorios = baseDatos
+      .prepare(`
+            SELECT *
+            FROM GRL_LABORATORIOS
+            ORDER BY lab_nombre
+        `)
+      .all();
+
+  const equipos = baseDatos
+      .prepare(`
+            SELECT *
+            FROM GRL_EQUIPOS
+            WHERE equ_estado = 'O'
+            ORDER BY lab_codigo, equ_codigo_inventario
+        `)
+      .all();
+
+  return {
+    laboratorios,
+    equipos
+  };
+
 }
 
 module.exports = {

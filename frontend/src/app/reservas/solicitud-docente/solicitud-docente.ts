@@ -1,7 +1,6 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {Component, OnInit, inject, ChangeDetectorRef} from '@angular/core';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
+import { finalize } from 'rxjs';
 import {
   ReservasService,
   LaboratorioItem
@@ -20,7 +19,7 @@ export class SolicitudDocenteComponent implements OnInit {
 
   private readonly reservasService = inject(ReservasService);
   private readonly autenticacion = inject(Autenticacion);
-
+  private readonly detectorCambios = inject(ChangeDetectorRef);
   readonly usuario = this.autenticacion.obtenerUsuario();
 
   laboratorios: LaboratorioItem[] = [];
@@ -36,10 +35,15 @@ export class SolicitudDocenteComponent implements OnInit {
 
   mensajeExito = '';
   mensajeError = '';
+  enviando = false;
 
   ngOnInit(): void {
 
-    this.reservasService.obtenerCatalogos().subscribe({
+    this.reservasService.obtenerCatalogos().pipe(
+
+      finalize(() => this.detectorCambios.markForCheck())
+
+    ).subscribe({
 
       next: (data) => {
 
@@ -51,6 +55,11 @@ export class SolicitudDocenteComponent implements OnInit {
 
           this.form.lab_codigo =
             this.laboratorios[0].lab_codigo;
+
+        } else {
+
+          this.mensajeError =
+            'No existen laboratorios disponibles.';
 
         }
 
@@ -69,10 +78,12 @@ export class SolicitudDocenteComponent implements OnInit {
 
   enviarSolicitud(): void {
 
+    if (this.enviando) return;
+
     this.mensajeExito = '';
     this.mensajeError = '';
 
-    if (!this.form.lab_codigo ||
+    if (!Number(this.form.lab_codigo) ||
       !this.form.fecha ||
       !this.form.horaInicio ||
       !this.form.horaFin ||
@@ -86,26 +97,60 @@ export class SolicitudDocenteComponent implements OnInit {
 
     }
 
+    if (this.form.horaInicio >= this.form.horaFin) {
+
+      this.mensajeError =
+        'La hora de inicio debe ser menor que la hora de fin.';
+
+      return;
+
+    }
+
+    const fechaInicio =
+      `${this.form.fecha}T${this.form.horaInicio}`;
+
+    const fechaFin =
+      `${this.form.fecha}T${this.form.horaFin}`;
+
+    if (new Date(fechaInicio) <= new Date()) {
+
+      this.mensajeError =
+        'No puedes solicitar reservas en fechas u horas pasadas.';
+
+      return;
+
+    }
+
+    this.enviando = true;
+
     this.reservasService.solicitarDocente({
 
       lab_codigo: Number(this.form.lab_codigo),
 
-      res_fecha_hora_inicio:
-        `${this.form.fecha}T${this.form.horaInicio}`,
+      res_fecha_hora_inicio: fechaInicio,
 
-      res_fecha_hora_fin:
-        `${this.form.fecha}T${this.form.horaFin}`,
+      res_fecha_hora_fin: fechaFin,
 
       res_asignatura: this.form.res_asignatura.trim(),
 
       res_motivo: this.form.res_motivo.trim()
 
-    }).subscribe({
+    }).pipe(
+
+      finalize(() => {
+
+        this.enviando = false;
+
+        this.detectorCambios.markForCheck();
+
+      })
+
+    ).subscribe({
 
       next: (res) => {
 
         this.mensajeExito =
-          `Solicitud #${res.res_codigo} registrada en estado Pendiente (P). Se notificó al administrador.`;
+          `Solicitud #${res.res_codigo} registrada correctamente en estado Pendiente (P). Se notificó al administrador.`;
 
         this.form.res_asignatura = '';
         this.form.res_motivo = '';
@@ -123,5 +168,4 @@ export class SolicitudDocenteComponent implements OnInit {
     });
 
   }
-
 }

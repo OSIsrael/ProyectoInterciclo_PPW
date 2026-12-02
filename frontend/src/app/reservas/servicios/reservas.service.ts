@@ -30,7 +30,6 @@ export interface UsuarioItem {
 export interface CatalogosReserva {
   laboratorios: LaboratorioItem[];
   equipos: EquipoItem[];
-  usuarios: UsuarioItem[];
 }
 
 export interface Reserva {
