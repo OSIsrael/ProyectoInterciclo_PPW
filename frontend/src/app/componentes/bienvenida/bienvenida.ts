@@ -13,8 +13,13 @@ import {ReporteOcupacionComponent} from '../reporte-ocupacion/reporte-ocupacion'
 
 @Component({
     selector: 'app-bienvenida',
-    imports: [Inventario, ReporteIncidencias, GestionIncidencias, 
-            Notificaciones, ReporteIncidencias],
+    imports: [
+        Inventario,
+        ReporteIncidencias,
+        GestionIncidencias,
+        Notificaciones,
+        ReporteOcupacionComponent
+    ],
     templateUrl: './bienvenida.html',
     styleUrl: './bienvenida.css'
 })
