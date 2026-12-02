@@ -1,26 +1,285 @@
-.contenedor {
-  max-width: 800px;
-  margin: 60px auto;
-  padding: 20px;
+:host {
+  display: block;
   font-family: Arial, sans-serif;
+}
+
+/* ==========================================
+   ESTRUCTURA GENERAL
+   ========================================== */
+
+.estructura-sistema {
+  min-height: 100dvh;
+  background-color: #ededf2;
+}
+
+/* ==========================================
+   ENCABEZADO PRINCIPAL
+   ========================================== */
+
+.encabezado-principal {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 80px;
+  box-sizing: border-box;
+  padding: 16px 24px;
+  background-color: #420d0d;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.boton-menu {
+  background: transparent;
+  color: white;
+  border: 1px solid #ffffff80;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.boton-menu:hover {
+  background-color: #652222;
+}
+
+.titulo-principal {
+  flex: 1;
+  min-width: 0;
+}
+
+.titulo-principal h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.titulo-principal p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #f0dddd;
+}
+
+.rol-encabezado {
+  background-color: #ffffff20;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* ==========================================
+   DISTRIBUCION PRINCIPAL
+   ========================================== */
+
+.distribucion-principal {
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(100dvh - 80px);
+}
+
+/* ==========================================
+   MENU LATERAL
+   ========================================== */
+
+.menu-lateral {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 260px;
+  height: calc(100dvh - 80px);
+  box-sizing: border-box;
+  background-color: white;
+  border-right: 1px solid #e2e8f0;
+  padding: 20px 14px;
+  position: sticky;
+  top: 80px;
+  overflow-y: auto;
+}
+
+/* Perfil del usuario */
+
+.perfil-menu {
   text-align: center;
+  padding: 12px 8px 20px;
 }
 
-.tarjeta {
-  margin-top: 30px;
-  padding: 30px;
-  background-color: #f4f6f8;
-  border: 1px solid #dddddd;
-  border-radius: 12px;
-}
-
-.correcto {
-  color: green;
+.avatar-usuario {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background-color: #420d0d;
+  color: white;
+  font-size: 24px;
   font-weight: bold;
 }
 
-.error {
-  color: red;
+.perfil-menu h3 {
+  margin: 0 0 10px;
+  color: #334155;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.etiqueta-rol {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: #f3e6e6;
+  color: #420d0d;
+  font-size: 12px;
   font-weight: bold;
 }
 
+.separador {
+  height: 1px;
+  background-color: #e2e8f0;
+  margin: 8px 0 16px;
+}
+
+.titulo-menu {
+  margin: 0 10px 12px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   OPCIONES DEL MENU
+   ========================================== */
+
+.opciones-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.opcion-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px;
+  border-radius: 8px;
+  color: #334155;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.icono-menu {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+.opcion-menu:hover {
+  background-color: #f3e6e6;
+  color: #420d0d;
+}
+
+.opcion-activa,
+.opcion-activa:hover {
+  background-color: #420d0d;
+  color: white;
+}
+
+/* ==========================================
+   CERRAR SESION
+   ========================================== */
+
+.pie-menu {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.boton-cerrar-sesion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  background-color: transparent;
+  border: 1px solid #420d0d;
+  border-radius: 8px;
+  color: #420d0d;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.boton-cerrar-sesion:hover {
+  background-color: #420d0d;
+  color: white;
+}
+
+/* ==========================================
+   CONTENIDO PRINCIPAL
+   ========================================== */
+
+.contenido-principal {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100dvh - 80px);
+  box-sizing: border-box;
+}
+
+/* Accesibilidad */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #a87676;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVO
+   ========================================== */
+
+@media (max-width: 768px) {
+
+  .encabezado-principal {
+    position: relative;
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .titulo-principal h1 {
+    font-size: 16px;
+  }
+
+  .titulo-principal p {
+    font-size: 11px;
+  }
+
+  .rol-encabezado {
+    display: none;
+  }
+
+  .distribucion-principal {
+    flex-direction: column;
+  }
+
+  .menu-lateral {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .contenido-principal {
+    width: 100%;
+  }
+
+}

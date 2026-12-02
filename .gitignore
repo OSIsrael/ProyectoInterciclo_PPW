@@ -37,3 +37,7 @@ Thumbs.db
 /backend/node_modules/
 /backend/node_modules/
 /.idea/
+
+# Fotografias cargadas por los usuarios
+/backend/archivos/laboratorios/*
+!/backend/archivos/laboratorios/.gitkeep

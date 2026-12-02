@@ -1,73 +1,120 @@
 @if (usuario) {
 
-<div class="contenedor-bienvenida">
+  <main class="panel-bienvenida">
 
-    <header class="barra-superior">
+    <!-- Encabezado del panel -->
+    <section class="encabezado-panel">
 
-        <div class="titulo-sistema">
-            <h2>Gestión de Reservas de Laboratorios</h2>
-            <p>Universidad Politécnica Salesiana</p>
-        </div>
+      <h1>Panel principal</h1>
 
-        <button class="boton-salir" (click)="cerrarSesion()"> Cerrar sesión</button>
+      <p>
+        Sistema de Gestión de Reservas de Laboratorios
+      </p>
 
-    </header>
+    </section>
 
-    <main class="contenido">
+    <!-- Informacion del usuario -->
+    <section class="tarjeta-bienvenida">
 
-        <div class="tarjeta-usuario">
+      <div class="mensaje-bienvenida">
 
-            <h1>Bienvenido, {{ usuario.usu_nombre }}</h1>
+        <h2>
+          Bienvenido, {{ usuario.usu_nombre }}
+        </h2>
 
-            <p>Has iniciado sesión correctamente.</p>
+        <p>
+          Selecciona un módulo para comenzar.
+        </p>
 
-            <hr>
-
-            <div class="dato">
-                <strong>Nombre completo:</strong>
-                <span>
-                    {{ usuario.usu_nombre }}
-                    {{ usuario.usu_apellido }}
+        <span class="estado-sesion">
+                    ● Sesión activa
                 </span>
-            </div>
 
-            <div class="dato">
-                <strong>Nombre de usuario:</strong>
-                <span>{{ usuario.usu_username }}</span>
-            </div>
+      </div>
 
-            <div class="dato">
-                <strong>Rol:</strong>
-                <span>{{ obtenerRol() }}</span>
-            </div>
+      <div class="datos-usuario">
 
-            <div class="estado-sesion">
-                Sesión activa
-            </div>
+        <div class="dato">
+
+          <strong>Nombre completo</strong>
+
+          <span>
+                        {{ usuario.usu_nombre }}
+            {{ usuario.usu_apellido }}
+                    </span>
+
         </div>
 
-        <app-notificaciones></app-notificaciones>
+        <div class="dato">
 
-        @if (usuario.usu_rol === 'A') {
+          <strong>Usuario</strong>
 
-            <app-inventario #inventario></app-inventario>
+          <span>
+                        {{ usuario.usu_username }}
+                    </span>
 
-            <app-gestion-incidencias
-                (gestionActualizada)="inventario.cargarEquipos()">
-            </app-gestion-incidencias>
+        </div>
 
-            <app-reporte-ocupacion></app-reporte-ocupacion>
+        <div class="dato">
+
+          <strong>Rol asignado</strong>
+
+          <span>
+                        {{ obtenerRol() }}
+                    </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Modulos disponibles -->
+    <section class="seccion-modulos">
+
+      <div class="encabezado-modulos">
+
+        <h2>Módulos disponibles</h2>
+
+        <p>
+          Funcionalidades habilitadas para tu rol.
+        </p>
+
+      </div>
+
+      <div class="cuadricula-modulos">
+
+        @for (modulo of obtenerModulos(); track modulo.ruta) {
+
+          <a
+            class="tarjeta-modulo"
+            [routerLink]="modulo.ruta"
+          >
+
+            <div class="icono-modulo" aria-hidden="true">
+              {{ modulo.icono }}
+            </div>
+
+            <h3>
+              {{ modulo.nombre }}
+            </h3>
+
+            <p>
+              {{ modulo.descripcion }}
+            </p>
+
+            <span class="acceso-modulo">
+                            Acceder →
+                        </span>
+
+          </a>
 
         }
 
-        @if (usuario.usu_rol === 'D' || usuario.usu_rol === 'E') {
+      </div>
 
-            <app-reporte-incidencias></app-reporte-incidencias>
+    </section>
 
-        }
-
-    </main>
-
-</div>
+  </main>
 
 }

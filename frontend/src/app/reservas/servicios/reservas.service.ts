@@ -30,7 +30,6 @@ export interface UsuarioItem {
 export interface CatalogosReserva {
   laboratorios: LaboratorioItem[];
   equipos: EquipoItem[];
-  usuarios: UsuarioItem[];
 }
 
 export interface Reserva {
@@ -55,51 +54,94 @@ export interface Reserva {
 
 @Injectable({ providedIn: 'root' })
 export class ReservasService {
+
   private readonly http = inject(HttpClient);
+
   private readonly urlApi = 'http://localhost:3000/api';
 
+  // Obtener catalogos
   obtenerCatalogos(): Observable<CatalogosReserva> {
-    return this.http.get<CatalogosReserva>(`${this.urlApi}/reservas/catalogos`);
+
+    return this.http.get<CatalogosReserva>(
+      `${this.urlApi}/reservas/catalogos`
+    );
+
   }
 
+  // Consultar todas las reservas - Administrador
   listarTodas(): Observable<Reserva[]> {
-    return this.http.get<Reserva[]>(`${this.urlApi}/reservas`);
+
+    return this.http.get<Reserva[]>(
+      `${this.urlApi}/reservas`
+    );
+
   }
 
+  // Consultar reservas por usuario
   listarPorUsuario(usuCodigo: number): Observable<Reserva[]> {
-    return this.http.get<Reserva[]>(`${this.urlApi}/reservas/usuario/${usuCodigo}`);
+
+    return this.http.get<Reserva[]>(
+      `${this.urlApi}/reservas/usuario/${usuCodigo}`
+    );
+
   }
 
-  solicitarDocente(payload: {
-    usu_codigo: number;
+  // Solicitar laboratorio - Docente
+  solicitarDocente(datos: {
     lab_codigo: number;
     res_fecha_hora_inicio: string;
     res_fecha_hora_fin: string;
     res_asignatura: string;
     res_motivo: string;
   }): Observable<Reserva> {
-    return this.http.post<Reserva>(`${this.urlApi}/reservas/docente`, payload);
+
+    return this.http.post<Reserva>(
+      `${this.urlApi}/reservas/docente`,
+      datos
+    );
+
   }
 
-  reservarEstudiante(payload: {
-    usu_codigo: number;
+  // Reservar equipo - Estudiante
+  reservarEstudiante(datos: {
     lab_codigo: number;
     equ_codigo: number;
     res_fecha_hora_inicio: string;
     res_fecha_hora_fin: string;
     res_motivo: string;
   }): Observable<Reserva> {
-    return this.http.post<Reserva>(`${this.urlApi}/reservas/estudiante`, payload);
+
+    return this.http.post<Reserva>(
+      `${this.urlApi}/reservas/estudiante`,
+      datos
+    );
+
   }
 
+  // Aprobar o rechazar solicitudes - Administrador
   responderSolicitud(
     resCodigo: number,
-    payload: { accion: 'A' | 'R'; res_mensaje_respuesta: string; usu_codigo1: number }
+    datos: {
+      accion: 'A' | 'R';
+      res_mensaje_respuesta: string;
+    }
   ): Observable<Reserva> {
-    return this.http.put<Reserva>(`${this.urlApi}/reservas/${resCodigo}/responder`, payload);
+
+    return this.http.put<Reserva>(
+      `${this.urlApi}/reservas/${resCodigo}/responder`,
+      datos
+    );
+
   }
 
-  cancelarReserva(resCodigo: number, usuCodigo: number): Observable<Reserva> {
-    return this.http.put<Reserva>(`${this.urlApi}/reservas/${resCodigo}/cancelar`, { usu_codigo: usuCodigo });
+  // Cancelar reserva propia
+  cancelarReserva(resCodigo: number): Observable<Reserva> {
+
+    return this.http.put<Reserva>(
+      `${this.urlApi}/reservas/${resCodigo}/cancelar`,
+      {}
+    );
+
   }
+
 }
