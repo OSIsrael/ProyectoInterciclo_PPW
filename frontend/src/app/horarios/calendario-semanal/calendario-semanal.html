@@ -4,16 +4,26 @@
   <div class="controles">
     <label>
       Laboratorio:
-      <select [(ngModel)]="labSeleccionado" (change)="consultarCalendario()">
+      <select
+
+        [(ngModel)]="labSeleccionado" (ngModelChange)="consultarCalendario()" [disabled]="laboratorios.length === 0">
         @for (lab of laboratorios; track lab.lab_codigo) {
-          <option [value]="lab.lab_codigo">{{ lab.lab_nombre }} ({{ lab.lab_estado === 'D' ? 'Disponible' : 'Mantenimiento' }})</option>
+
+          <option [ngValue]="lab.lab_codigo">
+            {{ lab.lab_nombre }} ({{ lab.lab_estado === 'D' ? 'Disponible' : 'Mantenimiento' }})
+          </option>
+
+        } @empty {
+          <option [ngValue]="0"> No hay laboratorios registrados</option>
         }
       </select>
     </label>
 
     <label>
       Semana de referencia:
-      <input type="date" [(ngModel)]="fechaReferencia" (change)="consultarCalendario()" />
+      <input
+        type="date" [(ngModel)]="fechaReferencia" (ngModelChange)="consultarCalendario()"
+      />
     </label>
 
     <div class="nav-semana">
@@ -31,6 +41,9 @@
 
   @if (mensajeError) {
     <div class="alerta error">{{ mensajeError }}</div>
+  }
+  @if (cargando) {
+    <p class="rango">Cargando calendario semanal...</p>
   }
 
   @if (calendario) {

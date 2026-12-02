@@ -23,9 +23,21 @@
 
     <label>
       Laboratorio:
-      <select [(ngModel)]="form.lab_codigo" name="laboratorio" required>
+      <select
+        [(ngModel)]="form.lab_codigo" name="laboratorio" required
+      >
         @for (lab of laboratorios; track lab.lab_codigo) {
-          <option [value]="lab.lab_codigo">{{ lab.lab_nombre }} — Capacidad: {{ lab.lab_capacidad }} ({{ lab.lab_estado === 'D' ? 'Disponible' : 'Mantenimiento' }})</option>
+
+          <option [ngValue]="lab.lab_codigo">
+            {{ lab.lab_nombre }} —
+            Capacidad: {{ lab.lab_capacidad }}
+          </option>
+
+        } @empty {
+
+          <option [ngValue]="0" disabled>
+            No hay laboratorios disponibles
+          </option>
         }
       </select>
     </label>
@@ -58,9 +70,11 @@
     <button
       type="submit"
       class="btn-primario"
-      [disabled]="laboratorios.length === 0"
+      [disabled]="laboratorios.length === 0 || enviando"
     >
-      Enviar Solicitud de Laboratorio
+      {{ enviando
+      ? 'Enviando solicitud...'
+      : 'Enviar Solicitud de Laboratorio' }}
     </button>
   </form>
 </section>

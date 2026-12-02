@@ -1,4 +1,11 @@
-import { Component, OnInit, inject } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  inject,
+  ChangeDetectorRef
+} from '@angular/core';
+
+import { finalize } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HorariosService, Horario, Bloqueo } from '../servicios/horarios.service';
@@ -18,6 +25,7 @@ import {
 export class GestionHorariosComponent implements OnInit {
   private readonly horariosService = inject(HorariosService);
   private readonly reservasService = inject(ReservasService);
+  private readonly detectorCambios = inject(ChangeDetectorRef);
 
   laboratorios: LaboratorioItem[] = [];
   horarios: Horario[] = [];
@@ -60,7 +68,11 @@ export class GestionHorariosComponent implements OnInit {
 
   cargarCatalogos(): void {
 
-    this.reservasService.obtenerCatalogos().subscribe({
+    this.reservasService.obtenerCatalogos().pipe(
+
+      finalize(() => this.detectorCambios.markForCheck())
+
+    ).subscribe({
 
       next: (data) => {
 
@@ -75,33 +87,69 @@ export class GestionHorariosComponent implements OnInit {
             this.laboratorios[0].lab_codigo;
 
         }
+        // Notificar a Angular que los datos cambiaron
+        this.detectorCambios.markForCheck();
 
       },
-
       error: (err) => {
 
         this.mensajeError =
           err.error?.error || 'Error al cargar laboratorios';
 
+        this.detectorCambios.markForCheck();
+
+      }
+    });
+  }
+
+  cargarHorarios(): void {
+
+    const lab = this.filtroLabCodigo > 0
+      ? this.filtroLabCodigo
+      : undefined;
+
+    this.horariosService.listarHorarios(lab).pipe(
+
+      finalize(() => this.detectorCambios.markForCheck())
+
+    ).subscribe({
+
+      next: (data) => {
+        this.horarios = data;
+      },
+
+      error: (err) => {
+        this.mensajeError =
+          err.error?.error || 'Error al cargar horarios';
       }
 
     });
 
   }
 
-  cargarHorarios(): void {
-    const lab = this.filtroLabCodigo > 0 ? this.filtroLabCodigo : undefined;
-    this.horariosService.listarHorarios(lab).subscribe({
-      next: (data) => (this.horarios = data),
-      error: (err) => (this.mensajeError = err.error?.error || 'Error al cargar horarios')
-    });
-  }
-
   cargarBloqueos(): void {
-    this.horariosService.listarBloqueos().subscribe({
-      next: (data) => (this.bloqueos = data),
-      error: (err) => (this.mensajeError = err.error?.error || 'Error al cargar bloqueos')
+
+    this.horariosService.listarBloqueos().pipe(
+
+      finalize(() => this.detectorCambios.markForCheck())
+
+    ).pipe(
+
+      finalize(() => this.detectorCambios.markForCheck())
+
+    ).subscribe({
+
+      next: (data) => {
+        this.bloqueos = data;
+      },
+
+      error: (err) => {
+        this.mensajeError =
+          err.error?.error || 'Error al cargar bloqueos';
+      }
+
     });
+
   }
 
   guardarHorario(): void {
@@ -109,7 +157,11 @@ export class GestionHorariosComponent implements OnInit {
     this.horariosService.crearHorario({
       ...this.nuevoHorario,
       lab_codigo: Number(this.nuevoHorario.lab_codigo)
-    }).subscribe({
+    }).pipe(
+
+      finalize(() => this.detectorCambios.markForCheck())
+
+    ).subscribe({
       next: () => {
         this.mensajeExito = 'Franja horaria registrada correctamente.';
         this.cargarHorarios();
@@ -122,7 +174,11 @@ export class GestionHorariosComponent implements OnInit {
     if (!h.hor_codigo) return;
     this.limpiarMensajes();
     const nuevoEstado = h.hor_activo === 'S' ? 'N' : 'S';
-    this.horariosService.actualizarHorario(h.hor_codigo, { ...h, hor_activo: nuevoEstado }).subscribe({
+    this.horariosService.actualizarHorario(h.hor_codigo, { ...h, hor_activo: nuevoEstado }).pipe(
+
+      finalize(() => this.detectorCambios.markForCheck())
+
+    ).subscribe({
       next: () => {
         this.mensajeExito = 'Estado del horario actualizado.';
         this.cargarHorarios();
@@ -134,7 +190,11 @@ export class GestionHorariosComponent implements OnInit {
   eliminarHorario(id?: number): void {
     if (!id) return;
     this.limpiarMensajes();
-    this.horariosService.eliminarHorario(id).subscribe({
+    this.horariosService.eliminarHorario(id).pipe(
+
+      finalize(() => this.detectorCambios.markForCheck())
+
+    ).subscribe({
       next: () => {
         this.mensajeExito = 'Franja horaria eliminada.';
         this.cargarHorarios();
@@ -171,7 +231,11 @@ export class GestionHorariosComponent implements OnInit {
 
       lab_codigo: Number(this.bloqueoForm.lab_codigo)
 
-    }).subscribe({
+    }).pipe(
+
+      finalize(() => this.detectorCambios.markForCheck())
+
+    ).subscribe({
       next: () => {
 
         this.mensajeExito =
@@ -195,7 +259,11 @@ export class GestionHorariosComponent implements OnInit {
   eliminarBloqueo(id?: number): void {
     if (!id) return;
     this.limpiarMensajes();
-    this.horariosService.eliminarBloqueo(id).subscribe({
+    this.horariosService.eliminarBloqueo(id).pipe(
+
+      finalize(() => this.detectorCambios.markForCheck())
+
+    ).subscribe({
       next: () => {
         this.mensajeExito = 'Bloqueo eliminado.';
         this.cargarBloqueos();

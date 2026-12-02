@@ -1,6 +1,7 @@
-import { Component, OnInit, inject } from '@angular/core';
+import {Component, OnInit, inject, ChangeDetectorRef} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { finalize } from 'rxjs';
 
 import {
   ReservasService,
@@ -21,7 +22,7 @@ export class ReservaEstudianteComponent implements OnInit {
 
   private readonly reservasService = inject(ReservasService);
   private readonly autenticacion = inject(Autenticacion);
-
+  private readonly detectorCambios = inject(ChangeDetectorRef);
   readonly usuario = this.autenticacion.obtenerUsuario();
 
   laboratorios: LaboratorioItem[] = [];
@@ -40,10 +41,15 @@ export class ReservaEstudianteComponent implements OnInit {
 
   mensajeExito = '';
   mensajeError = '';
+  enviando = false;
 
   ngOnInit(): void {
 
-    this.reservasService.obtenerCatalogos().subscribe({
+    this.reservasService.obtenerCatalogos().pipe(
+
+      finalize(() => this.detectorCambios.markForCheck())
+
+    ).subscribe({
 
       next: (data) => {
 
@@ -60,6 +66,11 @@ export class ReservaEstudianteComponent implements OnInit {
 
           this.filtrarEquiposPorLab();
 
+        } else {
+
+          this.mensajeError =
+            'No existen laboratorios disponibles.';
+
         }
 
       },
@@ -67,7 +78,8 @@ export class ReservaEstudianteComponent implements OnInit {
       error: (err) => {
 
         this.mensajeError =
-          err.error?.error || 'Error al cargar los catálogos';
+          err.error?.error ||
+          'Error al cargar los catálogos';
 
       }
 
@@ -92,11 +104,13 @@ export class ReservaEstudianteComponent implements OnInit {
 
   reservarEquipo(): void {
 
+    if (this.enviando) return;
+
     this.mensajeExito = '';
     this.mensajeError = '';
 
-    if (!this.form.lab_codigo ||
-      !this.form.equ_codigo ||
+    if (!Number(this.form.lab_codigo) ||
+      !Number(this.form.equ_codigo) ||
       !this.form.fecha ||
       !this.form.horaInicio ||
       !this.form.horaFin) {
@@ -108,28 +122,62 @@ export class ReservaEstudianteComponent implements OnInit {
 
     }
 
+    if (this.form.horaInicio >= this.form.horaFin) {
+
+      this.mensajeError =
+        'La hora de inicio debe ser menor que la hora de fin.';
+
+      return;
+
+    }
+
+    const fechaInicio =
+      `${this.form.fecha}T${this.form.horaInicio}`;
+
+    const fechaFin =
+      `${this.form.fecha}T${this.form.horaFin}`;
+
+    if (new Date(fechaInicio) <= new Date()) {
+
+      this.mensajeError =
+        'No puedes realizar reservas en fechas u horas pasadas.';
+
+      return;
+
+    }
+
+    this.enviando = true;
+
     this.reservasService.reservarEstudiante({
 
       lab_codigo: Number(this.form.lab_codigo),
 
       equ_codigo: Number(this.form.equ_codigo),
 
-      res_fecha_hora_inicio:
-        `${this.form.fecha}T${this.form.horaInicio}`,
+      res_fecha_hora_inicio: fechaInicio,
 
-      res_fecha_hora_fin:
-        `${this.form.fecha}T${this.form.horaFin}`,
+      res_fecha_hora_fin: fechaFin,
 
       res_motivo:
         this.form.res_motivo.trim() ||
         'Práctica individual de estudiante'
 
-    }).subscribe({
+    }).pipe(
+
+      finalize(() => {
+
+        this.enviando = false;
+
+        this.detectorCambios.markForCheck();
+
+      })
+
+    ).subscribe({
 
       next: (res) => {
 
         this.mensajeExito =
-          `Reserva #${res.res_codigo} confirmada automáticamente (Estado: Aprobada). Equipo: ${res.equ_codigo_inventario}.`;
+          `Reserva #${res.res_codigo} confirmada automáticamente. Equipo: ${res.equ_codigo_inventario}.`;
 
         this.form.res_motivo = '';
 
@@ -146,5 +194,4 @@ export class ReservaEstudianteComponent implements OnInit {
     });
 
   }
-
 }

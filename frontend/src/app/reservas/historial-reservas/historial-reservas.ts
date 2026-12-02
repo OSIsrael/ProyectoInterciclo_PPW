@@ -1,5 +1,6 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef} from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { finalize } from 'rxjs';
 
 import {
   ReservasService,
@@ -19,7 +20,7 @@ export class HistorialReservasComponent implements OnInit {
 
   private readonly reservasService = inject(ReservasService);
   private readonly autenticacion = inject(Autenticacion);
-
+  private readonly detectorCambios = inject(ChangeDetectorRef);
   readonly usuario = this.autenticacion.obtenerUsuario();
 
   reservas: Reserva[] = [];
@@ -43,7 +44,13 @@ export class HistorialReservasComponent implements OnInit {
     }
 
     this.reservasService.listarPorUsuario(
+
       this.usuario.usu_codigo
+
+    ).pipe(
+
+      finalize(() => this.detectorCambios.markForCheck())
+
     ).subscribe({
 
       next: (data) => {
@@ -55,7 +62,8 @@ export class HistorialReservasComponent implements OnInit {
       error: (err) => {
 
         this.mensajeError =
-          err.error?.error || 'Error al cargar el historial';
+          err.error?.error ||
+          'Error al cargar el historial';
 
       }
 
@@ -112,6 +120,10 @@ export class HistorialReservasComponent implements OnInit {
 
     this.reservasService.cancelarReserva(
       resCodigo
+    ).pipe(
+
+      finalize(() => this.detectorCambios.markForCheck())
+
     ).subscribe({
 
       next: () => {
