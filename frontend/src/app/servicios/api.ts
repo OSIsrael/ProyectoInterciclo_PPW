@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 import { Equipo, NuevoEquipo } from '../modelos/equipo';
 import { Notificacion } from '../modelos/notificacion';
+import { ReporteOcupacion } from '../modelos/reporte';
 
 import {
 	Credenciales,
@@ -126,6 +127,24 @@ export class Api {
 			`${this.urlApi}/notificaciones/${id}/leida`,
 			{},
 			{ headers: { Authorization: `Bearer ${token}` } }
+		);
+	}
+
+	// CONSULTAR el reporte administrativo de ocupación
+	obtenerReporteOcupacion(
+		desde: string,
+		hasta: string,
+		token: string
+	): Observable<ReporteOcupacion[]> {
+
+		return this.http.get<ReporteOcupacion[]>(
+			`${this.urlApi}/reportes/ocupacion`,
+			{
+				params: { desde, hasta },
+				headers: {
+					Authorization: `Bearer ${token}`
+				}
+			}
 		);
 	}
 

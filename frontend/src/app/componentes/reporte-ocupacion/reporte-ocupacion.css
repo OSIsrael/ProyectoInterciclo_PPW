@@ -1,0 +1,276 @@
+
+:host {
+    display: block;
+    font-family: Arial, sans-serif;
+}
+
+section {
+    box-sizing: border-box;
+    padding: clamp(1rem, 3vw, 2rem);
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgb(0 0 0 / 8%);
+}
+
+h2 {
+    margin: 0 0 0.75rem;
+    color: #420d0d;
+}
+
+.descripcion {
+    color: #475569;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Filtros */
+
+.filtros {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+label {
+    font-weight: bold;
+    color: #334155;
+}
+
+input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    min-width: 0;
+    padding: 0.65rem;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    font: inherit;
+}
+
+button {
+    min-height: 44px;
+    padding: 0.75rem 1.25rem;
+    background-color: #420d0d;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background-color: #652222;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #420d0d;
+    outline-offset: 3px;
+}
+
+.ayuda,
+.nota {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #475569;
+}
+
+/* Tarjetas de laboratorios */
+
+.periodo {
+    margin-top: 1.5rem;
+    color: #334155;
+}
+
+.lista-laboratorios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin: 1rem 0;
+    padding: 0;
+}
+
+.tarjeta-laboratorio {
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background-color: #fafafb;
+    overflow-wrap: anywhere;
+}
+
+.encabezado-laboratorio {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #420d0d;
+}
+
+.capacidad {
+    margin: 0.5rem 0;
+    color: #475569;
+    font-size: 0.9rem;
+}
+
+/* Estado del laboratorio */
+
+.estado {
+    padding: 0.35rem 0.65rem;
+    background-color: #dcfce7;
+    color: #166534;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.estado.mantenimiento {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* Indicadores de ocupación */
+
+.indicador {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    color: #420d0d;
+}
+
+.indicador strong {
+    font-size: 1.5rem;
+}
+
+progress {
+    display: block;
+    width: 100%;
+    height: 16px;
+    margin: 0.75rem 0 1.25rem;
+    border: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #e2e8f0;
+    accent-color: #420d0d;
+}
+
+progress::-webkit-progress-bar {
+    background-color: #e2e8f0;
+}
+
+progress::-webkit-progress-value {
+    background-color: #420d0d;
+    border-radius: 10px;
+}
+
+progress::-moz-progress-bar {
+    background-color: #420d0d;
+}
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.estadisticas div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.75rem;
+    background-color: #f5eeee;
+    border-radius: 8px;
+}
+
+.estadisticas span {
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.estadisticas strong {
+    color: #420d0d;
+    font-size: 1.2rem;
+}
+
+/* Mensajes */
+
+.mensaje-error {
+    padding: 1rem;
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-radius: 8px;
+}
+
+.mensaje-informativo,
+.sin-disponibilidad {
+    padding: 1rem;
+    background-color: #f1f5f9;
+    color: #475569;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+.nota {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Diseño responsive */
+
+@media (max-width: 900px) {
+
+    .lista-laboratorios {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .filtros {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .tarjeta-laboratorio {
+        padding: 1rem;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .estadisticas {
+        grid-template-columns: 1fr;
+    }
+
+}

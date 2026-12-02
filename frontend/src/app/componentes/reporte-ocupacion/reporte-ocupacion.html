@@ -1,0 +1,240 @@
+
+<section aria-labelledby="titulo-ocupacion">
+
+    <header>
+
+        <h2 id="titulo-ocupacion">
+            Reporte de ocupación por laboratorio
+        </h2>
+
+        <p class="descripcion">
+            Consulta la utilización de los laboratorios
+            durante un período determinado.
+        </p>
+
+    </header>
+
+    <!-- Filtros del reporte -->
+
+    <form
+        class="filtros"
+        (ngSubmit)="cargarReporte()">
+
+        <div class="campo">
+
+            <label for="fecha-desde">
+                Fecha inicial
+            </label>
+
+            <input
+                id="fecha-desde"
+                type="date"
+                name="desde"
+                [ngModel]="desde()"
+                (ngModelChange)="desde.set($event)"
+                [disabled]="cargando()"
+                required>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="fecha-hasta">
+                Fecha final
+            </label>
+
+            <input
+                id="fecha-hasta"
+                type="date"
+                name="hasta"
+                [ngModel]="hasta()"
+                (ngModelChange)="hasta.set($event)"
+                [min]="desde()"
+                [disabled]="cargando()"
+                required>
+
+        </div>
+
+        <button
+            type="submit"
+            [disabled]="cargando()">
+
+            {{ cargando() ? 'Consultando...' : 'Consultar' }}
+
+        </button>
+
+    </form>
+
+    <p class="ayuda">
+        Selecciona un período de hasta 31 días.
+        Solo se consideran reservas aprobadas y finalizadas.
+    </p>
+
+    @if (error()) {
+
+        <p class="mensaje-error" role="alert">
+            {{ error() }}
+        </p>
+
+    }
+
+    @if (cargando()) {
+
+        <p class="mensaje-informativo" role="status">
+            Generando reporte de ocupación...
+        </p>
+
+    } @else if (!error()) {
+
+        @if (laboratorios().length === 0) {
+
+            <p class="mensaje-informativo">
+                No existen laboratorios registrados.
+            </p>
+
+        } @else {
+
+            <p class="periodo" role="status">
+                <strong>Período consultado:</strong>
+                {{ periodoConsultado() }}
+            </p>
+
+            <ul class="lista-laboratorios">
+
+                @for (
+                    laboratorio of laboratorios();
+                    track laboratorio.lab_codigo
+                ) {
+
+                    <li class="tarjeta-laboratorio">
+
+                        <div class="encabezado-laboratorio">
+
+                            <div>
+
+                                <h3>
+                                    {{ laboratorio.lab_nombre }}
+                                </h3>
+
+                                <p class="capacidad">
+                                    Capacidad:
+                                    {{ laboratorio.lab_capacidad }}
+                                    puestos
+                                </p>
+
+                            </div>
+
+                            <span
+                                class="estado"
+                                [class.mantenimiento]="
+                                    laboratorio.lab_estado === 'M'
+                                ">
+
+                                {{
+                                    laboratorio.lab_estado === 'D'
+                                        ? 'Disponible'
+                                        : 'En mantenimiento'
+                                }}
+
+                            </span>
+
+                        </div>
+
+                        @if (
+                            laboratorio.porcentaje_ocupacion !== null
+                        ) {
+
+                            <div class="indicador">
+
+                                <span>Ocupación por reservas</span>
+
+                                <strong>
+                                    {{
+                                        laboratorio.porcentaje_ocupacion
+                                            | number:'1.0-2'
+                                    }} %
+                                </strong>
+
+                            </div>
+
+                            <progress
+                                [value]="laboratorio.porcentaje_ocupacion"
+                                max="100"
+                                [attr.aria-label]="
+                                    'Ocupación de ' +
+                                    laboratorio.lab_nombre
+                                ">
+                            </progress>
+
+                            <div class="estadisticas">
+
+                                <div>
+                                    <span>Reservas de laboratorio</span>
+                                    <strong>
+                                        {{ laboratorio.reservas_laboratorio }}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Reservas de equipos</span>
+                                    <strong>
+                                        {{ laboratorio.reservas_equipo }}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Horas-puesto disponibles</span>
+                                    <strong>
+                                        {{
+                                            laboratorio.horas_puesto_disponibles
+                                                | number:'1.0-2'
+                                        }}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Horas-puesto reservadas</span>
+                                    <strong>
+                                        {{
+                                            laboratorio.horas_puesto_reservadas
+                                                | number:'1.0-2'
+                                        }}
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                        } @else {
+
+                            <p class="sin-disponibilidad">
+
+                                {{
+                                    laboratorio.lab_estado === 'M'
+                                        ? 'Ocupación no aplicable: laboratorio en mantenimiento.'
+                                        : 'No existen horas disponibles en este período.'
+                                }}
+
+                            </p>
+
+                        }
+
+                    </li>
+
+                }
+
+            </ul>
+
+        }
+
+    }
+
+    <footer class="nota">
+
+        La ocupación representa los puestos reservados
+        respecto a los puestos disponibles durante el período.
+        El cálculo utiliza los horarios, bloqueos, estado
+        y capacidad actualmente registrados.
+
+    </footer>
+
+</section>
