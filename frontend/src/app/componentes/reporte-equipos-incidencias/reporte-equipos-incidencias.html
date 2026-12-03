@@ -1,0 +1,188 @@
+<section aria-labelledby="titulo-reporte">
+
+    <!-- Encabezado del reporte -->
+    <header class="encabezado">
+
+        <div>
+            <h2 id="titulo-reporte">
+                Reporte de equipos con más incidencias
+            </h2>
+
+            <p class="descripcion">
+                Consulta los equipos con mayor cantidad de
+                incidencias registradas en el sistema.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            (click)="cargarReporte()"
+            [disabled]="cargando()">
+
+            {{ cargando() ? 'Actualizando...' : 'Actualizar' }}
+        </button>
+
+    </header>
+
+    <!-- Mensajes de carga y error -->
+    @if (error()) {
+        <p class="mensaje-error" role="alert">
+            {{ error() }}
+        </p>
+    }
+
+    @if (cargando()) {
+
+        <p class="mensaje-informativo" role="status">
+            Generando reporte de incidencias...
+        </p>
+
+    } @else if (!error()) {
+
+        <!-- Indicadores generales -->
+        <div class="resumen" role="status">
+
+            <div>
+                <span>Equipos con incidencias</span>
+                <strong>{{ equipos().length }}</strong>
+            </div>
+
+            <div>
+                <span>Total de incidencias</span>
+                <strong>{{ totalIncidencias() }}</strong>
+            </div>
+
+            <div>
+                <span>Incidencias sin resolver</span>
+                <strong>{{ incidenciasSinResolver() }}</strong>
+            </div>
+        </div>
+
+        @if (equipos().length === 0) {
+
+            <div class="mensaje-informativo">
+
+                <h3>No existen incidencias registradas</h3>
+
+                <p>
+                    Los equipos aparecerán en este reporte
+                    cuando tengan incidencias asociadas.
+                </p>
+
+            </div>
+
+        } @else {
+
+            <p class="ayuda">
+                Equipos ordenados de mayor a menor cantidad
+                de incidencias, considerando todo el historial.
+            </p>
+
+            <!-- Listado de equipos -->
+            <ol class="lista-equipos">
+
+                @for (
+                    equipo of equipos();
+                    track equipo.equ_codigo;
+                    let posicion = $index
+                ){
+
+                    <li class="tarjeta-equipo">
+
+                        <div class="encabezado-equipo">
+
+                            <div class="identificacion">
+
+                                <span class="posicion" [attr.aria-label]=" 'Posición ' + (posicion + 1) ">
+                                    #{{ posicion + 1 }}
+                                </span>
+
+                                <div>
+
+                                    <h3>
+                                        {{ equipo.equ_codigo_inventario }}
+                                    </h3>
+
+                                    <p class="datos-equipo">
+                                        {{ equipo.lab_nombre }}
+                                        · {{ equipo.equ_tipo }}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <span
+                                class="estado"
+                                [class.operativo]="equipo.equ_estado === 'O'"
+                                [class.danado]="equipo.equ_estado === 'D'"
+                                [class.reparacion]="equipo.equ_estado === 'R'">
+
+                                {{ estadosEquipo[equipo.equ_estado] }}
+                            </span>
+
+                        </div>
+
+                        <!-- Cantidad total de incidencias -->
+                        <div class="indicador">
+                            <span>Total de incidencias</span>
+
+                            <strong>
+                                {{ equipo.total_incidencias }}
+                            </strong>
+                        </div>
+
+                        <progress
+                            [value]="equipo.total_incidencias"
+                            [max]="maximoIncidencias()"
+                            [attr.aria-label]="
+                                'Cantidad relativa de incidencias de ' +
+                                equipo.equ_codigo_inventario
+                            ">
+
+                        </progress>
+
+                        <!-- Distribución por estado y prioridad -->
+
+                        <div class="estadisticas">
+
+                            <div>
+                                <span>Pendientes</span>
+                                <strong>{{ equipo.pendientes }}</strong>
+                            </div>
+
+                            <div>
+                                <span>En proceso</span>
+                                <strong>{{ equipo.en_proceso }}</strong>
+                            </div>
+
+                            <div>
+                                <span>Resueltas</span>
+                                <strong>{{ equipo.resueltas }}</strong>
+                            </div>
+
+                            <div>
+                                <span>Prioridad alta</span>
+                                <strong>{{ equipo.prioridad_alta }}</strong>
+                            </div>
+
+                        </div>
+
+                    </li>
+
+                }
+
+            </ol>
+
+        }
+
+    }
+
+    <footer class="nota">
+        El reporte considera todas las incidencias registradas,
+        incluyendo las resueltas. Las barras comparan la cantidad
+        de incidencias de cada equipo con la del equipo que tiene
+        más reportes.
+    </footer>
+
+</section>
