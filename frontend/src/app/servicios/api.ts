@@ -1,10 +1,9 @@
-
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { Notificacion } from '../modelos/notificacion';
-import { ReporteOcupacion } from '../modelos/reporte';
+import { ReporteOcupacion, ReporteEquipoIncidencias } from '../modelos/reporte';
 
 import {
     DatosLaboratorio,
@@ -25,10 +24,7 @@ import {
     RespuestaPerfil
 } from '../modelos/autenticacion';
 
-import {
-    Equipo,
-    NuevoEquipo
-} from '../modelos/equipo';
+import { Equipo, NuevoEquipo} from '../modelos/equipo';
 
 import {
     NuevaIncidencia,
@@ -52,10 +48,7 @@ export class Api {
 
     private readonly urlApi = 'http://localhost:3000/api';
 
-    // ==========================================
     // CONEXION CON LA BASE DE DATOS
-    // ==========================================
-
     comprobarConexion(): Observable<RespuestaBaseDatos> {
 
         return this.http.get<RespuestaBaseDatos>(
@@ -63,10 +56,7 @@ export class Api {
         );
     }
 
-    // ==========================================
     // AUTENTICACION - PERSONA 1
-    // ==========================================
-
     iniciarSesion(
         credenciales: Credenciales
     ): Observable<RespuestaAutenticacion> {
@@ -84,10 +74,7 @@ export class Api {
         );
     }
 
-    // ==========================================
     // GESTION DE EQUIPOS - PERSONA 3
-    // ==========================================
-
     listarEquipos(): Observable<Equipo[]> {
 
         return this.http.get<Equipo[]>(
@@ -140,9 +127,7 @@ export class Api {
         );
     }
 
-    // ==========================================
     // GESTION DE INCIDENCIAS - PERSONA 3
-    // ==========================================
 
     crearIncidencia(
         incidencia: NuevaIncidencia,
@@ -191,10 +176,7 @@ export class Api {
         );
     }
 
-    // ==========================================
     // GESTION DE USUARIOS - PERSONA 1
-    // ==========================================
-
     listarUsuarios(): Observable<RespuestaUsuarios> {
 
         return this.http.get<RespuestaUsuarios>(
@@ -245,10 +227,7 @@ export class Api {
         );
     }
 
-    // ==========================================
     // GESTION DE LABORATORIOS - PERSONA 1
-    // ==========================================
-
     listarLaboratorios(): Observable<RespuestaLaboratorios> {
 
         return this.http.get<RespuestaLaboratorios>(
@@ -299,10 +278,7 @@ export class Api {
         );
     }
 
-    // ==========================================
     // GESTION DE FOTOGRAFIAS - PERSONA 1
-    // ==========================================
-
     subirFotografia(
         archivo: File
     ): Observable<RespuestaFotografia> {
@@ -327,10 +303,7 @@ export class Api {
         );
     }
 
-    // ==========================================
     // GESTION DE NOTIFICACIONES - PERSONA 3
-    // ==========================================
-
     listarNotificaciones(
         token: string
     ): Observable<Notificacion[]> {
@@ -338,9 +311,7 @@ export class Api {
         return this.http.get<Notificacion[]>(
             `${this.urlApi}/notificaciones`,
             {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
+                headers: { Authorization: `Bearer ${token}` }
             }
         );
     }
@@ -354,17 +325,12 @@ export class Api {
             `${this.urlApi}/notificaciones/${id}/leida`,
             {},
             {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
+                headers: { Authorization: `Bearer ${token}` }
             }
         );
     }
 
-    // ==========================================
-    // REPORTES - PERSONA 3
-    // ==========================================
-
+    // REPORTES
     obtenerReporteOcupacion(
         desde: string,
         hasta: string,
@@ -375,9 +341,20 @@ export class Api {
             `${this.urlApi}/reportes/ocupacion`,
             {
                 params: { desde, hasta },
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
+                headers: { Authorization: `Bearer ${token}`}
+            }
+        );
+    }
+
+    // CONSULTAR equipos con mayor cantidad de incidencias
+    obtenerReporteEquiposIncidencias(
+        token: string
+    ): Observable<ReporteEquipoIncidencias[]> {
+
+        return this.http.get<ReporteEquipoIncidencias[]>(
+            `${this.urlApi}/reportes/equipos-incidencias`,
+            {
+                headers: {Authorization: `Bearer ${token}`}
             }
         );
     }

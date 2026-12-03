@@ -13,3 +13,21 @@ export interface ReporteOcupacion {
 
     porcentaje_ocupacion: number | null;
 }
+
+export interface ReporteEquipoIncidencias {
+
+    equ_codigo: number;
+    equ_codigo_inventario: string;
+    equ_tipo: string;
+    equ_estado: 'O' | 'D' | 'R';
+
+    lab_nombre: string;
+
+    total_incidencias: number;
+
+    pendientes: number;
+    en_proceso: number;
+    resueltas: number;
+
+    prioridad_alta: number;
+}
