@@ -46,4 +46,27 @@ router.get(
     }
 );
 
+//reporte de equipos con + incidencias
+//UNICAMENTE PARA ADMIN
+router.get(
+    '/equipos-incidencias',
+    verificarToken,
+    permitirRoles('A'),
+    (solicitud, respuesta) => {
+
+        try {
+            const reporte = reportes.obtenerEquiposConMasIncidencias();
+            return respuesta.json(reporte);
+
+        } catch (error) {
+
+            console.error(error);
+
+            return respuesta.status(500).json({
+                mensaje: 'No se pudo generar el reporte de equipos con incidencias.'
+            });
+        }
+    }
+);
+
 module.exports = router;

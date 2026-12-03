@@ -207,6 +207,56 @@ function obtenerOcupacion(desde, hasta) {
     );
 }
 
+//generar el listado de equipos con mayor cantidad de incidencias
+function obtenerEquiposConMasIncidencias() {
+
+    return baseDatos.prepare(`
+        SELECT
+            e.equ_codigo,
+            e.equ_codigo_inventario,
+            e.equ_tipo,
+            e.equ_estado,
+            l.lab_nombre,
+
+            COUNT(i.inc_codigo) AS total_incidencias,
+
+            SUM(CASE WHEN i.inc_estado = 'P' THEN 1
+                ELSE 0
+            END) AS pendientes,
+
+            SUM(CASE WHEN i.inc_estado = 'E' THEN 1
+                ELSE 0
+            END) AS en_proceso,
+
+            SUM(CASE WHEN i.inc_estado = 'R' THEN 1
+                ELSE 0
+            END) AS resueltas,
+
+            SUM(CASE WHEN i.inc_prioridad = 'A' THEN 1
+                ELSE 0
+            END) AS prioridad_alta
+
+        FROM GRL_EQUIPOS e
+
+        INNER JOIN GRL_INCIDENCIAS i ON i.equ_codigo = e.equ_codigo
+
+        INNER JOIN GRL_LABORATORIOS l ON l.lab_codigo = e.lab_codigo
+
+        GROUP BY
+            e.equ_codigo,
+            e.equ_codigo_inventario,
+            e.equ_tipo,
+            e.equ_estado,
+            l.lab_nombre
+
+        ORDER BY
+            total_incidencias DESC,
+            e.equ_codigo_inventario ASC,
+            e.equ_codigo ASC
+    `).all();
+}
+
 module.exports = {
-    obtenerOcupacion
+    obtenerOcupacion,
+    obtenerEquiposConMasIncidencias
 };
