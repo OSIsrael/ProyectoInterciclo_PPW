@@ -127,6 +127,14 @@ export class Bienvenida implements OnInit {
         },
 
         {
+            nombre: 'Equipos con más incidencias',
+            descripcion: 'Identifica los equipos con mayor cantidad de problemas registrados.',
+            ruta: '/reportes/equipos-incidencias',
+            icono: '▤',
+            roles: ['A']
+        },
+
+        {
             nombre: 'Reportar incidencia',
             descripcion: 'Informa sobre problemas en los equipos de laboratorio.',
             ruta: '/incidencias/reporte',

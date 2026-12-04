@@ -21,6 +21,7 @@ import { Notificaciones } from './componentes/notificaciones/notificaciones';
 import { GestionIncidencias } from './componentes/gestion-incidencias/gestion-incidencias';
 import { ReporteIncidencias } from './componentes/reporte-incidencias/reporte-incidencias';
 import { ReporteOcupacionComponent } from './componentes/reporte-ocupacion/reporte-ocupacion';
+import {    ReporteEquiposIncidenciasComponent} from './componentes/reporte-equipos-incidencias/reporte-equipos-incidencias';
 
 // Guards de seguridad
 import { autenticacionGuard } from './guards/autenticacion-guard';
@@ -28,10 +29,7 @@ import { rolesGuard } from './guards/roles-guard';
 
 export const routes: Routes = [
 
-    // ==========================================
     // RUTAS PUBLICAS
-    // ==========================================
-
     {
         path: '',
         redirectTo: 'inicio-sesion',
@@ -43,10 +41,7 @@ export const routes: Routes = [
         component: InicioSesion
     },
 
-    // ==========================================
     // RUTAS PARA TODOS LOS USUARIOS
-    // ==========================================
-
     {
         path: 'bienvenida',
         component: Bienvenida,
@@ -89,9 +84,7 @@ export const routes: Routes = [
         }
     },
 
-    // ==========================================
     // RUTAS EXCLUSIVAS DEL ADMINISTRADOR
-    // ==========================================
 
     {
         path: 'usuarios',
@@ -129,9 +122,7 @@ export const routes: Routes = [
         }
     },
 
-    // ==========================================
     // RUTAS EXCLUSIVAS DEL DOCENTE
-    // ==========================================
 
     {
         path: 'reservas/docente',
@@ -140,14 +131,10 @@ export const routes: Routes = [
             autenticacionGuard,
             rolesGuard
         ],
-        data: {
-            roles: ['D']
-        }
+        data: { roles: ['D']}
     },
 
-    // ==========================================
     // RUTAS EXCLUSIVAS DEL ESTUDIANTE
-    // ==========================================
 
     {
         path: 'reservas/estudiante',
@@ -156,15 +143,11 @@ export const routes: Routes = [
             autenticacionGuard,
             rolesGuard
         ],
-        data: {
-            roles: ['E']
-        }
+        data: { roles: ['E']}
     },
 
-    // ==========================================
-    // MODULOS DE PERSONA 3
-    // ==========================================
 
+    // MODULOS DE PERSONA 3
     // Notificaciones para todos los usuarios
     {
         path: 'notificaciones',
@@ -173,9 +156,7 @@ export const routes: Routes = [
             autenticacionGuard,
             rolesGuard
         ],
-        data: {
-            roles: ['A', 'D', 'E']
-        }
+        data: { roles: ['A', 'D', 'E']}
     },
 
     // Inventario exclusivo del administrador
@@ -186,9 +167,7 @@ export const routes: Routes = [
             autenticacionGuard,
             rolesGuard
         ],
-        data: {
-            roles: ['A']
-        }
+        data: { roles: ['A']}
     },
 
     // Gestion de incidencias
@@ -199,9 +178,7 @@ export const routes: Routes = [
             autenticacionGuard,
             rolesGuard
         ],
-        data: {
-            roles: ['A']
-        }
+        data: { roles: ['A']}
     },
 
     // Reportar incidencias
@@ -212,9 +189,7 @@ export const routes: Routes = [
             autenticacionGuard,
             rolesGuard
         ],
-        data: {
-            roles: ['D', 'E']
-        }
+        data: {roles: ['D', 'E']}
     },
 
     // Reporte de ocupacion exclusivo del administrador
@@ -225,15 +200,19 @@ export const routes: Routes = [
             autenticacionGuard,
             rolesGuard
         ],
-        data: {
-            roles: ['A']
-        }
+        data: { roles: ['A']}
     },
 
-    // ==========================================
-    // RUTA NO ENCONTRADA
-    // ==========================================
+    // Reporte de equipos con más incidencias
 
+    {
+        path: 'reportes/equipos-incidencias',
+        component: ReporteEquiposIncidenciasComponent,
+        canActivate: [autenticacionGuard, rolesGuard],
+        data: { roles: ['A'] }
+    },
+
+    // RUTA NO ENCONTRADA
     {
         path: '**',
         redirectTo: 'inicio-sesion'
