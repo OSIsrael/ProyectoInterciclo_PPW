@@ -66,7 +66,7 @@ mantengan sus identificadores de búsqueda.
 
 ## Módulo de Horarios, Bloqueos y Reservas (Persona 2)
 
-**Responsable:** Israel Orellana (`OSIsrael`)  
+**Responsable:** Israel Orellana (`OSIsrael`)
 **Issues cubiertos:** `P2-01` a `P2-09` (`#10` – `#18`)
 
 ### Funcionalidades implementadas
