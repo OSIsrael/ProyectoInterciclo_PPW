@@ -50,7 +50,7 @@ export class ReporteIncidencias implements OnInit {
 
 
 	registrarIncidencia(formulario: NgForm): void {
-		if (formulario.invalid || this.guardando()) return;
+		if (this.guardando()) return;
 
 		this.error.set('');
         this.aviso.set('');
@@ -62,8 +62,19 @@ export class ReporteIncidencias implements OnInit {
             return;
         }
 
-		if (this.codigoEquipo === null || !this.descripcion.trim()){
-            this.error.set('Completa los campos del formulario.');
+		if (this.codigoEquipo === null ||
+            !this.equipos().some(e => e.equ_codigo === this.codigoEquipo)) {
+            this.error.set('Selecciona un equipo válido.');
+            return;
+        }
+
+        if (!this.descripcion.trim()) {
+            this.error.set('Describe el problema del equipo. No se admite un texto vacío.');
+            return;
+        }
+
+        if (formulario.invalid) {
+            this.error.set('Revisa los campos obligatorios del formulario.');
             return;
         }
 
@@ -89,8 +100,9 @@ export class ReporteIncidencias implements OnInit {
             error: (error) => {
                 this.guardando.set(false);
                 this.error.set(
-                    error.error?.mensaje ??
-                    'No se pudo registrar la incidencia.'
+                    error.status === 0
+                    ? 'No se pudo conectar con el servidor. Tus datos se conservan. Revisa la conexión e intenta nuevamente.'
+                    : error.error?.mensaje ?? 'No se pudo registrar la incidencia.'
                 );
             }
         });

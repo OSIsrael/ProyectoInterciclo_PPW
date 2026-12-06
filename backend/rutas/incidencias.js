@@ -106,13 +106,14 @@ router.put('/:id', verificarToken, permitirRoles('A'), (solicitud, respuesta) =>
         return respuesta.json({
             mensaje: 'Incidencia y equipo actualizados correctamente.'
         });
-    }catch(error){
-        console.error(error);
-
-        return respuesta.status(500).json({
-            mensaje: 'No se pudo actualizar la incidencia.'
-        });
+    }catch (error) {
+    if (error.code === 'INCIDENCIAS_ACTIVAS') {
+        return respuesta.status(409).json({mensaje: error.message});
     }
+    console.error(error);
+
+    return respuesta.status(500).json({mensaje: 'No se pudo actualizar la incidencia.'});
+}
 });
 
 module.exports = router;

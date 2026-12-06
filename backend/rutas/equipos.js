@@ -10,10 +10,24 @@ const {verificarToken} = require('../seguridad/autenticacion_middleware');
 const {permitirRoles} = require('../seguridad/autorizacion_middleware');
 const soloAdministrador = [verificarToken, permitirRoles('A')];
 
-router.get('/', (solicitud, respuesta) => {
-    const lista = equipos.listarEquipos();
-    respuesta.json(lista);
-});
+router.get(
+    '/',
+    verificarToken,
+    permitirRoles('A', 'D', 'E'),
+    (solicitud, respuesta) => {
+        try {
+            const lista = equipos.listarEquipos();
+            return respuesta.json(lista);
+
+        } catch (error) {
+            console.error(error);
+
+            return respuesta.status(500).json({
+                mensaje: 'No se pudo consultar el inventario de equipos.'
+            });
+        }
+    }
+);
 
 //agregamos la ruta POST para cuando admin CREA un nuevo equipo
 router.post('/', soloAdministrador, (solicitud,respuesta) => {
@@ -77,6 +91,31 @@ router.put('/:id', soloAdministrador, (solicitud,respuesta)=>{
     }
 
     try{
+        const equipoActual = equipos.buscarPorCodigo(codigoEquipo);
+
+        if (!equipoActual) {
+            return respuesta.status(404).json({
+                mensaje: 'Equipo no encontrado.'
+            });
+        }
+
+        if (
+            equipoActual.lab_codigo !== codigoLaboratorio &&
+            equipos.tieneReservasAsociadas(codigoEquipo)
+        ) {
+            return respuesta.status(409).json({
+                mensaje: 'No se puede trasladar el equipo porque tiene reservas asociadas.'
+            });
+        }
+
+        if (equipoActual.equ_estado !== 'O' && estado === 'O' &&
+            equipos.tieneIncidenciasActivas(codigoEquipo)
+        ) {
+            return respuesta.status(409).json({
+                mensaje: 'No se puede colocar el equipo como operativo porque tiene incidencias sin resolver.'
+            });
+        }
+
         const cambios = equipos.actualizarEquipo(codigoEquipo, codigoInventario.trim(), tipo.trim(), estado, codigoLaboratorio);
 
         if(cambios === 0){

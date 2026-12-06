@@ -107,3 +107,8 @@ textarea:focus-visible {
         width: 100%;
     }
 }
+.campo { min-width: 0; }
+.ayuda, .campo small { color: #475569; line-height: 1.5; }
+.ayuda { margin: 0; }
+select, button { min-height: 44px; }
+[aria-invalid="true"] { border: 2px solid #991b1b; }

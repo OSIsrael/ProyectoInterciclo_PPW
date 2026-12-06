@@ -99,6 +99,16 @@ function actualizarGestion(codigoIncidencia, estadoIncidencia, estadoEquipo,
             WHERE inc_codigo = ?
         `).run(estadoIncidencia,comentario,codigoAdmin,codigoIncidencia);
 
+        if (incidencia.equ_estado !== 'O' && estadoEquipo === 'O' &&
+            equipos.tieneIncidenciasActivas(incidencia.equ_codigo)){
+            
+             const error = new Error(
+                'No se puede colocar el equipo como operativo porque tiene incidencias sin resolver.'
+            );
+            error.code = 'INCIDENCIAS_ACTIVAS';
+            throw error;
+        }
+
         //actualizamos equipo
         const cambios = equipos.actualizarEstadoEquipo(incidencia.equ_codigo,estadoEquipo);
 

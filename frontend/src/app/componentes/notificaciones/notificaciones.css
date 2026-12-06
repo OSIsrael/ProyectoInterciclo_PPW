@@ -229,3 +229,35 @@ button:disabled {
         width: 100%;
     }
 }
+
+
+.filtro-lectura {
+    display: grid;
+    gap: .4rem;
+    margin: 1rem 0;
+    max-width: 20rem;
+}
+.filtro-lectura select {
+    box-sizing: border-box;
+    min-height: 44px;
+    width: 100%;
+    padding: .5rem;
+    border: 1px solid #788697;
+    border-radius: 6px;
+    font: inherit;
+}
+.filtro-lectura label { font-weight: 600; }
+.acciones-notificacion { flex-wrap: wrap; gap: .75rem; }
+.enlace-incidencia {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #420d0d;
+    font-weight: bold;
+    text-decoration: underline;
+}
+.enlace-incidencia:focus-visible,
+.filtro-lectura select:focus-visible {
+    outline: 3px solid #420d0d;
+    outline-offset: 3px;
+}

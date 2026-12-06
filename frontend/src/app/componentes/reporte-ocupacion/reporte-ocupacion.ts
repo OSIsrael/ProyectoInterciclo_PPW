@@ -33,10 +33,8 @@ export class ReporteOcupacionComponent implements OnInit {
     readonly periodoConsultado = signal('');
 
     ngOnInit(): void {
-
         this.establecerSemanaActual();
         this.cargarReporte();
-
     }
 
     // Convertir fecha local al formato requerido por la API
@@ -59,7 +57,6 @@ export class ReporteOcupacionComponent implements OnInit {
     private establecerSemanaActual(): void {
 
         const lunes = new Date();
-
         const diferencia = (lunes.getDay() + 6) % 7;
 
         lunes.setDate(
@@ -91,32 +88,31 @@ export class ReporteOcupacionComponent implements OnInit {
         const hasta = this.hasta();
 
         if (!desde || !hasta || desde > hasta) {
-
             this.error.set(
                 'Seleccione un rango de fechas válido.'
             );
+            return;
+        }
 
+        // Ambas fechas se incluyen en el reporte.
+        const dias = (Date.parse(hasta) - Date.parse(desde)) / 86400000 + 1;
+        if (!Number.isFinite(dias) || dias < 1 || dias > 31) {
+            this.error.set('Seleccione un período de 1 a 31 días.');
             return;
         }
 
         const token = this.autenticacion.obtenerToken();
 
         if (!token) {
-
             this.error.set(
                 'Debes iniciar sesión nuevamente.'
             );
-
             return;
         }
 
         this.cargando.set(true);
 
-        this.api.obtenerReporteOcupacion(
-            desde,
-            hasta,
-            token
-        ).pipe(
+        this.api.obtenerReporteOcupacion(desde, hasta,token).pipe(
             takeUntilDestroyed(this.destroyRef),
             finalize(() => this.cargando.set(false))
         ).subscribe({
@@ -133,8 +129,9 @@ export class ReporteOcupacionComponent implements OnInit {
             error: (error) => {
 
                 this.error.set(
-                    error.error?.mensaje ??
-                    'No se pudo consultar el reporte.'
+                    error.status === 0
+                    ? 'No se pudo conectar con el servidor. Restablece la conexión y pulsa Consultar.'
+                    : error.error?.mensaje ?? 'No se pudo consultar el reporte.'
                 );
             }
         });

@@ -1,5 +1,7 @@
 import { Component, inject, OnInit, signal, computed, DestroyRef } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -8,7 +10,7 @@ import { Api } from '../../servicios/api';
 import { Autenticacion } from '../../servicios/autenticacion';
 
 @Component({
-	imports: [DatePipe],
+	imports: [DatePipe, RouterLink, FormsModule],
 	selector: 'app-notificaciones',
 	styleUrl: './notificaciones.css',
 	templateUrl: './notificaciones.html',
@@ -27,6 +29,18 @@ export class Notificaciones implements OnInit {
 	readonly error = signal('');
 	readonly aviso = signal('');
 
+    readonly esAdministrador =
+        this.autenticacion.obtenerUsuario()?.usu_rol === 'A';
+
+    readonly filtroLectura = signal<'todas' | 'N' | 'S'>('todas');
+
+    readonly notificacionesFiltradas = computed(() => {
+        const filtro = this.filtroLectura();
+        return this.notificaciones().filter(n =>
+            filtro === 'todas' || n.not_leida === filtro
+        );
+    });
+
 	//contador calcula num notificaciones sin leer automaticamente
     readonly pendientes = computed(() =>
         this.notificaciones().filter(
@@ -37,7 +51,8 @@ export class Notificaciones implements OnInit {
         INCIDENCIA: 'Incidencia',
         SOLICITUD_RESERVA: 'Solicitud de reserva',
         RESERVA_APROBADA: 'Reserva aprobada',
-        RESERVA_RECHAZADA: 'Reserva rechazada'
+        RESERVA_RECHAZADA: 'Reserva rechazada',
+        EQUIPO_NO_DISPONIBLE: 'Equipo no disponible'
     };
 
 	ngOnInit(): void {
@@ -80,8 +95,9 @@ export class Notificaciones implements OnInit {
                 }
 
                 this.error.set(
-                    error.error?.mensaje ??
-                    'No se pudieron cargar las notificaciones.'
+                    error.status === 0
+                    ? 'No se pudo conectar con el servidor. Restablece la conexión y pulsa Actualizar.'
+                    : error.error?.mensaje ?? 'No se pudieron cargar las notificaciones.'
                 );
             }
         });
@@ -131,8 +147,9 @@ export class Notificaciones implements OnInit {
                 }
 
                 this.error.set(
-                    error.error?.mensaje ??
-                    'No se pudo marcar la notificación como leída.'
+                    error.status === 0
+                    ? 'No se pudo conectar con el servidor. Actualiza la bandeja antes de reintentar.'
+                    : error.error?.mensaje ?? 'No se pudo marcar la notificación como leída.'
                 );
             }
         });
