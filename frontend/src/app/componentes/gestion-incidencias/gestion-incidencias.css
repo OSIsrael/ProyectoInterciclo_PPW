@@ -237,3 +237,31 @@ textarea:focus-visible {
         width: 100%;
     }
 }
+
+.resumen-incidencias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: .75rem;
+}
+.resumen-incidencias div {
+    padding: .8rem;
+    background: #f5eeee;
+    border-radius: 8px;
+}
+.resumen-incidencias dd { margin: .3rem 0 0; font-weight: bold; font-size: 1.4rem; }
+.filtros-incidencias { margin-top: 1rem; }
+.filtros-incidencias input {
+    box-sizing: border-box;
+    min-height: 44px;
+    width: 100%;
+    padding: .75rem;
+    border: 1px solid #788697;
+    border-radius: 6px;
+    font: inherit;
+}
+.filtros-incidencias input:focus-visible {
+    outline: 2px solid #420d0d;
+    outline-offset: 3px;
+}
+.campo small { color: #475569; line-height: 1.5; }
+.tarjeta-incidencia p.mensaje-error { color: #991b1b; }

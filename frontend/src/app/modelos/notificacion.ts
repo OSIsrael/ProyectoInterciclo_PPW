@@ -9,4 +9,6 @@ export interface Notificacion {
     not_leida: EstadoLectura;
     inc_codigo: number | null;
     res_codigo: number | null;
+    equ_codigo_inventario: string | null;
+    lab_nombre: string | null;
 }

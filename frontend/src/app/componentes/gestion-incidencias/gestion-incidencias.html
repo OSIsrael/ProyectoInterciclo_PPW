@@ -6,9 +6,54 @@
         de las incidencias y sus equipos.
     </p>
 
-    <button type="button" (click)="cancelarGestion(); cargarIncidencias()" [disabled]="cargando() || guardando()">
+    <button type="button" (click)="cargarIncidencias()" [disabled]="cargando() || guardando() || seleccionada() !== null">
         Actualizar listado
     </button>
+
+    @if (!cargando()) {
+        <dl class="resumen-incidencias">
+            <div><dt>Total</dt><dd>{{ resumen().total }}</dd></div>
+            <div><dt>Pendientes</dt><dd>{{ resumen().pendientes }}</dd></div>
+            <div><dt>En proceso</dt><dd>{{ resumen().enProceso }}</dd></div>
+            <div><dt>Resueltas</dt><dd>{{ resumen().resueltas }}</dd></div>
+        </dl>
+
+        <fieldset class="filtros-incidencias" [disabled]="seleccionada() !== null || guardando()">
+            <legend>Buscar y filtrar incidencias</legend>
+            <div class="campo">
+                <label for="buscarIncidencia">Equipo, laboratorio, descripción o número</label>
+                <input id="buscarIncidencia" type="search" placeholder="Ej. RED-PC-01 o #11"
+                       [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)">
+            </div>
+            <div class="campo">
+                <label for="filtroEstado">Estado de incidencia</label>
+                <select id="filtroEstado" [ngModel]="filtroEstado()"
+                        (ngModelChange)="filtroEstado.set($event)">
+                    <option value="todas">Todas</option>
+                    <option value="P">Pendientes</option>
+                    <option value="E">En proceso</option>
+                    <option value="R">Resueltas</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="filtroPrioridad">Prioridad</label>
+                <select id="filtroPrioridad" [ngModel]="filtroPrioridad()"
+                        (ngModelChange)="filtroPrioridad.set($event)">
+                    <option value="todas">Todas</option>
+                    <option value="A">Alta</option>
+                    <option value="M">Media</option>
+                    <option value="B">Baja</option>
+                </select>
+            </div>
+            <button type="button" class="boton-secundario" (click)="limpiarFiltros()">
+                Limpiar filtros
+            </button>
+        </fieldset>
+        @if (seleccionada()) {
+            <p>Guarda o cancela la gestión para volver a utilizar los filtros.</p>
+        }
+        <p role="status">Mostrando {{ incidenciasFiltradas().length }} de {{ incidencias().length }} incidencias.</p>
+    }
 
     @if (aviso()) {
         <p class="mensaje-exito" role="status">
@@ -16,7 +61,7 @@
         </p>
     }
 
-    @if (error()) {
+    @if (error() && !seleccionada()) {
         <p class="mensaje-error" role="alert">
             {{ error() }}
         </p>
@@ -26,13 +71,13 @@
 
         <p role="status">Cargando incidencias…</p>
 
-    } @else if (incidencias().length === 0 && !error()) {
-        <p>No hay incidencias para mostrar.</p>
-
-    } @else if (incidencias().length > 0) {
+    } @else if (!error() || seleccionada()) {
+        @if (incidenciasFiltradas().length === 0) {
+            <p>No hay incidencias que coincidan con los filtros.</p>
+        }
 
         <div class="lista-incidencias">
-            @for (incidencia of incidencias();
+            @for (incidencia of incidenciasFiltradas();
 
             track incidencia.inc_codigo) {
 
@@ -70,8 +115,10 @@
                         </p>
 
                         <p>
-                            <strong>Fecha de reporte (UTC):</strong>
-                            {{ incidencia.inc_fecha_reporte }}
+                            <strong>Fecha de reporte (hora local):</strong>
+                            <time [attr.datetime]="convertirFecha(incidencia.inc_fecha_reporte)">
+                                {{ convertirFecha(incidencia.inc_fecha_reporte) | date:'dd/MM/yyyy, HH:mm' }}
+                            </time>
                         </p>
 
                         <p>
@@ -82,6 +129,10 @@
                         <p>
                             <strong>Estado del equipo:</strong>
                             {{ estadosEquipo[incidencia.equ_estado] }}
+                        </p>
+                        <p>
+                            <strong>Incidencias activas de este equipo:</strong>
+                            {{ activasPorEquipo().get(incidencia.equ_codigo) ?? 0 }}
                         </p>
 
                     </div>
@@ -98,7 +149,7 @@
                         </p>
                     }
 
-                    <button type="button" (click)="seleccionarIncidencia(incidencia)" [disabled]="guardando()">
+                    <button type="button" [attr.aria-label]="'Gestionar incidencia #' + incidencia.inc_codigo" (click)="seleccionarIncidencia(incidencia)" [disabled]="guardando() || seleccionada() !== null">
                         Gestionar incidencia
                     </button>
 
@@ -118,13 +169,17 @@
                                             Estado de incidencia
                                         </label>
 
-                                        <select id="estadoIncidencia" name="estadoIncidencia" [(ngModel)]="gestion.estadoIncidencia" required>
+                                        <select id="estadoIncidencia" name="estadoIncidencia" [(ngModel)]="gestion.estadoIncidencia" aria-describedby="ayudaEstadoIncidencia" required>
 
                                             <option value="P">Pendiente</option>
                                             <option value="E">En proceso</option>
                                             <option value="R">Resuelta</option>
 
                                         </select>
+                                        <small id="ayudaEstadoIncidencia">
+                                            Pendiente: sin atender. En proceso: en revisión.
+                                            Resuelta: problema solucionado.
+                                        </small>
 
                                     </div>
 
@@ -134,13 +189,18 @@
                                             Estado del equipo
                                         </label>
 
-                                        <select id="estadoEquipoIncidencia" name="estadoEquipo" [(ngModel)]="gestion.estadoEquipo" required>
+                                        <select id="estadoEquipoIncidencia" name="estadoEquipo" [(ngModel)]="gestion.estadoEquipo" aria-describedby="ayudaEstadoEquipo" required>
 
                                             <option value="O">Operativo</option>
                                             <option value="D">Dañado</option>
                                             <option value="R">En reparación</option>
 
                                         </select>
+                                        <small id="ayudaEstadoEquipo">
+                                            Operativo: apto para reservar. Dañado: no disponible.
+                                            En reparación: en mantenimiento técnico.
+                                            Para reactivar un equipo no operativo, resuelve todas sus incidencias activas.
+                                        </small>
 
                                     </div>
 
@@ -157,6 +217,10 @@
                                     </textarea>
 
                                 </div>
+
+                                @if (error()) {
+                                    <p class="mensaje-error" role="alert">{{ error() }}</p>
+                                }
 
                                 <div class="acciones">
 

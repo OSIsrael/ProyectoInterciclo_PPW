@@ -9,7 +9,7 @@
     <p role="status">Cargando equipos…</p>
 
     }@else if (errorCarga()) {
-    <p role="alert">No se pudieron cargar los equipos.</p>
+    <p role="alert">No se pudieron cargar los equipos. Comprueba la conexión y pulsa Reintentar.</p>
 
     <button type="button" (click)="cargarEquipos()">
         Reintentar
@@ -23,10 +23,12 @@
 
         <fieldset [disabled]="guardando()">
             <legend>Datos de la incidencia</legend>
+            <p class="ayuda">Todos los campos son obligatorios.</p>
 
             <div class="campo">
                 <label for="equipoIncidencia">Equipo</label>
-                <select id="equipoIncidencia" name="codigoEquipo" [(ngModel)]="codigoEquipo" required>
+                <select id="equipoIncidencia" name="codigoEquipo" [(ngModel)]="codigoEquipo"
+                    [attr.aria-invalid]="formulario.submitted && codigoEquipo === null ? true : null" required>
                     <option [ngValue]="null" disabled>Selecciona un equipo</option>
 
                     @for (equipo of equipos(); track equipo.equ_codigo) {
@@ -46,21 +48,25 @@
                 </label>
 
                 <textarea id="descripcionIncidencia" name="descripcion" [(ngModel)]="descripcion" rows="4"
-                    placeholder="Describe el daño encontrado..." required>
+                    placeholder="Describe el daño encontrado..."
+                    aria-describedby="ayudaDescripcion"
+                    [attr.aria-invalid]="formulario.submitted && !descripcion.trim() ? true : null" required>
                 </textarea>
+                <small id="ayudaDescripcion">Indica qué falla y cuándo ocurre. No incluyas contraseñas ni datos personales.</small>
             </div>
 
             <div class="campo">
                 <label for="prioridadIncidencia">Prioridad</label>
 
-                <select id="prioridadIncidencia" name="prioridad" [(ngModel)]="prioridad" required>
+                <select id="prioridadIncidencia" name="prioridad" [(ngModel)]="prioridad" aria-describedby="ayudaPrioridad" required>
                     <option value="B">Baja</option>
                     <option value="M">Media</option>
                     <option value="A">Alta</option>
                 </select>
+                <small id="ayudaPrioridad">Baja: no impide el uso. Media: dificulta el trabajo. Alta: impide utilizar el equipo.</small>
             </div>
 
-            <button type="submit" [disabled]="formulario.invalid || guardando()">
+            <button type="submit" [disabled]="guardando()">
                 {{ guardando() ? 'Registrando…' : 'Registrar incidencia' }}
             </button>
 

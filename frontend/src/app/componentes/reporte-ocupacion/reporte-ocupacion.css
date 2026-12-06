@@ -51,7 +51,7 @@ input {
     min-height: 44px;
     min-width: 0;
     padding: 0.65rem;
-    border: 1px solid #94a3b8;
+    border: 1px solid #788697;
     border-radius: 8px;
     font: inherit;
 }
@@ -242,7 +242,6 @@ progress::-moz-progress-bar {
 }
 
 /* Diseño responsive */
-
 @media (max-width: 900px) {
 
     .lista-laboratorios {
@@ -252,23 +251,18 @@ progress::-moz-progress-bar {
 }
 
 @media (max-width: 640px) {
-
     .filtros {
         grid-template-columns: 1fr;
     }
-
     button {
         width: 100%;
     }
-
     .tarjeta-laboratorio {
         padding: 1rem;
     }
-
 }
 
 @media (max-width: 400px) {
-
     .estadisticas {
         grid-template-columns: 1fr;
     }

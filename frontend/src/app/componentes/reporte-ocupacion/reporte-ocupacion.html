@@ -30,6 +30,7 @@
                 id="fecha-desde"
                 type="date"
                 name="desde"
+                aria-describedby="ayuda-periodo"
                 [ngModel]="desde()"
                 (ngModelChange)="desde.set($event)"
                 [disabled]="cargando()"
@@ -47,6 +48,7 @@
                 id="fecha-hasta"
                 type="date"
                 name="hasta"
+                aria-describedby="ayuda-periodo"
                 [ngModel]="hasta()"
                 (ngModelChange)="hasta.set($event)"
                 [min]="desde()"
@@ -65,7 +67,7 @@
 
     </form>
 
-    <p class="ayuda">
+    <p id="ayuda-periodo" class="ayuda">
         Selecciona un período de hasta 31 días.
         Solo se consideran reservas aprobadas y finalizadas.
     </p>
@@ -229,12 +231,10 @@
     }
 
     <footer class="nota">
-
         La ocupación representa los puestos reservados
         respecto a los puestos disponibles durante el período.
         El cálculo utiliza los horarios, bloqueos, estado
         y capacidad actualmente registrados.
-
     </footer>
 
 </section>

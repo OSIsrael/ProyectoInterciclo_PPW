@@ -22,10 +22,19 @@ function crearNotificacion({
 
 function listarPorUsuario(codigoUsuario){
     const consulta = baseDatos.prepare(`
-        SELECT not_codigo, not_tipo, not_titulo, not_mensaje, 
-            not_fecha_creacion, not_leida, inc_codigo, res_codigo
-        FROM GRL_NOTIFICACIONES WHERE usu_codigo = ?
-        ORDER BY not_fecha_creacion DESC, not_codigo DESC
+        SELECT n.not_codigo, n.not_tipo, n.not_titulo, n.not_mensaje,
+            n.not_fecha_creacion, n.not_leida, n.inc_codigo, n.res_codigo,
+            e.equ_codigo_inventario,
+            l.lab_nombre
+        FROM GRL_NOTIFICACIONES n
+        LEFT JOIN GRL_INCIDENCIAS i ON i.inc_codigo = n.inc_codigo
+        LEFT JOIN GRL_RESERVAS r ON r.res_codigo = n.res_codigo
+        LEFT JOIN GRL_EQUIPOS e
+            ON e.equ_codigo = COALESCE(i.equ_codigo, r.equ_codigo)
+        LEFT JOIN GRL_LABORATORIOS l
+            ON l.lab_codigo = COALESCE(r.lab_codigo, e.lab_codigo)
+        WHERE n.usu_codigo = ?
+        ORDER BY n.not_fecha_creacion DESC, n.not_codigo DESC
     `);
 
     return consulta.all(codigoUsuario);

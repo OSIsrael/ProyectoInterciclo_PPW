@@ -29,6 +29,16 @@
 
     </div>
 
+    <div class="filtro-lectura">
+        <label for="filtroLectura">Estado de lectura</label>
+        <select id="filtroLectura" [ngModel]="filtroLectura()"
+                (ngModelChange)="filtroLectura.set($event)">
+            <option value="todas">Todas</option>
+            <option value="N">Sin leer</option>
+            <option value="S">Leídas</option>
+        </select>
+    </div>
+
     @if (error()) {
         <p class="mensaje-error" role="alert">
             {{ error() }}
@@ -52,10 +62,12 @@
             <p>Las novedades de tu cuenta aparecerán aquí.</p>
         </div>
 
-    }@else {
+    } @else if (notificacionesFiltradas().length === 0 && !error()) {
+        <p role="status">No hay notificaciones con este filtro.</p>
+    } @else if (notificacionesFiltradas().length > 0) {
         <ul class="lista-notificaciones">
 
-            @for (notificacion of notificaciones(); track notificacion.not_codigo) {
+            @for (notificacion of notificacionesFiltradas(); track notificacion.not_codigo) {
 
                 <li class="tarjeta-notificacion" [class.no-leida]="notificacion.not_leida === 'N'">
 
@@ -78,6 +90,17 @@
                         {{ notificacion.not_mensaje }}
                     </p>
 
+                    @if (notificacion.equ_codigo_inventario || notificacion.lab_nombre) {
+                        <p class="datos-recurso">
+                            @if (notificacion.equ_codigo_inventario) {
+                                <strong>Equipo:</strong> {{ notificacion.equ_codigo_inventario }}.
+                            }
+                            @if (notificacion.lab_nombre) {
+                                <strong>Laboratorio:</strong> {{ notificacion.lab_nombre }}.
+                            }
+                        </p>
+                    }
+
                     <div class="datos-notificacion">
 
                         <span>
@@ -97,9 +120,15 @@
 
                     </div>
 
-                    @if (notificacion.not_leida === 'N') {
-
-                        <div class="acciones">
+                    <div class="acciones acciones-notificacion">
+                        @if (esAdministrador && notificacion.inc_codigo !== null) {
+                            <a class="enlace-incidencia"
+                               [routerLink]="['/incidencias/gestion']"
+                               [queryParams]="{ incidencia: notificacion.inc_codigo }">
+                                Ver incidencia #{{ notificacion.inc_codigo }}
+                            </a>
+                        }
+                        @if (notificacion.not_leida === 'N') {
 
                             <button type="button" class="boton-leida" (click)="marcarComoLeida(notificacion)"
                                 [disabled]="marcando() !== null || cargando()" [attr.aria-label]="
@@ -111,9 +140,8 @@
                                 }}
 
                             </button>
-                        </div>
-
-                    }
+                        }
+                    </div>
 
                 </li>
 

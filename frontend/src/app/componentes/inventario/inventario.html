@@ -2,7 +2,7 @@
     <h2 id="titulo-inventario">Inventario de equipos</h2>
 
     <form #formulario="ngForm" (ngSubmit)="guardarEquipo(formulario)">
-        <fieldset>
+        <fieldset [disabled]="guardando()">
             <legend>
                 {{ idEnEdicion() === null ? 'Registrar equipo' : 'Editar equipo' }}
             </legend>
@@ -14,9 +14,25 @@
             </p>
 
             <p>
-            <label for="tipoEquipo">Tipo de equipo</label>
-            <input id="tipoEquipo" name="tipo"
-                    [(ngModel)]="nuevo.tipo" required>
+                <label for="tipoEquipo">Tipo de equipo</label>
+
+                <select id="tipoEquipo"
+                    name="tipo"
+                    [(ngModel)]="nuevo.tipo"
+                    required>
+
+                    <option value="" disabled>
+                        Selecciona un tipo de equipo
+                    </option>
+
+                    @for (tipo of tiposEquipo; track tipo) {
+                        <option [value]="tipo">{{ tipo }}</option>
+                    }
+
+                    @if (nuevo.tipo && !tiposEquipo.includes(nuevo.tipo)) {
+                        <option [value]="nuevo.tipo">{{ nuevo.tipo }}</option>
+                    }
+                </select>
             </p>
 
             <p>
@@ -29,12 +45,27 @@
             </p>
 
             <p>
-            <label for="laboratorioEquipo">Código del laboratorio</label>
-            <input id="laboratorioEquipo" name="codigoLaboratorio" type="number"
-                    min="1" step="1" [(ngModel)]="nuevo.codigoLaboratorio" required>
+            <label for="laboratorioEquipo">Laboratorio *</label>
+            <select id="laboratorioEquipo" name="codigoLaboratorio"
+                    [(ngModel)]="nuevo.codigoLaboratorio"
+                    [disabled]="cargandoLaboratorios() || !!errorLaboratorios() || guardando()"
+                    required>
+                <option [ngValue]="0" disabled>Selecciona un laboratorio</option>
+                @for (lab of laboratorios(); track lab.lab_codigo) {
+                    <option [ngValue]="lab.lab_codigo">{{ lab.lab_nombre }}</option>
+                }
+            </select>
+            @if (cargandoLaboratorios()) {
+                <span role="status">Cargando laboratorios…</span>
+            } @else if (errorLaboratorios()) {
+                <span role="alert">{{ errorLaboratorios() }}</span>
+                <button type="button" (click)="cargarLaboratorios()">Reintentar</button>
+            } @else if (laboratorios().length === 0) {
+                <span>No hay laboratorios registrados.</span>
+            }
             </p>
 
-            <button type="submit" [disabled]="formulario.invalid || guardando()">
+            <button type="submit" [disabled]="formulario.invalid || guardando() || cargandoLaboratorios() || !!errorLaboratorios() || nuevo.codigoLaboratorio === 0 || laboratorios().length === 0">
                 {{ guardando() ? 'Guardando…' : (idEnEdicion() === null ? 'Registrar equipo' : 'Guardar cambios')}}
             </button>
 
@@ -48,15 +79,22 @@
         </fieldset>
     </form>
 
-    <p role="status">{{ aviso() }}</p>
+    @if (aviso()) {
+        <p class="mensaje-exito" role="status">{{ aviso() }}</p>
+    }
+    @if (errorOperacion()) {
+        <p class="mensaje-error" role="alert">{{ errorOperacion() }}</p>
+    }
 
     @if (cargando()) {
         <p role="status">Cargando equipos…</p>
     } @else if (error()) {
-        <p role="alert">No se pudo cargar el inventario.</p>
+        <p class="mensaje-error" role="alert">No se pudo cargar el inventario. Comprueba la conexión.</p>
+        <button type="button" (click)="cargarEquipos()">Reintentar inventario</button>
     } @else if (equipos().length === 0) {
         <p>No hay equipos registrados.</p>
     } @else {
+        <div class="tabla-desplazable" tabindex="0" role="region" aria-label="Tabla de equipos">
         <table aria-labelledby="titulo-inventario">
         <thead>
             <tr>
@@ -75,15 +113,15 @@
                 <td>{{ equipo.equ_codigo_inventario }}</td>
                 <td>{{ equipo.equ_tipo }}</td>
                 <td>{{ estados[equipo.equ_estado] }}</td>
-                <td>{{ equipo.lab_nombre }} ({{ equipo.lab_codigo }})</td>
+                <td>{{ equipo.lab_nombre }}</td>
                 <td>
-                    <button type="button" (click)="editarEquipo(equipo)" 
+                    <button type="button" [attr.aria-label]="'Editar equipo ' + equipo.equ_codigo_inventario" (click)="editarEquipo(equipo)"
                         [disabled]="guardando()">
                         Editar
                     </button>
 
                     <button type="button"
-                        (click)="eliminarEquipo(equipo, formulario)"
+                        [attr.aria-label]="'Eliminar equipo ' + equipo.equ_codigo_inventario" (click)="eliminarEquipo(equipo, formulario)"
                             [disabled]="guardando()">
                         Eliminar
                     </button>
@@ -92,5 +130,6 @@
             }
         </tbody>
         </table>
+        </div>
     }
 </section>
